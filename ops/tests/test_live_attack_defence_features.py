@@ -123,7 +123,11 @@ class AttackDefenceFeatureTests(unittest.TestCase):
             self.run_extract(rows)
 
     def test_event_clock_wall_time_guard(self):
-        rows = [dict(self.events[0], clock_s=1200)]
+        # Clock remains inside the selected window, but exceeds elapsed
+        # wall-clock time since kickoff at the provider observation timestamp.
+        rows = [dict(self.events[0], clock_s=850,
+                     observed_utc="2026-11-30T12:10:00Z",
+                     captured_utc="2026-11-30T12:10:01Z")]
         with self.assertRaisesRegex(ValueError, "EVENT_CLOCK_EXCEEDS_WALL_TIME"):
             self.run_extract(rows)
 
