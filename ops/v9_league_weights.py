@@ -85,10 +85,11 @@ def causal_experts(rows):
     """Same-day outcomes update only after all predictions; no market input."""
     groups=defaultdict(list);seen=set()
     for r in rows:
-        k=(r["league"],*e.key(r))
+        day = date.fromisoformat(r["date"])
+        k = (r["league"], day, r["home"], r["away"])
         if k in seen or r["league"] not in v.LEAGUES or type(r["y"]) is not int or r["y"] not in (0,1,2):
             raise ValueError("EXPERT_CASE")
-        seen.add(k);day=date.fromisoformat(r["date"])
+        seen.add(k)
         if set(r["experts"])!=set(EXPERTS):raise ValueError("EXPERT_SET")
         q={k:e.vec(r["experts"][k]) for k in EXPERTS}
         if any(abs(x-y)>1e-8 for x,y in zip(q["v8"],e.vec(r["v8"]))):

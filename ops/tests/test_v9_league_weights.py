@@ -58,6 +58,9 @@ class LeagueWeightTests(unittest.TestCase):
         r["experts"]["v8"]=r["v8"]
         with self.assertRaisesRegex(ValueError,"EXPERT_CASE"):
             causal_experts([r,r])
+        for alternate in ("20240917", "2024-W38-2"):
+            with self.subTest(alternate=alternate), self.assertRaisesRegex(ValueError, "EXPERT_CASE"):
+                causal_experts([r, dict(r, date=alternate)])
         r["experts"]["v8"]=[.3,.3,.4]
         with self.assertRaisesRegex(ValueError,"EXPERT_V8_MISMATCH"):
             causal_experts([r])
