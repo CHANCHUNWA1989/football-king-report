@@ -81,10 +81,13 @@ class LiveXGSignalContractTests(unittest.TestCase):
             audit_window(self.first, latest, "2026-11-30T12:10:52Z")
 
     def test_overlapping_capture_rejected(self):
-        latest = dict(self.latest, observed_utc="2026-11-30T12:10:00Z",
-                      captured_utc="2026-11-30T12:10:02Z")
-        with self.assertRaisesRegex(ValueError, "OBSERVATION_NOT_INCREASING"):
-            audit_window(self.first, latest, "2026-11-30T12:15:03Z")
+        # Both observations are individually clock-consistent, but the first
+        # snapshot's capture finishes after the second snapshot was observed.
+        first = dict(self.first, captured_utc="2026-11-30T12:15:01Z")
+        latest = dict(self.latest, observed_utc="2026-11-30T12:15:00Z",
+                      captured_utc="2026-11-30T12:15:02Z")
+        with self.assertRaisesRegex(ValueError, "OVERLAPPING_CAPTURE_WINDOW"):
+            audit_window(first, latest, "2026-11-30T12:15:03Z")
 
     def test_missing_xg_rejected(self):
         latest = dict(self.latest)
