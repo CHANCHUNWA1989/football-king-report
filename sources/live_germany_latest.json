@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-11-29T02:16:06.698607+00:00",
-  "collected_utc": "2026-11-29T02:16:08.526196+00:00",
+  "started_utc": "2026-11-29T10:38:24.639532+00:00",
+  "collected_utc": "2026-11-29T10:38:26.137395+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -309,8 +309,11 @@
       "away": "Eintracht Frankfurt",
       "provider_match_id": 83247,
       "kickoff_utc": "2026-11-28T17:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        2,
+        2
+      ],
       "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
       "crosscheck_provider": "TheSportsDB",
       "source_id_pair": {
@@ -325,8 +328,11 @@
       "away": "Hannover 96",
       "provider_match_id": 83722,
       "kickoff_utc": "2026-11-28T19:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        0,
+        1
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -458,7 +464,7 @@
   "production_recommendations": "DISABLED",
   "independent_secondary_provider": "TheSportsDB",
   "schedule_crosscheck_completed": true,
-  "schedule_crosscheck_time_utc": "2026-11-28T12:25:50.137272+00:00",
+  "schedule_crosscheck_time_utc": "2026-11-29T02:42:54.004910+00:00",
   "two_source_kickoff_agreements": 7,
   "unverified_single_source_fixtures": 21,
   "kickoff_disagreements_needing_review": 0,
