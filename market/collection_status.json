@@ -2,7 +2,7 @@
   "schema": "football-king-free-market-collection-status-v1",
   "collection_status": "HOLD",
   "collection_reason": "FREE_QUOTA_GUARD",
-  "as_of_utc": "2026-11-29T08:38:43.307268+00:00",
+  "as_of_utc": "2026-11-29T21:15:17.076969+00:00",
   "quota": {
     "used": 359,
     "remaining": 141,
