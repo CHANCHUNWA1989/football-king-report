@@ -25,6 +25,8 @@ class BatchDiagnosticTests(unittest.TestCase):
         self.assertEqual(x["repeated_observation_count"], 1)
         self.assertEqual(x["distinct_archive_digest_count"], 1)
         self.assertEqual(x["repeated_archive_digest_count"], 1)
+        self.assertEqual(x["review_queue_count"], 2)
+        self.assertTrue(all("REPEATED_FIXTURE_OBSERVATION" in q["reasons"] for q in x["review_queue"]))
         self.assertEqual(x["authenticated_samples"], 0)
 
     def test_duplicate_reason_histogram_is_diagnostic_only(self):
@@ -58,6 +60,12 @@ class BatchDiagnosticTests(unittest.TestCase):
         x = inspect_manifest({"schema": "football-king-v8-8-batch-manifest-v1", "batches": [item, item]})
         self.assertEqual(x["authenticated_samples"], 0)
         self.assertEqual(x["repeated_archive_digest_count"], 1)
+
+    def test_review_queue_does_not_claim_verified_evidence(self):
+        x = inspect_manifest({"schema": "football-king-v8-8-batch-manifest-v1", "batches": []})
+        self.assertEqual(x["review_queue"], [])
+        self.assertEqual(x["authenticated_samples"], 0)
+        self.assertTrue(x["requires_independent_source_attestation"])
 
     def test_invalid_digest_rejected(self):
         with self.assertRaises(ValueError):

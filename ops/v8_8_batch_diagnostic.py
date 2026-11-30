@@ -52,6 +52,14 @@ def inspect_manifest(manifest):
         for row in report["rows"]:
             for reason in set(row.get("reasons", [])) | set(row.get("cross_archive_reasons", [])):
                 reasons[reason] += 1
+    # A review queue points to batch/claim indices, not untrusted source payloads.
+    review_queue = []
+    for batch_index, report in enumerate(result["reports"]):
+        for row in report["rows"]:
+            flags = sorted(set(row.get("reasons", [])) | set(row.get("cross_archive_reasons", [])))
+            if flags:
+                review_queue.append({"batch_index": batch_index, "claim_index": row["index"],
+                                     "reasons": flags})
     # These diagnostics cannot authenticate publisher independence or real outcomes.
     return {"schema": "football-king-v8-8-batch-diagnostic-v1",
             "status": "HOLD", "production_recommendations": "DISABLED",
@@ -64,6 +72,8 @@ def inspect_manifest(manifest):
             "repeated_observation_count": result["repeated_observation_count"],
             "conflicting_fixture_count": result["conflicting_fixture_count"],
             "reason_observation_counts": dict(sorted(reasons.items())),
+            "review_queue": review_queue,
+            "review_queue_count": len(review_queue),
             "requires_independent_source_attestation": True,
             "candidate_counts_are_not_authenticated": True,
             "reports": result["reports"]}
