@@ -35,6 +35,12 @@ class EvidenceEligibilityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             classify_evidence([row()], verifier_attestations=[att])
 
+    def test_future_dated_attestation_rejected(self):
+        att = {"fixture_id": "fixture-1", "archive_sha256": "a" * 64,
+               "verifier_id": "self", "verified_utc": "2099-01-01T00:00:00Z"}
+        with self.assertRaises(ValueError):
+            classify_evidence([row()], verifier_attestations=[att])
+
     def test_unknown_attestation_rejected(self):
         att = {"fixture_id": "wrong", "archive_sha256": "a" * 64,
                "verifier_id": "self", "verified_utc": "2025-01-03T00:00:00Z"}
