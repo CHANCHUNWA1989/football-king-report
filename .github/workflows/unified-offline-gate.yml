@@ -4,6 +4,8 @@ on:
     paths:
       - 'audits/audit_gate.py'
       - 'audits/test_audit_gate.py'
+      - 'audits/inspect_market_freshness.py'
+      - 'audits/test_inspect_market_freshness.py'
       - '.github/workflows/unified-offline-gate.yml'
   workflow_dispatch:
 permissions:
@@ -20,4 +22,4 @@ jobs:
         with:
           python-version: '3.12'
       - name: Offline gate regression tests
-        run: cd audits && python -m unittest -v test_audit_gate.py
+        run: cd audits && python -m unittest -v test_audit_gate.py test_classify_ci_failure.py test_inspect_market_freshness.py
