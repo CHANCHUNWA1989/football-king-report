@@ -33,18 +33,20 @@ class PairedEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_paired_evidence([r])
 
-    def test_same_host_is_rejected(self):
+    def test_same_host_is_reported_but_not_authenticated(self):
         record = sample()
         record["result_url_b"] = "https://example.org/other"
-        with self.assertRaises(ValueError):
-            validate_paired_evidence([record])
+        result = validate_paired_evidence([record])
+        self.assertEqual(result["same_host_fixture_count"], 1)
+        self.assertFalse(result["all_result_pairs_distinct_hosts"])
+        self.assertFalse(result["independent_sources_authenticated"])
 
-    def test_same_parent_domain_rejected(self):
+    def test_same_parent_domain_not_authenticated_at_intake(self):
         record = sample()
         record["result_url_a"] = "https://scores.example.org/a"
         record["result_url_b"] = "https://news.example.org/b"
-        with self.assertRaises(ValueError):
-            validate_paired_evidence([record])
+        result = validate_paired_evidence([record])
+        self.assertFalse(result["independent_sources_authenticated"])
 
     def test_distinct_hosts_still_not_authenticated(self):
         record = sample()
