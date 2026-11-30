@@ -36,6 +36,21 @@ class BatchDiagnosticTests(unittest.TestCase):
         self.assertEqual(x["reason_observation_counts"]["REPEATED_FIXTURE_OBSERVATION"], 2)
         self.assertTrue(x["candidate_counts_are_not_authenticated"])
 
+    def test_unexpected_manifest_fields_rejected(self):
+        with self.assertRaises(ValueError):
+            inspect_manifest({"schema": "football-king-v8-8-batch-manifest-v1", "batches": [], "production_authorized": True})
+
+    def test_oversized_encoded_archive_rejected(self):
+        with self.assertRaises(ValueError):
+            inspect_manifest({"schema": "football-king-v8-8-batch-manifest-v1",
+                              "batches": [{"archive_base64": "A" * 23000000,
+                                           "expected_sha256": "0" * 64, "claims": []}]})
+
+    def test_invalid_digest_rejected(self):
+        with self.assertRaises(ValueError):
+            inspect_manifest({"schema": "football-king-v8-8-batch-manifest-v1",
+                              "batches": [{"archive_base64": "", "expected_sha256": "not-a-sha", "claims": []}]})
+
     def test_invalid_base64_rejected(self):
         with self.assertRaises(ValueError):
             inspect_manifest({"schema": "football-king-v8-8-batch-manifest-v1",

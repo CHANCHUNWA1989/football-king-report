@@ -11,6 +11,8 @@ from ops.forward_forecast_binding import MAX_ROWS
 def inspect_manifest(manifest):
     if not isinstance(manifest, dict) or manifest.get("schema") != "football-king-v8-8-batch-manifest-v1":
         raise ValueError("INVALID_MANIFEST_SCHEMA")
+    if set(manifest) != {"schema", "batches"}:
+        raise ValueError("UNEXPECTED_MANIFEST_FIELDS")
     items = manifest.get("batches")
     if not isinstance(items, list) or len(items) > MAX_BATCHES:
         raise ValueError("INVALID_BATCH_COUNT")
@@ -19,12 +21,21 @@ def inspect_manifest(manifest):
     for item in items:
         if not isinstance(item, dict) or set(item) != {"archive_base64", "expected_sha256", "claims"}:
             raise ValueError("INVALID_BATCH")
+        if not isinstance(item["archive_base64"], str):
+            raise ValueError("INVALID_BASE64_ARCHIVE")
+        if len(item["archive_base64"]) > (16 * 1024 * 1024 * 4 // 3 + 8):
+            raise ValueError("OVERSIZED_ENCODED_ARCHIVE")
         try:
             raw = base64.b64decode(item["archive_base64"], validate=True)
         except (ValueError, TypeError, binascii.Error):
             raise ValueError("INVALID_BASE64_ARCHIVE") from None
-        if not isinstance(item["expected_sha256"], str) or not isinstance(item["claims"], list):
+        if (not isinstance(item["expected_sha256"], str)
+                or len(item["expected_sha256"]) != 64
+                or any(c not in "0123456789abcdef" for c in item["expected_sha256"])
+                or not isinstance(item["claims"], list)):
             raise ValueError("INVALID_BATCH_FIELDS")
+        if len(raw) > 16 * 1024 * 1024:
+            raise ValueError("OVERSIZED_ARCHIVE")
         size += len(raw)
         rows += len(item["claims"])
         if size > MAX_BATCH_BYTES or rows > MAX_ROWS:
