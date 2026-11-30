@@ -17,6 +17,9 @@ def fetch_match(match_id, opener=urlopen, collected=None):
     with opener(request, timeout=15) as response:
         if getattr(response, "status", 200) != 200:
             raise ValueError("NON_200_RESPONSE")
+        final_url = response.geturl()
+        if final_url != url:
+            raise ValueError("SOURCE_REDIRECT_NOT_ALLOWED")
         raw = response.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise ValueError("OVERSIZED_RESPONSE")

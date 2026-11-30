@@ -13,7 +13,10 @@ def sample(match_id=83246):
 
 class FakeResponse:
     status = 200
-    def __init__(self, raw): self.raw = raw
+    def __init__(self, raw, final_url="https://api.openligadb.de/getmatchdata/83246"):
+        self.raw = raw
+        self.final_url = final_url
+    def geturl(self): return self.final_url
     def __enter__(self): return self
     def __exit__(self, *args): return False
     def read(self, limit): return self.raw[:limit]
@@ -34,6 +37,14 @@ class FetchTests(unittest.TestCase):
     def test_oversized_response_rejected(self):
         with self.assertRaisesRegex(ValueError, "OVERSIZED_RESPONSE"):
             fetch_match(83246, opener=lambda request, timeout: FakeResponse(b"x" * (2*1024*1024+1)))
+
+    def test_redirect_to_untrusted_host_rejected(self):
+        with self.assertRaisesRegex(ValueError, "SOURCE_REDIRECT_NOT_ALLOWED"):
+            fetch_match(83246, opener=lambda request, timeout: FakeResponse(sample(), "https://mirror.example.org/83246"))
+
+    def test_redirect_to_same_host_different_path_rejected(self):
+        with self.assertRaisesRegex(ValueError, "SOURCE_REDIRECT_NOT_ALLOWED"):
+            fetch_match(83246, opener=lambda request, timeout: FakeResponse(sample(), "https://api.openligadb.de/getmatchdata/83248"))
 
     def test_invalid_id_rejected_before_network(self):
         with self.assertRaises(ValueError):
