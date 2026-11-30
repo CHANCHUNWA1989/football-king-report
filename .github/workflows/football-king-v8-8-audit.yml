@@ -9,6 +9,8 @@ on:
       - 'ops/v8_8_openligadb_snapshot.py'
       - 'ops/v8_8_openligadb_fetch.py'
       - 'ops/tests/test_v8_8_openligadb_fetch.py'
+      - 'ops/tests/test_v8_8_source_workflow.py'
+      - '.github/workflows/football-king-v8-8-source-snapshot.yml'
       - 'ops/tests/test_v8_8_openligadb_snapshot.py'
       - 'ops/tests/test_v8_8_batch_diagnostic.py'
       - 'ops/tests/test_v8_8_evidence_gaps.py'
