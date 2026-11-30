@@ -1,0 +1,62 @@
+"""V8.8 fail-closed audit of published research evidence. No network or betting."""
+import argparse
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+def utc(value):
+    if not isinstance(value, str):
+        raise ValueError("MISSING_TIMESTAMP")
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        raise ValueError("NAIVE_TIMESTAMP")
+    return dt.astimezone(timezone.utc)
+
+def audit(site, now=None):
+    site = Path(site)
+    now = now or datetime.now(timezone.utc)
+    reasons = []
+    documents = {}
+    for name in ("production_gate", "research_selections", "status"):
+        try:
+            documents[name] = json.loads((site / (name + ".json")).read_text(encoding="utf-8"))
+            if not isinstance(documents[name], dict):
+                raise ValueError("NOT_OBJECT")
+        except (OSError, ValueError, TypeError) as exc:
+            reasons.append(name.upper() + "_UNREADABLE")
+    for name, data in documents.items():
+        if data.get("production_recommendations") != "DISABLED":
+            reasons.append(name.upper() + "_NOT_DISABLED")
+    gate = documents.get("production_gate", {})
+    if gate.get("status") != "HOLD" or gate.get("model_promoted") is not False or gate.get("automated_release_supported") is not False:
+        reasons.append("PRODUCTION_GATE_NOT_HOLD")
+    selections = documents.get("research_selections", {})
+    if (selections.get("automatic_bets") is not False
+            or selections.get("validated_positive_expected_value") is not False
+            or selections.get("value_recommendation_count") != 0
+            or selections.get("value_recommendations") != []
+            or selections.get("market_prices_are_not_executable") is not True
+            or selections.get("model_is_uncalibrated") is not True):
+        reasons.append("UNSAFE_RESEARCH_SELECTIONS")
+    for name in ("status", "research_selections"):
+        data = documents.get(name, {})
+        field = "checked_utc" if name == "status" else "as_of_utc"
+        try:
+            age = (now - utc(data[field])).total_seconds()
+            if age < -300 or age > 36000:
+                reasons.append(name.upper() + "_STALE_OR_FUTURE")
+        except (KeyError, ValueError, TypeError, OverflowError):
+            reasons.append(name.upper() + "_INVALID_TIME")
+    return {"schema": "football-king-v8-8-audit-v1",
+            "status": "PASS_RESEARCH_SAFETY_ONLY" if not reasons else "HOLD",
+            "production_recommendations": "DISABLED",
+            "production_authorized": False,
+            "reasons": sorted(set(reasons))}
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--site", required=True)
+    args = parser.parse_args()
+    result = audit(args.site)
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+    raise SystemExit(0 if result["status"] == "PASS_RESEARCH_SAFETY_ONLY" else 1)
