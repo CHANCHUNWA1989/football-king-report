@@ -30,6 +30,8 @@ jobs:
         run: python -m unittest discover -s research/v9_open_source -p 'test_*.py' -v
       - name: Real installed penaltyblog fit and predict on synthetic history
         run: python research/v9_open_source/integration_penaltyblog_installed.py
+      - name: Synthetic paired installed model integration
+        run: python research/v9_open_source/integration_paired_models_installed.py
       - name: Offline import and metadata smoke test
         run: |
           python research/v9_open_source/smoke.py
