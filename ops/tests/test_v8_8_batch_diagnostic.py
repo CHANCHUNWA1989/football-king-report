@@ -5,7 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from ops.v8_8_batch_diagnostic import inspect_manifest, _unique, _reject_constant
+from ops.v8_8_batch_diagnostic import inspect_manifest, _unique, _reject_constant, _source_locator_issues
 
 class BatchDiagnosticTests(unittest.TestCase):
     def test_empty_manifest_is_hold(self):
@@ -25,9 +25,9 @@ class BatchDiagnosticTests(unittest.TestCase):
         self.assertEqual(x["repeated_observation_count"], 1)
         self.assertEqual(x["distinct_archive_digest_count"], 1)
         self.assertEqual(x["repeated_archive_digest_count"], 1)
-        self.assertEqual(x["review_queue_count"], 2)
-        self.assertEqual(sum(x["review_priority_counts"].values()), 2)
-        self.assertTrue(all("REPEATED_FIXTURE_OBSERVATION" in q["reasons"] for q in x["review_queue"]))
+        self.assertGreaterEqual(x["review_queue_count"], 2)
+        self.assertEqual(sum(x["review_priority_counts"].values()), x["review_queue_count"])
+        self.assertEqual(sum("REPEATED_FIXTURE_OBSERVATION" in q["reasons"] for q in x["review_queue"]), 2)
         self.assertEqual(x["authenticated_samples"], 0)
 
     def test_duplicate_reason_histogram_is_diagnostic_only(self):
@@ -74,6 +74,26 @@ class BatchDiagnosticTests(unittest.TestCase):
         x = inspect_manifest({"schema": "football-king-v8-8-batch-manifest-v1", "batches": []})
         self.assertEqual(x["review_priority_counts"], {})
         self.assertEqual(x["review_queue_count"], 0)
+
+    def test_same_source_host_cannot_claim_independence(self):
+        claim = {"evidence": {"results": [
+            {"source_url": "https://results.example.org/one"},
+            {"source_url": "https://results.example.org/two"}]}}
+        self.assertIn("SAME_SOURCE_HOST_NOT_INDEPENDENT", _source_locator_issues(claim))
+
+    def test_non_https_or_credentials_are_rejected(self):
+        claim = {"evidence": {"results": [
+            {"source_url": "http://results.example.org/one"},
+            {"source_url": "https://user:pass@other.example.org/two"}]}}
+        issues = _source_locator_issues(claim)
+        self.assertIn("INVALID_SOURCE_URL_0", issues)
+        self.assertIn("INVALID_SOURCE_URL_1", issues)
+
+    def test_different_hosts_do_not_establish_independence(self):
+        claim = {"evidence": {"results": [
+            {"source_url": "https://a.example.org/one"},
+            {"source_url": "https://b.example.org/two"}]}}
+        self.assertEqual(_source_locator_issues(claim), [])
 
     def test_invalid_digest_rejected(self):
         with self.assertRaises(ValueError):

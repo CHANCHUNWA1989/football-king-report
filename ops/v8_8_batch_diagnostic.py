@@ -5,8 +5,44 @@ import binascii
 import json
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlsplit
 from ops.forward_evidence_pipeline import audit_batches, MAX_BATCHES, MAX_BATCH_BYTES
 from ops.forward_forecast_binding import MAX_ROWS
+
+def _source_locator_issues(claim):
+    """URL metadata is a locator only, never proof of publisher independence."""
+    if not isinstance(claim, dict):
+        return ["INVALID_CLAIM_SOURCE_RECORD"]
+    evidence = claim.get("evidence")
+    if not isinstance(evidence, dict):
+        return ["MISSING_SOURCE_EVIDENCE"]
+    results = evidence.get("results")
+    if not isinstance(results, list) or len(results) != 2:
+        return ["MISSING_TWO_RESULT_SOURCES"]
+    issues = []
+    hosts = []
+    for idx, result in enumerate(results):
+        if not isinstance(result, dict):
+            issues.append("INVALID_RESULT_SOURCE_" + str(idx))
+            continue
+        url = result.get("source_url")
+        if not isinstance(url, str) or len(url) > 2048:
+            issues.append("MISSING_SOURCE_URL_" + str(idx))
+            continue
+        try:
+            parsed = urlsplit(url)
+            valid = (parsed.scheme == "https" and bool(parsed.hostname)
+                     and parsed.username is None and parsed.password is None
+                     and not any(c.isspace() for c in url))
+        except ValueError:
+            valid = False
+        if not valid:
+            issues.append("INVALID_SOURCE_URL_" + str(idx))
+        else:
+            hosts.append(parsed.hostname.lower())
+    if len(hosts) == 2 and hosts[0] == hosts[1]:
+        issues.append("SAME_SOURCE_HOST_NOT_INDEPENDENT")
+    return issues
 
 def inspect_manifest(manifest):
     if not isinstance(manifest, dict) or manifest.get("schema") != "football-king-v8-8-batch-manifest-v1":
@@ -62,6 +98,15 @@ def inspect_manifest(manifest):
                 review_queue.append({"batch_index": batch_index, "claim_index": row["index"],
                                      "priority": "HIGH" if any(any(token in flag for token in severe) for flag in flags) else "REVIEW",
                                      "reasons": flags})
+    # Check claimed source locators, but never fetch URLs or infer independence.
+    for batch_index, batch in enumerate(batches):
+        for claim_index, claim in enumerate(batch["claims"]):
+            issues = _source_locator_issues(claim)
+            if issues:
+                review_queue.append({"batch_index": batch_index, "claim_index": claim_index,
+                                     "priority": "HIGH", "reasons": issues})
+                for issue in issues:
+                    reasons[issue] += 1
     review_queue.sort(key=lambda row: (row["priority"] != "HIGH", row["batch_index"], row["claim_index"]))
     # This is a non-certifying triage checklist, not a substitute for source inspection.
     review_requirements = [
