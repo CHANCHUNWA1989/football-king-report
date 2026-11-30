@@ -12,9 +12,14 @@ def classify(job):
         return "SUCCESS_CHECK_ARTIFACTS"
     if job.get("conclusion") != "failure":
         return "UNKNOWN_NOT_FAILED"
-    if not job.get("runner_name") and not job.get("steps"):
+    raw_steps = job.get("steps", [])
+    if raw_steps is None:
+        raw_steps = []
+    if not isinstance(raw_steps, list) or any(not isinstance(step, dict) for step in raw_steps):
+        return "UNKNOWN_INVALID_STEPS"
+    steps = raw_steps
+    if not job.get("runner_name") and not steps:
         return "PRE_STEP_FAILURE_INVESTIGATE_RUNNER_OR_POLICY"
-    steps = job.get("steps") or []
     if any(step.get("conclusion") == "failure" for step in steps):
         return "STEP_FAILURE_INSPECT_LOGS"
     return "FAILURE_WITHOUT_IDENTIFIED_STEP"
