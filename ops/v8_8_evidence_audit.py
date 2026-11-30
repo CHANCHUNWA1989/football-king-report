@@ -24,6 +24,37 @@ def audit(site, now=None):
                 raise ValueError("NOT_OBJECT")
         except (OSError, ValueError, TypeError) as exc:
             reasons.append(name.upper() + "_UNREADABLE")
+    # Schedule failover is evidence of source routing, never executable odds.
+    try:
+        failover = json.loads((site / "free_source_failover.json").read_text(encoding="utf-8"))
+        if not isinstance(failover, dict):
+            raise ValueError("NOT_OBJECT")
+        if (failover.get("schema") != "football-king-free-source-failover-v1"
+                or failover.get("production_recommendations") != "DISABLED"
+                or failover.get("schedule_only") is not True
+                or failover.get("executable_odds_fallback_available") is not False
+                or failover.get("can_generate_model_predictions") is not False):
+            reasons.append("UNSAFE_SOURCE_FAILOVER")
+        state = failover.get("status")
+        expected_source = {"PRIMARY_SCHEDULE_ONLY": "secondary_free_sources",
+                           "BACKUP_SCHEDULE_ONLY": "openligadb",
+                           "NO_VERIFIED_SCHEDULE_SOURCE": None}
+        if state not in expected_source or failover.get("selected_source") != expected_source.get(state):
+            reasons.append("INCONSISTENT_SOURCE_FAILOVER")
+        if state == "BACKUP_SCHEDULE_ONLY" and (
+                type(failover.get("backup_fixture_count")) is not int
+                or failover["backup_fixture_count"] <= 0):
+            reasons.append("EMPTY_BACKUP_SOURCE")
+        if state == "PRIMARY_SCHEDULE_ONLY" and not failover.get("available_primary_providers"):
+            reasons.append("EMPTY_PRIMARY_SOURCE")
+        try:
+            age = (now - utc(failover["as_of_utc"])).total_seconds()
+            if age < -300 or age > 36000:
+                reasons.append("SOURCE_FAILOVER_STALE_OR_FUTURE")
+        except (KeyError, TypeError, ValueError, OverflowError):
+            reasons.append("SOURCE_FAILOVER_INVALID_TIME")
+    except (OSError, ValueError, TypeError, UnicodeError):
+        reasons.append("SOURCE_FAILOVER_UNREADABLE")
     for name, data in documents.items():
         if data.get("production_recommendations") != "DISABLED":
             reasons.append(name.upper() + "_NOT_DISABLED")

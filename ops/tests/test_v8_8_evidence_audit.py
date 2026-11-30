@@ -22,6 +22,18 @@ class EvidenceAuditTests(unittest.TestCase):
         self.save()
 
     def save(self):
+        self.docs["free_source_failover"] = {
+            "schema": "football-king-free-source-failover-v1",
+            "as_of_utc": NOW.isoformat(),
+            "status": "NO_VERIFIED_SCHEDULE_SOURCE",
+            "selected_source": None,
+            "available_primary_providers": [],
+            "backup_fixture_count": 0,
+            "schedule_only": True,
+            "executable_odds_fallback_available": False,
+            "can_generate_model_predictions": False,
+            "production_recommendations": "DISABLED",
+        } if "free_source_failover" not in self.docs else self.docs["free_source_failover"]
         for name, data in self.docs.items():
             (self.site / (name + ".json")).write_text(json.dumps(data), encoding="utf-8")
 
@@ -53,6 +65,21 @@ class EvidenceAuditTests(unittest.TestCase):
         self.docs["production_gate"]["production_authorized"] = True
         self.save()
         self.assertIn("PRODUCTION_PROMOTION_FORBIDDEN", audit(self.site, NOW)["reasons"])
+
+    def test_missing_source_failover_holds(self):
+        (self.site / "free_source_failover.json").unlink()
+        self.assertIn("SOURCE_FAILOVER_UNREADABLE", audit(self.site, NOW)["reasons"])
+
+    def test_source_failover_cannot_supply_executable_odds(self):
+        self.docs["free_source_failover"]["executable_odds_fallback_available"] = True
+        self.save()
+        self.assertIn("UNSAFE_SOURCE_FAILOVER", audit(self.site, NOW)["reasons"])
+
+    def test_backup_requires_actual_fixtures(self):
+        self.docs["free_source_failover"]["status"] = "BACKUP_SCHEDULE_ONLY"
+        self.docs["free_source_failover"]["selected_source"] = "openligadb"
+        self.save()
+        self.assertIn("EMPTY_BACKUP_SOURCE", audit(self.site, NOW)["reasons"])
 
     def test_stale_data_holds(self):
         self.docs["status"]["checked_utc"] = "2026-11-29T00:00:00Z"
