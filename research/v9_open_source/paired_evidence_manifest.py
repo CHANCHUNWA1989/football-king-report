@@ -38,6 +38,8 @@ def validate_paired_evidence(records):
                    for k in ("baseline_version", "challenger_version",
                              "result_source_a", "result_source_b")):
             raise ValueError("missing model or result source")
+        if record["baseline_version"] == record["challenger_version"]:
+            raise ValueError("paired evaluation requires distinct model versions")
         if record["result_source_a"] == record["result_source_b"]:
             raise ValueError("result sources must differ")
         if any(not isinstance(record[k], str) or not record[k].startswith("https://")
