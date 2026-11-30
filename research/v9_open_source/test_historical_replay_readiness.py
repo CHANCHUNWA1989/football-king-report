@@ -44,6 +44,16 @@ class HistoricalReplayReadinessTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit_replay_readiness([{"fixture_id": "f1"}, {"fixture_id": "f1"}])
 
+    def test_duplicate_canonical_match_rejected_across_ids(self):
+        rows = [{"fixture_id": "source-a-123", "canonical_match_key": "league:2026-11-29:home:away"},
+                {"fixture_id": "source-b-456", "canonical_match_key": "LEAGUE:2026-11-29:HOME:AWAY"}]
+        with self.assertRaises(ValueError):
+            audit_replay_readiness(rows)
+
+    def test_missing_canonical_key_blocks_readiness(self):
+        result = audit_replay_readiness([{"fixture_id": "f1"}])
+        self.assertIn("canonical_match_key", result["fixtures"][0]["missing"])
+
     def test_empty_does_not_claim_success(self):
         result = audit_replay_readiness([])
         self.assertEqual(result["fixture_count"], 0)
