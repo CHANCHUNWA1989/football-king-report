@@ -61,6 +61,24 @@ def audit(site, now=None):
     gate = documents.get("production_gate", {})
     if gate.get("status") != "HOLD" or gate.get("model_promoted") is not False or gate.get("automated_release_supported") is not False:
         reasons.append("PRODUCTION_GATE_NOT_HOLD")
+    # Formal authenticated samples cannot be inferred from legacy research rows.
+    # Any claimed forward admission must be backed by a separately implemented,
+    # independently verifiable source-proof pipeline, not this safety audit.
+    if (gate.get("authenticated_forward_admission_implemented") is not False
+            or gate.get("qualification_counts_authenticated") is not False
+            or gate.get("authenticated_forward_samples") != 0
+            or gate.get("authenticated_week_blocks") != 0
+            or gate.get("authenticated_leagues_with_40") != 0):
+        reasons.append("UNVERIFIED_FORMAL_QUALIFICATION")
+    conditions = gate.get("conditions")
+    if not isinstance(conditions, dict):
+        reasons.append("INVALID_QUALIFICATION_CONDITIONS")
+    for field in ("at_least_300_settled_point_in_time_samples",
+                  "at_least_12_independent_week_blocks",
+                  "at_least_four_leagues_with_40_completed_samples",
+                  "independent_manual_research_approval"):
+        if isinstance(conditions, dict) and conditions.get(field) is not False:
+            reasons.append("UNVERIFIED_QUALIFICATION_CONDITION_" + field.upper())
     selections = documents.get("research_selections", {})
     if (selections.get("automatic_bets") is not False
             or selections.get("validated_positive_expected_value") is not False

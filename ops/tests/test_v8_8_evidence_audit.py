@@ -16,7 +16,7 @@ class EvidenceAuditTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.site = Path(self.temp.name)
         self.docs = {
-            "production_gate": {"status": "HOLD", "production_recommendations": "DISABLED", "model_promoted": False, "automated_release_supported": False},
+            "production_gate": {"status": "HOLD", "production_recommendations": "DISABLED", "model_promoted": False, "automated_release_supported": False, "authenticated_forward_admission_implemented": False, "qualification_counts_authenticated": False, "authenticated_forward_samples": 0, "authenticated_week_blocks": 0, "authenticated_leagues_with_40": 0, "conditions": {"at_least_300_settled_point_in_time_samples": False, "at_least_12_independent_week_blocks": False, "at_least_four_leagues_with_40_completed_samples": False, "independent_manual_research_approval": False}},
             "research_selections": {"as_of_utc": NOW.isoformat(), "production_recommendations": "DISABLED", "automatic_bets": False, "validated_positive_expected_value": False, "value_recommendation_count": 0, "value_recommendations": [], "market_prices_are_not_executable": True, "model_is_uncalibrated": True},
             "status": {"checked_utc": NOW.isoformat(), "production_recommendations": "DISABLED"}}
         self.save()
@@ -80,6 +80,21 @@ class EvidenceAuditTests(unittest.TestCase):
         self.docs["free_source_failover"]["selected_source"] = "openligadb"
         self.save()
         self.assertIn("EMPTY_BACKUP_SOURCE", audit(self.site, NOW)["reasons"])
+
+    def test_forged_authenticated_sample_count_holds(self):
+        self.docs["production_gate"]["authenticated_forward_samples"] = 300
+        self.save()
+        self.assertIn("UNVERIFIED_FORMAL_QUALIFICATION", audit(self.site, NOW)["reasons"])
+
+    def test_manual_approval_cannot_be_self_asserted(self):
+        self.docs["production_gate"]["conditions"]["independent_manual_research_approval"] = True
+        self.save()
+        self.assertIn("UNVERIFIED_QUALIFICATION_CONDITION_INDEPENDENT_MANUAL_RESEARCH_APPROVAL", audit(self.site, NOW)["reasons"])
+
+    def test_missing_qualification_conditions_holds(self):
+        self.docs["production_gate"].pop("conditions")
+        self.save()
+        self.assertIn("INVALID_QUALIFICATION_CONDITIONS", audit(self.site, NOW)["reasons"])
 
     def test_stale_data_holds(self):
         self.docs["status"]["checked_utc"] = "2026-11-29T00:00:00Z"
