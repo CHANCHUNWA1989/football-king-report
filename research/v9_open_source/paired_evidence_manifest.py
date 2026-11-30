@@ -57,6 +57,7 @@ def validate_paired_evidence(records):
             hosts.append(parsed.hostname.lower())
         if hosts[0] == hosts[1]:
             same_host_fixtures += 1
+            raise ValueError("result evidence must use distinct source hosts")
         captured, kickoff, available = (_utc(record[k]) for k in
                                         ("captured_utc", "kickoff_utc", "result_available_utc"))
         if not captured < kickoff < available:
