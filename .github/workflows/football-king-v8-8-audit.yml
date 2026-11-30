@@ -9,6 +9,8 @@ on:
       - 'ops/v8_8_openligadb_snapshot.py'
       - 'ops/v8_8_openligadb_fetch.py'
       - 'ops/v8_8_source_compare.py'
+      - 'ops/v8_8_raw_source_verify.py'
+      - 'ops/tests/test_v8_8_raw_source_verify.py'
       - 'ops/tests/test_v8_8_source_compare.py'
       - 'ops/tests/test_v8_8_openligadb_fetch.py'
       - 'ops/tests/test_v8_8_source_workflow.py'
@@ -41,5 +43,7 @@ jobs:
         run: python -m unittest discover -s ops/tests -p 'test_v8_8_openligadb_fetch.py' -v
       - name: V8.8 two-source receipt comparison regression
         run: python -m unittest discover -s ops/tests -p 'test_v8_8_source_compare.py' -v
+      - name: V8.8 raw source digest and receipt binding regression
+        run: python -m unittest discover -s ops/tests -p 'test_v8_8_raw_source_verify.py' -v
       - name: Existing core regression
         run: python -m unittest discover -s ops/tests -q
