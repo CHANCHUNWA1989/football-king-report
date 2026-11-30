@@ -4,7 +4,6 @@ Measured on synthetic evidence; report observations rather than arbitrary
 pass/fail timing thresholds that vary with GitHub runner hardware.
 """
 import json
-import random
 import time
 import tracemalloc
 from datetime import datetime, timedelta, timezone
@@ -43,4 +42,12 @@ def measure_manifest_load(n=10000):
 
 
 if __name__ == "__main__":
-    print(json.dumps(measure_manifest_load(), sort_keys=True))
+    small = measure_manifest_load(1000)
+    large = measure_manifest_load(10000)
+    ratio = large["elapsed_seconds"] / max(small["elapsed_seconds"], 1e-9)
+    print(json.dumps({"baseline_1000": small, "load_10000": large,
+                      "runtime_growth_ratio": round(ratio, 3),
+                      "fixture_growth_ratio": 10,
+                      "scaling_warning": ratio > 25,
+                      "synthetic_only": True,
+                      "production_gate": "HOLD/DISABLED"}, sort_keys=True))
