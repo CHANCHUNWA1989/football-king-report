@@ -30,7 +30,7 @@ class AdversarialStressTests(unittest.TestCase):
         for i in range(1000):
             row = copy.deepcopy(base)
             row["fixture_id"] = f"mutated-{i}"
-            variant = i % 10
+            variant = i % 11
             if variant == 0:
                 row.pop("captured_utc")
             elif variant == 1:
@@ -49,8 +49,10 @@ class AdversarialStressTests(unittest.TestCase):
                 row["home_goals"] = -1
             elif variant == 8:
                 row["baseline_version"] = ""
-            else:
+            elif variant == 9:
                 row["result_url_a"] = "http://example.org/insecure"
+            else:
+                row["challenger_version"] = row["baseline_version"]
             cases.append(row)
         for row in cases:
             with self.subTest(fixture_id=row["fixture_id"]):
