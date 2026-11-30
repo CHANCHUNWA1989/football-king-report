@@ -39,6 +39,22 @@ def scores(p: Prediction) -> dict[str, float]:
     return {"log_loss": log_loss, "brier": brier, "rps": rps}
 
 
+def paired_mean_ci(deltas: list[float], z: float = 1.96):
+    """Approximate normal 95% CI for paired mean; requires at least 30 fixtures.
+
+    Exploratory only: independent fixture-level differences are assumed.
+    Correlated team/season clusters require a cluster-aware bootstrap.
+    """
+    if len(deltas) < 30:
+        raise ValueError("at least 30 paired fixtures required for exploratory CI")
+    if any(not math.isfinite(x) for x in deltas):
+        raise ValueError("non-finite paired delta")
+    mean = sum(deltas) / len(deltas)
+    variance = sum((x - mean) ** 2 for x in deltas) / (len(deltas) - 1)
+    half_width = z * math.sqrt(variance / len(deltas))
+    return (mean - half_width, mean + half_width)
+
+
 def compare_paired(baseline: list[Prediction], challenger: list[Prediction]):
     a, b = {p.fixture_id: p for p in baseline}, {p.fixture_id: p for p in challenger}
     if len(a) != len(baseline) or len(b) != len(challenger):
@@ -54,4 +70,8 @@ def compare_paired(baseline: list[Prediction], challenger: list[Prediction]):
         for metric in differences:
             differences[metric].append(new_scores[metric] - old_scores[metric])
     return {"sample_size": len(a), "mean_delta_challenger_minus_baseline":
-            {k: sum(v) / len(v) for k, v in differences.items()}}
+            {k: sum(v) / len(v) for k, v in differences.items()},
+            "exploratory_normal_95pct_ci":
+            {k: paired_mean_ci(v) for k, v in differences.items()} if len(a) >= 30 else None,
+            "promotion_eligible": False,
+            "research_only": True}
