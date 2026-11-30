@@ -31,7 +31,7 @@ def _validate(raw, receipt):
     else:
         # No parser for the second publisher: do not mistake a hash match for
         # independent confirmation of the claimed score.
-        reasons.append("SECOND_SOURCE_PARSER_UNAVAILABLE")
+        reasons.append("PARSER_UNAVAILABLE")
     return sorted(set(reasons))
 
 def compare_raw_sources(first_raw, first_receipt, second_raw, second_receipt):
