@@ -3,6 +3,7 @@
 A source URL is metadata, not proof of capture time or archive authenticity.
 """
 from datetime import datetime, timezone
+from urllib.parse import urlsplit
 
 
 def _utc(value):
@@ -27,10 +28,15 @@ def classify_real_fixture_intake(intake):
         raise ValueError("invalid fixture ID")
     kickoff = _utc(intake["kickoff_utc"])
     urls = intake["source_urls"]
-    if not isinstance(urls, list) or not urls or any(
-        not isinstance(url, str) or not url.startswith("https://") for url in urls
-    ):
+    if not isinstance(urls, list) or not urls:
         raise ValueError("at least one HTTPS source URL required")
+    for url in urls:
+        if not isinstance(url, str):
+            raise ValueError("invalid source URL")
+        parsed = urlsplit(url)
+        if (parsed.scheme != "https" or not parsed.hostname
+                or parsed.username is not None or parsed.password is not None):
+            raise ValueError("invalid HTTPS source URL")
     forecast = intake.get("forecast")
     has_prematch_forecast = False
     if forecast is not None:
@@ -40,8 +46,11 @@ def classify_real_fixture_intake(intake):
             raise ValueError("incomplete forecast")
         if not isinstance(forecast["model_version"], str) or not forecast["model_version"].strip():
             raise ValueError("invalid model version")
-        if _utc(forecast["captured_utc"]) >= kickoff:
+        capture = _utc(forecast["captured_utc"])
+        if capture >= kickoff:
             raise ValueError("forecast must precede kickoff")
+        if capture > datetime.now(timezone.utc):
+            raise ValueError("forecast capture timestamp cannot be in the future")
         has_prematch_forecast = True
     # Even well-formed timestamps do not prove that capture was immutable.
     return {
