@@ -31,7 +31,9 @@ class EvaluationTests(unittest.TestCase):
             paired_mean_ci([0.0] * 29)
 
     def test_ci_constant_differences(self):
-        self.assertEqual(paired_mean_ci([-0.1] * 30), (-0.1, -0.1))
+        lower, upper = paired_mean_ci([-0.1] * 30)
+        self.assertAlmostEqual(lower, -0.1)
+        self.assertAlmostEqual(upper, -0.1)
 
     def test_never_promotes_from_exploratory_scores(self):
         a = [pred(str(i), (.4, .3, .3)) for i in range(30)]
