@@ -33,7 +33,8 @@ def forecast_with_fitted_rho(history, *, captured_utc, kickoff_utc,
         source = indexed[row["fixture_id"]]
         if row["home_rate"] != source["home_rate"] or row["away_rate"] != source["away_rate"]:
             raise ValueError("historical rates differ from provenance")
-    fitted = fit_rho(history, captured_utc=captured_utc, candidates=candidates)
+    fitted = fit_rho(history, captured_utc=captured_utc, candidates=candidates,
+                     rate_provenance=evidence)
     prediction = predict_research_1x2(
         method="dixon_coles_tau", home_rate=home_rate, away_rate=away_rate,
         rho=fitted["rho"])
