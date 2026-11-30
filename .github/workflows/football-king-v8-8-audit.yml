@@ -6,6 +6,8 @@ on:
       - 'ops/v8_8_evidence_audit.py'
       - 'ops/v8_8_evidence_gaps.py'
       - 'ops/v8_8_batch_diagnostic.py'
+      - 'ops/v8_8_openligadb_snapshot.py'
+      - 'ops/tests/test_v8_8_openligadb_snapshot.py'
       - 'ops/tests/test_v8_8_batch_diagnostic.py'
       - 'ops/tests/test_v8_8_evidence_gaps.py'
       - 'ops/tests/test_v8_8_evidence_audit.py'
@@ -27,5 +29,7 @@ jobs:
         run: python -m unittest discover -s ops/tests -p 'test_v8_8_evidence_gaps.py' -v
       - name: V8.8 multi-archive duplicate and conflict diagnostic
         run: python -m unittest discover -s ops/tests -p 'test_v8_8_batch_diagnostic.py' -v
+      - name: V8.8 offline OpenLigaDB snapshot regression
+        run: python -m unittest discover -s ops/tests -p 'test_v8_8_openligadb_snapshot.py' -v
       - name: Existing core regression
         run: python -m unittest discover -s ops/tests -q
