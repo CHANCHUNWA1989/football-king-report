@@ -3,6 +3,7 @@
 A recorded URL is not proof of independent verification or immutability.
 """
 from datetime import datetime, timezone
+from math import isfinite
 
 
 def _utc(value):
@@ -35,6 +36,9 @@ def validate_rate_provenance(rows, *, captured_utc):
         captured = _utc(row["rate_captured_utc"])
         if not (available <= captured < kickoff < cutoff):
             raise ValueError("rate not demonstrably available before historical kickoff")
+        if any(type(row[k]) not in (int, float) or not isfinite(row[k]) or row[k] <= 0
+               for k in ("home_rate", "away_rate")):
+            raise ValueError("invalid historical goal rates")
         if row["fixture_id"] in seen:
             raise ValueError("duplicate fixture")
         seen.add(row["fixture_id"])
