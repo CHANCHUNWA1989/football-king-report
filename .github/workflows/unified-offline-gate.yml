@@ -1,0 +1,23 @@
+name: Unified offline evidence gate (research only)
+on:
+  pull_request:
+    paths:
+      - 'audits/audit_gate.py'
+      - 'audits/test_audit_gate.py'
+      - '.github/workflows/unified-offline-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline gate regression tests
+        run: cd audits && python -m unittest -v test_audit_gate.py
