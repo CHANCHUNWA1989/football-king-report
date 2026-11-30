@@ -6,6 +6,7 @@ does not use the upstream dixon_coles package, and cannot authorize promotion.
 from datetime import datetime, timezone
 from math import log, isfinite
 from dixon_coles_correction import corrected_1x2
+from rate_provenance_gate import validate_rate_provenance
 
 
 def _utc(x):
@@ -14,9 +15,25 @@ def _utc(x):
     return x.astimezone(timezone.utc)
 
 
-def fit_rho(rows, *, captured_utc, candidates=None):
+def fit_rho(rows, *, captured_utc, candidates=None, rate_provenance=None):
     cutoff = _utc(captured_utc)
     rows = list(rows)
+    if rate_provenance is None:
+        raise ValueError("historical rate provenance mandatory for direct rho fit")
+    evidence = list(rate_provenance)
+    if len(evidence) != len(rows):
+        raise ValueError("rate provenance/history count mismatch")
+    validate_rate_provenance(evidence, captured_utc=cutoff)
+    evidence_by_id = {r["fixture_id"]: r for r in evidence}
+    history_ids = [r.get("fixture_id") if isinstance(r, dict) else None for r in rows]
+    if any(not x for x in history_ids) or len(set(history_ids)) != len(rows) or set(history_ids) != set(evidence_by_id):
+        raise ValueError("rate provenance/history IDs mismatch")
+    for row in rows:
+        source = evidence_by_id[row["fixture_id"]]
+        if (_utc(row["kickoff_utc"]) != _utc(source["kickoff_utc"])
+                or row.get("home_rate") != source["home_rate"]
+                or row.get("away_rate") != source["away_rate"]):
+            raise ValueError("rate provenance/history mismatch")
     if len(rows) < 30:
         raise ValueError("at least 30 historical results required")
     if candidates is None:
