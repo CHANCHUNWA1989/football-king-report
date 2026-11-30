@@ -5,6 +5,7 @@ Metadata validation does not authenticate URLs or establish immutable timestamps
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+from urllib.parse import urlsplit
 
 
 def _utc(s):
@@ -22,6 +23,7 @@ def validate_paired_evidence(records):
         raise ValueError("empty evidence")
     ids = set()
     normalized = []
+    same_host_fixtures = 0
     for record in records:
         required = ("fixture_id", "kickoff_utc", "captured_utc",
                     "baseline_version", "challenger_version",
@@ -47,6 +49,14 @@ def validate_paired_evidence(records):
             raise ValueError("source URLs required")
         if record["result_url_a"] == record["result_url_b"]:
             raise ValueError("distinct source URLs required")
+        hosts = []
+        for key in ("result_url_a", "result_url_b"):
+            parsed = urlsplit(record[key])
+            if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+                raise ValueError("invalid result source HTTPS URL")
+            hosts.append(parsed.hostname.lower())
+        if hosts[0] == hosts[1]:
+            same_host_fixtures += 1
         captured, kickoff, available = (_utc(record[k]) for k in
                                         ("captured_utc", "kickoff_utc", "result_available_utc"))
         if not captured < kickoff < available:
@@ -64,6 +74,8 @@ def validate_paired_evidence(records):
     digest = sha256(json.dumps(sorted(normalized, key=lambda x: x["fixture_id"]),
                                sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return {"fixture_count": len(ids), "manifest_sha256": digest,
+            "same_host_fixture_count": same_host_fixtures,
+            "all_result_pairs_distinct_hosts": same_host_fixtures == 0,
             "structural_checks_passed": True, "independent_sources_authenticated": False,
             "immutable_capture_verified": False, "research_only": True,
             "promotion_eligible": False}
