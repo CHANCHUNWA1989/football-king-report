@@ -36,6 +36,33 @@ class PairedResearchScoringTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             score_paired_1x2([r])
 
+    def test_large_synthetic_paired_batch_is_finite_and_never_certified(self):
+        from math import isfinite
+        rows = []
+        for i in range(10000):
+            r = row()
+            r["fixture_id"] = f"synthetic-{i}"
+            r["home_goals"], r["away_goals"] = ((1, 0), (0, 0), (0, 1))[i % 3]
+            rows.append(r)
+        result = score_paired_1x2(rows)
+        self.assertEqual(result["fixture_count"], 10000)
+        for key in ("baseline_log_loss", "challenger_log_loss",
+                    "baseline_brier", "challenger_brier",
+                    "delta_log_loss_challenger_minus_baseline",
+                    "delta_brier_challenger_minus_baseline"):
+            self.assertTrue(isfinite(result[key]), key)
+        self.assertEqual(result["certified_oos_sample_increment"], 0)
+        self.assertEqual(result["production_gate"], "HOLD/DISABLED")
+
+    def test_nonfinite_and_invalid_probability_vectors_rejected(self):
+        for bad in ([float("nan"), 0.5, 0.5],
+                    [float("inf"), 0, 0], [-0.1, 0.5, 0.6],
+                    [0.2, 0.2, 0.2], [True, 0.4, 0.6]):
+            r = row()
+            r["challenger_probs"] = bad
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                score_paired_1x2([r])
+
     def test_empty_rejected(self):
         with self.assertRaises(ValueError):
             score_paired_1x2([])
