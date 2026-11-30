@@ -20,6 +20,15 @@ class EvidenceGapTests(unittest.TestCase):
         self.assertIn("NO_VERIFIED_SCHEDULE_SOURCE", x["blocker_counts"])
         self.assertEqual(x["production_recommendations"], "DISABLED")
 
+    def test_unimplemented_admission_is_explicit_blocker(self):
+        x = build({"production_gate": {"authenticated_forward_admission_implemented": False, "authenticated_forward_samples": 0}})
+        self.assertIn("AUTHENTICATED_ADMISSION_NOT_ESTABLISHED", x["blocker_counts"])
+
+    def test_nonexecutable_market_is_reported_as_gap(self):
+        x = build({"research_selections": {"market_prices_are_not_executable": True, "model_is_uncalibrated": True}})
+        self.assertIn("EXECUTABLE_MARKET_PROVENANCE_UNVERIFIED", x["blocker_counts"])
+        self.assertIn("MODEL_CALIBRATION_PROVENANCE_UNVERIFIED", x["blocker_counts"])
+
     def test_fake_authenticated_count_is_flagged_not_counted(self):
         x = build({"production_gate": {"authenticated_forward_admission_implemented": True, "authenticated_forward_samples": 300}})
         self.assertIn("UNVERIFIED_AUTHENTICATED_SAMPLE_CLAIM", x["blocker_counts"])

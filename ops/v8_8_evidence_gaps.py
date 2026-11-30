@@ -16,18 +16,22 @@ def build(docs, now=None):
     gate = docs.get("production_gate") or {}
     failover = docs.get("free_source_failover") or {}
     selections = docs.get("research_selections") or {}
-    if gate.get("authenticated_forward_admission_implemented") is not False:
+    if gate.get("authenticated_forward_admission_implemented") is not True:
         blockers["AUTHENTICATED_ADMISSION_NOT_ESTABLISHED"] += 1
-    if gate.get("authenticated_forward_samples") != 0:
+    if gate.get("authenticated_forward_samples") not in (0, None):
         blockers["UNVERIFIED_AUTHENTICATED_SAMPLE_CLAIM"] += 1
     if failover.get("status") == "NO_VERIFIED_SCHEDULE_SOURCE":
         blockers["NO_VERIFIED_SCHEDULE_SOURCE"] += 1
     if failover.get("status") not in ("PRIMARY_SCHEDULE_ONLY", "BACKUP_SCHEDULE_ONLY", "NO_VERIFIED_SCHEDULE_SOURCE"):
         blockers["INVALID_FAILOVER_STATUS"] += 1
-    if selections.get("market_prices_are_not_executable") is not True:
+    if selections.get("market_prices_are_not_executable") is True:
         blockers["EXECUTABLE_MARKET_PROVENANCE_UNVERIFIED"] += 1
-    if selections.get("model_is_uncalibrated") is not True:
+    elif selections.get("market_prices_are_not_executable") is not False:
+        blockers["MARKET_EXECUTABILITY_STATUS_MISSING"] += 1
+    if selections.get("model_is_uncalibrated") is True:
         blockers["MODEL_CALIBRATION_PROVENANCE_UNVERIFIED"] += 1
+    elif selections.get("model_is_uncalibrated") is not False:
+        blockers["MODEL_CALIBRATION_STATUS_MISSING"] += 1
     for key in gate.get("failed_conditions", []) if isinstance(gate.get("failed_conditions"), list) else []:
         if isinstance(key, str) and key.strip():
             blockers["GATE_" + key[:80].upper()] += 1

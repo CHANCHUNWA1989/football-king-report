@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'ops/v8_8_evidence_audit.py'
+      - 'ops/v8_8_evidence_gaps.py'
+      - 'ops/tests/test_v8_8_evidence_gaps.py'
       - 'ops/tests/test_v8_8_evidence_audit.py'
       - '.github/workflows/football-king-v8-8-audit.yml'
 permissions:
@@ -19,5 +21,7 @@ jobs:
           python-version: '3.12'
       - name: V8.8 fail-closed audit regression
         run: python -m unittest discover -s ops/tests -p 'test_v8_8_evidence_audit.py' -v
+      - name: V8.8 evidence gap diagnostics regression
+        run: python -m unittest discover -s ops/tests -p 'test_v8_8_evidence_gaps.py' -v
       - name: Existing core regression
         run: python -m unittest discover -s ops/tests -q
