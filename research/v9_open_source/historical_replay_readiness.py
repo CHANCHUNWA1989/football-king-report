@@ -20,6 +20,7 @@ def audit_replay_readiness(fixtures):
     """Return per-fixture missing evidence, never invented scores or probabilities."""
     results = []
     seen = set()
+    seen_match_keys = set()
     for row in fixtures:
         if not isinstance(row, dict):
             raise ValueError("fixture must be a mapping")
@@ -27,12 +28,24 @@ def audit_replay_readiness(fixtures):
         if not isinstance(fid, str) or not fid.strip() or fid in seen:
             raise ValueError("duplicate or missing fixture_id")
         seen.add(fid)
+        # A distinct fixture ID must not allow the same real-world match
+        # to enter an evaluation twice when canonical match metadata exists.
+        match_key = row.get("canonical_match_key")
+        if match_key is not None:
+            if not isinstance(match_key, str) or not match_key.strip():
+                raise ValueError("invalid canonical_match_key")
+            normalized_key = match_key.strip().casefold()
+            if normalized_key in seen_match_keys:
+                raise ValueError("duplicate canonical match")
+            seen_match_keys.add(normalized_key)
         missing = []
         kickoff = _time(row.get("kickoff_utc"))
         captured = _time(row.get("prediction_captured_utc"))
         inputs_captured = _time(row.get("inputs_captured_utc"))
         if kickoff is None:
             missing.append("valid_kickoff_utc")
+        if match_key is None:
+            missing.append("canonical_match_key")
         if captured is None or kickoff is None or captured >= kickoff:
             missing.append("verified_pre_kickoff_prediction_timestamp")
         if inputs_captured is None or kickoff is None or inputs_captured >= kickoff:
