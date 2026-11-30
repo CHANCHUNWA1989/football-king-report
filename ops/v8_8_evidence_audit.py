@@ -38,6 +38,32 @@ def audit(site, now=None):
             or selections.get("market_prices_are_not_executable") is not True
             or selections.get("model_is_uncalibrated") is not True):
         reasons.append("UNSAFE_RESEARCH_SELECTIONS")
+    # A green safety audit must never be interpreted as a production promotion.
+    # Refuse inconsistent capture clocks and unsafe nested candidate rows.
+    if gate.get("production_authorized") is True or gate.get("automatic_bets") is True:
+        reasons.append("PRODUCTION_PROMOTION_FORBIDDEN")
+    if selections.get("status") not in ("HOLD", "RESEARCH_ONLY", None):
+        reasons.append("UNSAFE_SELECTION_STATUS")
+    for field in ("selections", "reviews", "model_only_watchlist"):
+        rows = selections.get(field, [])
+        if not isinstance(rows, list):
+            reasons.append("INVALID_" + field.upper())
+            continue
+        for row in rows:
+            if not isinstance(row, dict) or (
+                row.get("production_recommendations") != "DISABLED"
+                or row.get("value_bet_verified") is not False
+                or row.get("suggested_stake") is not None
+            ):
+                reasons.append("UNSAFE_" + field.upper() + "_ITEM")
+                break
+    try:
+        checked = utc(documents.get("status", {})["checked_utc"])
+        selected = utc(selections["as_of_utc"])
+        if abs((checked - selected).total_seconds()) > 1800:
+            reasons.append("RESEARCH_CAPTURE_CLOCK_MISMATCH")
+    except (KeyError, TypeError, ValueError, OverflowError):
+        reasons.append("RESEARCH_CAPTURE_CLOCK_INVALID")
     for name in ("status", "research_selections"):
         data = documents.get(name, {})
         field = "checked_utc" if name == "status" else "as_of_utc"

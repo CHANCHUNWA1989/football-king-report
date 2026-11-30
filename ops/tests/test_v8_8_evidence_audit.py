@@ -39,6 +39,21 @@ class EvidenceAuditTests(unittest.TestCase):
         self.save()
         self.assertIn("UNSAFE_RESEARCH_SELECTIONS", audit(self.site, NOW)["reasons"])
 
+    def test_clock_mismatch_holds(self):
+        self.docs["research_selections"]["as_of_utc"] = "2026-11-30T09:00:00Z"
+        self.save()
+        self.assertIn("RESEARCH_CAPTURE_CLOCK_MISMATCH", audit(self.site, NOW)["reasons"])
+
+    def test_unsafe_nested_candidate_holds(self):
+        self.docs["research_selections"]["selections"] = [{"production_recommendations": "ENABLED", "value_bet_verified": True, "suggested_stake": 100}]
+        self.save()
+        self.assertIn("UNSAFE_SELECTIONS_ITEM", audit(self.site, NOW)["reasons"])
+
+    def test_production_authorization_holds(self):
+        self.docs["production_gate"]["production_authorized"] = True
+        self.save()
+        self.assertIn("PRODUCTION_PROMOTION_FORBIDDEN", audit(self.site, NOW)["reasons"])
+
     def test_stale_data_holds(self):
         self.docs["status"]["checked_utc"] = "2026-11-29T00:00:00Z"
         self.save()
