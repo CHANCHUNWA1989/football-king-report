@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Offline fail-closed gate for research status receipts. No network or orders."""
+"""Offline research receipt validation. Never authorizes production activity."""
 import argparse
 import json
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 REQUIRED = ("system", "commit_sha", "ci_run_url", "ci_conclusion",
             "evidence_status", "production_enabled")
 ALLOWED = {"PASS", "FAIL", "UNKNOWN", "HOLD"}
+SHA_RE = re.compile(r"[0-9a-f]{40}\Z")
+RUN_PATH_RE = re.compile(r"/[^/]+/[^/]+/actions/runs/[1-9][0-9]*\Z")
+
 def validate(receipt):
     if not isinstance(receipt, dict):
         return False, "receipt must be an object"
@@ -15,23 +20,28 @@ def validate(receipt):
         return False, "missing: " + ", ".join(missing)
     if receipt["evidence_status"] not in ALLOWED:
         return False, "invalid evidence status"
-    if type(receipt["production_enabled"]) is not bool:
-        return False, "production_enabled must be boolean"
-    if receipt["production_enabled"]:
-        return False, "production enablement is forbidden in research gate"
+    if type(receipt["production_enabled"]) is not bool or receipt["production_enabled"]:
+        return False, "production must explicitly remain disabled"
     if receipt["ci_conclusion"] != "success":
         return False, "CI has not succeeded"
     if receipt["evidence_status"] != "PASS":
         return False, "independent evidence is not PASS"
     sha = receipt["commit_sha"]
-    if not isinstance(sha, str) or len(sha) != 40 or any(c not in "0123456789abcdef" for c in sha):
+    if not isinstance(sha, str) or not SHA_RE.fullmatch(sha):
         return False, "commit SHA must be full lowercase hex"
     url = receipt["ci_run_url"]
-    if not isinstance(url, str) or not url.startswith("https://github.com/") or "/actions/runs/" not in url:
-        return False, "missing GitHub Actions run URL"
+    if not isinstance(url, str):
+        return False, "invalid CI run URL"
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        return False, "invalid CI run URL"
+    if (parsed.scheme != "https" or parsed.netloc != "github.com" or
+            not RUN_PATH_RE.fullmatch(parsed.path) or parsed.query or parsed.fragment):
+        return False, "CI URL must be an exact GitHub Actions run link"
     if not isinstance(receipt["system"], str) or not receipt["system"].strip():
         return False, "system name required"
-    return True, "offline evidence receipt valid; production remains disabled"
+    return True, "receipt schema valid; production remains disabled"
 
 def main():
     parser = argparse.ArgumentParser()
