@@ -70,6 +70,25 @@ class PairedEvidenceTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 validate_paired_evidence([record])
 
+    def test_reject_spoofed_pre_kickoff_verification(self):
+        record = sample()
+        record["pre_kickoff_verified"] = True
+        with self.assertRaises(ValueError):
+            validate_paired_evidence([record])
+
+    def test_reject_malformed_and_naive_timestamps(self):
+        for bad in ("not-a-date", "2025-01-02T16:00:00", "", 123):
+            record = sample()
+            record["captured_utc"] = bad
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                validate_paired_evidence([record])
+
+    def test_reject_result_available_before_kickoff(self):
+        record = sample()
+        record["result_available_utc"] = record["captured_utc"]
+        with self.assertRaises(ValueError):
+            validate_paired_evidence([record])
+
     def test_reject_duplicate_fixture(self):
         with self.assertRaises(ValueError):
             validate_paired_evidence([sample(), sample()])
