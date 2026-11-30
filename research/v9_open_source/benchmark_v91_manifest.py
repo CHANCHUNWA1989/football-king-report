@@ -27,7 +27,7 @@ def measure_manifest_load(n=10000):
                      "result_available_utc": (kickoff+timedelta(hours=3)).isoformat(),
                      "result_source_a": "synthetic-a", "result_source_b": "synthetic-b",
                      "result_url_a": f"https://example.org/a/{i}",
-                     "result_url_b": f"https://example.org/b/{i}",
+                     "result_url_b": f"https://example.net/b/{i}",
                      "home_goals": i%4, "away_goals": i%3})
     build_seconds = time.monotonic() - total_started
     started = time.monotonic()
