@@ -1,4 +1,9 @@
 import unittest
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from market_blocker_report import report
 
@@ -30,6 +35,24 @@ class Tests(unittest.TestCase):
         self.assertEqual(r["research_gate"], "HOLD")
         self.assertIn("INVALID_INPUT", r["blockers"])
         self.assertEqual(r["production_recommendations"], "DISABLED")
+    def test_cli_writes_read_only_receipt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            market = root / "market.json"
+            collection = root / "collection.json"
+            receipt = root / "nested" / "receipt.json"
+            market.write_text(json.dumps(self.market), encoding="utf-8")
+            collection.write_text(json.dumps(self.collection), encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(Path(__file__).with_name("market_blocker_report.py")),
+                 "--market", str(market), "--collection", str(collection),
+                 "--output", str(receipt)],
+                capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            payload = json.loads(receipt.read_text(encoding="utf-8"))
+            self.assertEqual(payload["research_gate"], "HOLD")
+            self.assertEqual(payload["production_recommendations"], "DISABLED")
+            self.assertEqual(json.loads(result.stdout), payload)
     def test_collector_success_not_market_success(self):
         self.assertTrue(report(self.market,self.collection,NOW)["collector_success_does_not_imply_fresh_market"])
 if __name__=="__main__":
