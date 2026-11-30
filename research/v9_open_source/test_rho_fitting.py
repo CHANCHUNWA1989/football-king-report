@@ -31,6 +31,13 @@ class RhoFittingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             fit_rho(data, captured_utc=datetime(2025, 3, 1, tzinfo=timezone.utc), rate_provenance=provenance(data))
 
+    def test_reject_result_available_before_kickoff(self):
+        history = rows()
+        history[0]["final_available_utc"] = history[0]["kickoff_utc"] - timedelta(seconds=1)
+        with self.assertRaises(ValueError):
+            fit_rho(history, captured_utc=datetime(2025, 3, 1, tzinfo=timezone.utc),
+                    rate_provenance=provenance(history))
+
     def test_reject_direct_call_without_provenance(self):
         with self.assertRaises(ValueError):
             fit_rho(rows(), captured_utc=datetime(2025, 3, 1, tzinfo=timezone.utc))
