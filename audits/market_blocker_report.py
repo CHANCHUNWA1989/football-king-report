@@ -1,7 +1,7 @@
 """Read-only incident report: distinguish successful collector runs from usable odds."""
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from inspect_market_freshness import inspect, utc
 
@@ -19,9 +19,11 @@ def report(market, collection, now):
     quota = collection.get("quota")
     if not isinstance(quota, dict):
         quota = {}
+    hkt = timezone(timedelta(hours=8))
     return {
         "schema": "football-king-offline-market-blocker-v1",
         "checked_at_utc": now.astimezone(timezone.utc).isoformat(),
+        "checked_at_hkt": now.astimezone(hkt).isoformat(),
         "market_age_hours": age(market),
         "collection_status_age_hours": age(collection),
         "collection_status": collection.get("collection_status"),
