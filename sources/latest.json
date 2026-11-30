@@ -1,7 +1,7 @@
 {
   "schema": "football-king-extra-source-audit-v1",
-  "started_utc": "2026-11-30T02:56:44.114278+00:00",
-  "collected_utc": "2026-11-30T03:01:53.517848+00:00",
+  "started_utc": "2026-11-30T14:26:33.432870+00:00",
+  "collected_utc": "2026-11-30T14:31:44.535981+00:00",
   "source_tier": "FREE_ONLY",
   "status": "RESEARCH_ONLY",
   "providers": [
@@ -1026,10 +1026,10 @@
     },
     {
       "league": "laliga",
-      "home": "Celta Vigo",
-      "away": "Villarreal",
-      "kickoff_utc": "2026-11-29T17:30:00+00:00",
-      "provider_event_id": "2506301",
+      "home": "Espanyol",
+      "away": "Getafe",
+      "kickoff_utc": "2026-11-30T20:00:00+00:00",
+      "provider_event_id": "2506303",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "thesportsdb"
@@ -1157,10 +1157,10 @@
     },
     {
       "league": "laliga",
-      "home": "Espanyol",
-      "away": "Getafe",
-      "kickoff_utc": "2026-11-30T20:00:00+00:00",
-      "provider_event_id": "2506303",
+      "home": "Celta Vigo",
+      "away": "Villarreal",
+      "kickoff_utc": "2026-11-29T17:30:00+00:00",
+      "provider_event_id": "2506301",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "thesportsdb"
