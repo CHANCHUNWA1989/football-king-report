@@ -1,0 +1,2 @@
+penaltyblog==1.13.2
+dixon-coles==0.1.0
