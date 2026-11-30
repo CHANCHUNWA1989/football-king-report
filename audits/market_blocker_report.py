@@ -42,10 +42,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--market", type=Path, default=Path("market/latest.json"))
     parser.add_argument("--collection", type=Path, default=Path("market/collection_status.json"))
+    parser.add_argument("--output", type=Path, help="Optional JSON evidence receipt path")
     args = parser.parse_args()
     market = json.loads(args.market.read_text(encoding="utf-8"))
     collection = json.loads(args.collection.read_text(encoding="utf-8"))
-    print(json.dumps(report(market, collection, datetime.now(timezone.utc)), sort_keys=True))
+    payload = json.dumps(report(market, collection, datetime.now(timezone.utc)), sort_keys=True) + "\n"
+    print(payload, end="")
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(payload, encoding="utf-8")
     return 0
 
 if __name__ == "__main__":
