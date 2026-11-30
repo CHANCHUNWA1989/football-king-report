@@ -24,6 +24,7 @@ def validate_paired_evidence(records):
     ids = set()
     normalized = []
     same_host_fixtures = 0
+    from math import isfinite
     for record in records:
         required = ("fixture_id", "kickoff_utc", "captured_utc",
                     "baseline_version", "challenger_version",
@@ -66,13 +67,18 @@ def validate_paired_evidence(records):
             raise ValueError("invalid prediction/result chronology")
         for key in ("baseline_probs", "challenger_probs"):
             p = record[key]
-            from math import isfinite
             if not isinstance(p, (tuple, list)) or len(p) != 3 or any(
                     type(v) not in (int, float) or not isfinite(v) or v < 0 or v > 1 for v in p
             ) or abs(sum(p) - 1) > 1e-8:
                 raise ValueError("invalid probabilities")
         if any(type(record[k]) is not int or record[k] < 0 for k in ("home_goals", "away_goals")):
             raise ValueError("invalid score")
+        # Explicitly reject any input that pretends to provide authenticated
+        # provenance or immutable capture through caller-controlled metadata.
+        for key in ("independent_sources_authenticated", "immutable_capture_verified",
+                    "promotion_eligible"):
+            if record.get(key) is True:
+                raise ValueError("caller-supplied certification flags forbidden")
         normalized.append(record)
     digest = sha256(json.dumps(sorted(normalized, key=lambda x: x["fixture_id"]),
                                sort_keys=True, separators=(",", ":")).encode()).hexdigest()
