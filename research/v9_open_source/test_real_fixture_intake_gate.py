@@ -37,6 +37,23 @@ class RealFixtureIntakeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 classify_real_fixture_intake(row)
 
+    def test_malformed_https_urls_rejected(self):
+        for url in ("https://", "https://user:pass@example.org/a",
+                    "http://example.org/a", "https:///missing-host"):
+            with self.subTest(url=url):
+                row = fixture()
+                row["source_urls"] = [url]
+                with self.assertRaises(ValueError):
+                    classify_real_fixture_intake(row)
+
+    def test_future_forecast_capture_rejected(self):
+        row = fixture()
+        row["kickoff_utc"] = "2099-01-02T00:00:00Z"
+        row["forecast"] = {"captured_utc": "2099-01-01T00:00:00Z",
+                           "model_version": "research-poisson"}
+        with self.assertRaises(ValueError):
+            classify_real_fixture_intake(row)
+
     def test_no_source_rejected(self):
         row = fixture()
         row["source_urls"] = []
