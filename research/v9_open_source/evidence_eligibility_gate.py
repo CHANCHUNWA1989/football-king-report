@@ -33,6 +33,8 @@ def classify_evidence(records, *, verifier_attestations=None):
         ts = datetime.fromisoformat(att["verified_utc"].replace("Z", "+00:00"))
         if ts.tzinfo is None:
             raise ValueError("unaware verification timestamp")
+        if ts.astimezone(timezone.utc) > datetime.now(timezone.utc):
+            raise ValueError("verification timestamp is in the future")
         if ts.astimezone(timezone.utc) < result_available_by_id[fid]:
             raise ValueError("verification timestamp predates result availability")
         attested.add(fid)
