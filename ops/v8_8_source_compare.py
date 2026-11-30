@@ -5,10 +5,22 @@ Matching self-reported records are NOT independent publisher authentication.
 import argparse
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
 SHA = re.compile(r"^[0-9a-f]{64}$")
+def _utc(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if stamp.tzinfo is None or stamp.utcoffset().total_seconds() != 0:
+            return None
+        return stamp.astimezone(timezone.utc)
+    except (ValueError, TypeError, OverflowError):
+        return None
+
 def _valid(receipt):
     if not isinstance(receipt, dict):
         return False
@@ -29,7 +41,18 @@ def _valid(receipt):
         return False
     if not isinstance(score, list) or len(score) != 2 or any(type(v) is not int or not 0 <= v <= 50 for v in score):
         return False
-    return all(isinstance(receipt.get(k), str) and receipt[k].strip() for k in ("home", "away", "collected_utc"))
+    if not all(isinstance(receipt.get(k), str) and receipt[k].strip() for k in ("home", "away", "collected_utc")):
+        return False
+    if _utc(receipt["collected_utc"]) is None:
+        return False
+    kickoff = receipt.get("kickoff_utc_claim")
+    if kickoff is not None:
+        parsed_kickoff = _utc(kickoff)
+        if parsed_kickoff is None or _utc(receipt["collected_utc"]) < parsed_kickoff:
+            return False
+    match_id = receipt.get("match_id")
+    return match_id is None or (type(match_id) is int and match_id > 0)
+
 
 def compare(a, b):
     reasons = []
@@ -44,6 +67,8 @@ def compare(a, b):
             reasons.append("SAME_SOURCE_HOST")
         if a.get("source") == b.get("source"):
             reasons.append("SAME_DECLARED_SOURCE")
+        if a.get("match_id") is not None and b.get("match_id") is not None and a["match_id"] != b["match_id"]:
+            reasons.append("FIXTURE_MATCH_ID_MISMATCH")
         for key in ("league_shortcut", "kickoff_utc_claim", "home", "away"):
             if a.get(key) != b.get(key):
                 reasons.append("FIXTURE_" + key.upper() + "_MISMATCH")

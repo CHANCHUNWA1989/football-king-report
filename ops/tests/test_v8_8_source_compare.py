@@ -28,3 +28,22 @@ class SourceComparisonTests(unittest.TestCase):
     def test_invalid_receipt(self):
         r=compare({},receipt("two","b.example.org","b"))
         self.assertEqual(r["reasons"],["INVALID_RECEIPT"])
+
+    def test_mismatched_match_id(self):
+        a=receipt("one","a.example.org","a")
+        b=receipt("two","b.example.org","b")
+        a["match_id"]=42
+        b["match_id"]=43
+        self.assertIn("FIXTURE_MATCH_ID_MISMATCH",compare(a,b)["reasons"])
+    def test_invalid_collection_clock(self):
+        a=receipt("one","a.example.org","a")
+        a["collected_utc"]="not-a-date"
+        self.assertIn("INVALID_RECEIPT",compare(a,receipt("two","b.example.org","b"))["reasons"])
+    def test_collection_before_kickoff(self):
+        a=receipt("one","a.example.org","a")
+        a["collected_utc"]="2026-11-29T12:00:00Z"
+        self.assertIn("INVALID_RECEIPT",compare(a,receipt("two","b.example.org","b"))["reasons"])
+    def test_non_utc_clock(self):
+        a=receipt("one","a.example.org","a")
+        a["collected_utc"]="2026-11-30T20:00:00+08:00"
+        self.assertIn("INVALID_RECEIPT",compare(a,receipt("two","b.example.org","b"))["reasons"])
