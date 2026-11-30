@@ -735,6 +735,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: V8.8 independent evidence audit before Pages upload
+        run: python ops/v8_8_evidence_audit.py --site app/site
+
       - name: Upload mobile report and public quality evidence
         id: pages_upload
         # Website transport is noncritical to sealed research; deploy_site
