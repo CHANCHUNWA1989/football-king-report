@@ -13,6 +13,10 @@ def classify_evidence(records, *, verifier_attestations=None):
     structural = validate_paired_evidence(records)
     attestations = list(verifier_attestations or [])
     ids = {r["fixture_id"] for r in records}
+    result_available_by_id = {
+        r["fixture_id"]: datetime.fromisoformat(r["result_available_utc"].replace("Z", "+00:00")).astimezone(timezone.utc)
+        for r in records
+    }
     attested = set()
     for att in attestations:
         if not isinstance(att, dict) or any(k not in att for k in
@@ -29,6 +33,8 @@ def classify_evidence(records, *, verifier_attestations=None):
         ts = datetime.fromisoformat(att["verified_utc"].replace("Z", "+00:00"))
         if ts.tzinfo is None:
             raise ValueError("unaware verification timestamp")
+        if ts.astimezone(timezone.utc) < result_available_by_id[fid]:
+            raise ValueError("verification timestamp predates result availability")
         attested.add(fid)
     return {"fixture_count": len(ids), "manifest_sha256": structural["manifest_sha256"],
             "attestation_metadata_count": len(attested),
