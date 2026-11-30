@@ -39,6 +39,13 @@ class PairedEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_paired_evidence([record])
 
+    def test_same_parent_domain_rejected(self):
+        record = sample()
+        record["result_url_a"] = "https://scores.example.org/a"
+        record["result_url_b"] = "https://news.example.org/b"
+        with self.assertRaises(ValueError):
+            validate_paired_evidence([record])
+
     def test_distinct_hosts_still_not_authenticated(self):
         record = sample()
         record["result_url_b"] = "https://other.example.net/b"
