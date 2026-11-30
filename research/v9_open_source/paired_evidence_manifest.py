@@ -11,7 +11,10 @@ from urllib.parse import urlsplit
 def _utc(s):
     if not isinstance(s, str):
         raise ValueError("ISO timestamp required")
-    d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    try:
+        d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except (ValueError, OverflowError) as exc:
+        raise ValueError("invalid ISO timestamp") from exc
     if d.tzinfo is None:
         raise ValueError("aware timestamp required")
     return d.astimezone(timezone.utc)
@@ -65,6 +68,10 @@ def validate_paired_evidence(records):
                                         ("captured_utc", "kickoff_utc", "result_available_utc"))
         if not captured < kickoff < available:
             raise ValueError("invalid prediction/result chronology")
+        # Model inputs are not accepted as proof of pre-kickoff availability.
+        # A caller cannot override chronology with a self-asserted flag.
+        if record.get("pre_kickoff_verified") is True:
+            raise ValueError("caller-supplied pre-kickoff verification forbidden")
         for key in ("baseline_probs", "challenger_probs"):
             p = record[key]
             if not isinstance(p, (tuple, list)) or len(p) != 3 or any(
