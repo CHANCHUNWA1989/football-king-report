@@ -1,0 +1,60 @@
+"""Read-only, bounded multi-archive evidence diagnostic. Never certifies samples."""
+import argparse
+import base64
+import binascii
+import json
+from pathlib import Path
+from ops.forward_evidence_pipeline import audit_batches, MAX_BATCHES, MAX_BATCH_BYTES
+from ops.forward_forecast_binding import MAX_ROWS
+
+def inspect_manifest(manifest):
+    if not isinstance(manifest, dict) or manifest.get("schema") != "football-king-v8-8-batch-manifest-v1":
+        raise ValueError("INVALID_MANIFEST_SCHEMA")
+    items = manifest.get("batches")
+    if not isinstance(items, list) or len(items) > MAX_BATCHES:
+        raise ValueError("INVALID_BATCH_COUNT")
+    batches = []
+    size = rows = 0
+    for item in items:
+        if not isinstance(item, dict) or set(item) != {"archive_base64", "expected_sha256", "claims"}:
+            raise ValueError("INVALID_BATCH")
+        try:
+            raw = base64.b64decode(item["archive_base64"], validate=True)
+        except (ValueError, TypeError, binascii.Error):
+            raise ValueError("INVALID_BASE64_ARCHIVE") from None
+        if not isinstance(item["expected_sha256"], str) or not isinstance(item["claims"], list):
+            raise ValueError("INVALID_BATCH_FIELDS")
+        size += len(raw)
+        rows += len(item["claims"])
+        if size > MAX_BATCH_BYTES or rows > MAX_ROWS:
+            raise ValueError("AGGREGATE_BUDGET_EXCEEDED")
+        batches.append({"raw": raw, "expected_sha256": item["expected_sha256"], "claims": item["claims"]})
+    result = audit_batches(batches)
+    # These diagnostics cannot authenticate publisher independence or real outcomes.
+    return {"schema": "football-king-v8-8-batch-diagnostic-v1",
+            "status": "HOLD", "production_recommendations": "DISABLED",
+            "authenticated_samples": 0, "formal_metrics": None,
+            "batch_count": result["batch_count"],
+            "candidate_count": result["candidate_count"],
+            "distinct_exact_fixture_count": result["distinct_exact_fixture_count"],
+            "repeated_observation_count": result["repeated_observation_count"],
+            "conflicting_fixture_count": result["conflicting_fixture_count"],
+            "reports": result["reports"]}
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--manifest", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    path = Path(args.manifest)
+    if path.stat().st_size > 90 * 1024 * 1024:
+        raise ValueError("MANIFEST_TOO_LARGE")
+    result = inspect_manifest(json.loads(path.read_text(encoding="utf-8")))
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"status": "HOLD", "candidate_count": result["candidate_count"],
+                      "authenticated_samples": 0, "conflicts": result["conflicting_fixture_count"]}))
+
+if __name__ == "__main__":
+    main()
