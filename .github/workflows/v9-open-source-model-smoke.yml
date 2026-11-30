@@ -26,6 +26,6 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r research/v9_open_source/requirements.txt
           python -m pip check
-      - name: Offline import and metadata smoke test
+      - name: Offline independent probability invariants\n        run: python -m unittest discover -s research/v9_open_source -p 'test_*.py' -v\n      - name: Offline import and metadata smoke test
         run: |
           python research/v9_open_source/smoke.py
