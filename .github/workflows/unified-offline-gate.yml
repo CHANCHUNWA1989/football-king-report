@@ -31,4 +31,12 @@ jobs:
       - name: Offline gate regression tests
         run: cd audits && python -m unittest -v test_audit_gate.py test_classify_ci_failure.py test_inspect_market_freshness.py test_checked_in_market_hold.py test_market_blocker_report.py
       - name: Print read-only market blocker report (HOLD is expected)
-        run: python audits/market_blocker_report.py --market market/latest.json --collection market/collection_status.json
+        run: python audits/market_blocker_report.py --market market/latest.json --collection market/collection_status.json --output audits/market-blocker-receipt.json
+      - name: Upload research blocker receipt (never production certification)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-blocker-receipt
+          path: audits/market-blocker-receipt.json
+          if-no-files-found: warn
+          retention-days: 7
