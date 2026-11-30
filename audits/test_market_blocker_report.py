@@ -25,6 +25,11 @@ class Tests(unittest.TestCase):
         r=report(self.market,self.collection,NOW)
         self.assertIsNone(r["market_age_hours"])
         self.assertIn("INVALID_TIMESTAMP",r["blockers"])
+    def test_non_mapping_inputs_fail_closed(self):
+        r=report(None, [], NOW)
+        self.assertEqual(r["research_gate"], "HOLD")
+        self.assertIn("INVALID_INPUT", r["blockers"])
+        self.assertEqual(r["production_recommendations"], "DISABLED")
     def test_collector_success_not_market_success(self):
         self.assertTrue(report(self.market,self.collection,NOW)["collector_success_does_not_imply_fresh_market"])
 if __name__=="__main__":
