@@ -12,7 +12,11 @@ def report(market, collection, now):
             return round((now - utc(data["as_of_utc"])).total_seconds() / 3600, 2)
         except (KeyError, TypeError, ValueError, OverflowError):
             return None
-    quota = collection.get("quota") if isinstance(collection, dict) else None
+    if not isinstance(market, dict):
+        market = {}
+    if not isinstance(collection, dict):
+        collection = {}
+    quota = collection.get("quota")
     if not isinstance(quota, dict):
         quota = {}
     return {
