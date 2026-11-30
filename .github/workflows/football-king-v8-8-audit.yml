@@ -8,6 +8,8 @@ on:
       - 'ops/v8_8_batch_diagnostic.py'
       - 'ops/v8_8_openligadb_snapshot.py'
       - 'ops/v8_8_openligadb_fetch.py'
+      - 'ops/v8_8_source_compare.py'
+      - 'ops/tests/test_v8_8_source_compare.py'
       - 'ops/tests/test_v8_8_openligadb_fetch.py'
       - 'ops/tests/test_v8_8_source_workflow.py'
       - '.github/workflows/football-king-v8-8-source-snapshot.yml'
@@ -37,5 +39,7 @@ jobs:
         run: python -m unittest discover -s ops/tests -p 'test_v8_8_openligadb_snapshot.py' -v
       - name: V8.8 OpenLigaDB fetch boundary regression
         run: python -m unittest discover -s ops/tests -p 'test_v8_8_openligadb_fetch.py' -v
+      - name: V8.8 two-source receipt comparison regression
+        run: python -m unittest discover -s ops/tests -p 'test_v8_8_source_compare.py' -v
       - name: Existing core regression
         run: python -m unittest discover -s ops/tests -q
