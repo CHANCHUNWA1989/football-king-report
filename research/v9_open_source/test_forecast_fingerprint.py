@@ -6,7 +6,8 @@ def sample():
     return {"fixture_id": "historical-example", "model_version": "poisson-research",
             "captured_utc": "2025-01-01T16:00:00Z",
             "kickoff_utc": "2025-01-01T18:00:00Z",
-            "home_win": 0.4, "draw": 0.3, "away_win": 0.3}
+            "home_win": 0.4, "draw": 0.3, "away_win": 0.3,
+            "model_inputs": {"home_rate": 1.2, "away_rate": 1.0}}
 
 
 class ForecastFingerprintTests(unittest.TestCase):
@@ -44,6 +45,12 @@ class ForecastFingerprintTests(unittest.TestCase):
             a["home_win"] = v
             with self.assertRaises(ValueError):
                 fingerprint_forecast(a)
+
+    def test_missing_model_inputs_rejected(self):
+        a = sample()
+        del a["model_inputs"]
+        with self.assertRaises(ValueError):
+            fingerprint_forecast(a)
 
     def test_model_inputs_affect_fingerprint(self):
         a = sample()
