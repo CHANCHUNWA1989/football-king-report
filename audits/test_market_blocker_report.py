@@ -15,6 +15,10 @@ class Tests(unittest.TestCase):
         self.market = {"as_of_utc":ts(240),"event_count":108,"missing_markets":["totals"],"handicap_and_totals_verified":False}
         self.collection = {"as_of_utc":ts(1),"collection_status":"HOLD","collection_reason":"FREE_QUOTA_GUARD",
                            "quota":{"used":359,"remaining":141,"last":0},"production_recommendations":"DISABLED"}
+    def test_hong_kong_timestamp(self):
+        r=report(self.market,self.collection,NOW)
+        self.assertEqual(r["checked_at_hkt"], "2026-11-30T18:00:00+08:00")
+        self.assertEqual(r["checked_at_utc"], "2026-11-30T10:00:00+00:00")
     def test_distinct_ages(self):
         r=report(self.market,self.collection,NOW)
         self.assertEqual(r["market_age_hours"],240)
