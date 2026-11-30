@@ -24,6 +24,14 @@ class RateProvenanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_rate_provenance([self.row], captured_utc=self.cutoff)
 
+    def test_reject_nonfinite_and_nonpositive_rates(self):
+        for invalid in (float("nan"), float("inf"), -1.0, 0, True):
+            with self.subTest(invalid=invalid):
+                row = dict(self.row)
+                row["home_rate"] = invalid
+                with self.assertRaises(ValueError):
+                    validate_rate_provenance([row], captured_utc=self.cutoff)
+
     def test_reject_duplicate_fixture(self):
         with self.assertRaises(ValueError):
             validate_rate_provenance([self.row, self.row], captured_utc=self.cutoff)
