@@ -35,7 +35,19 @@ def fingerprint_forecast(record):
         raise ValueError("invalid probabilities")
     if abs(sum(probs) - 1.0) > 1e-8:
         raise ValueError("probabilities must sum to one")
-    # Any declared model inputs must be fingerprinted too; otherwise two forecasts\n    # with different underlying rates can share a digest when probabilities match.\n    model_inputs = record.get("model_inputs")\n    if model_inputs is not None:\n        if not isinstance(model_inputs, dict) or not model_inputs:\n            raise ValueError("model_inputs must be a nonempty object")\n        for key, value in model_inputs.items():\n            if not isinstance(key, str) or not key.strip():\n                raise ValueError("invalid model input key")\n            if type(value) not in (int, float, str) or (\n                    type(value) in (int, float) and not isfinite(value)):\n                raise ValueError("invalid model input value")\n    canonical = {"fixture_id": record["fixture_id"], "model_version": record["model_version"],
+    # Any declared model inputs must be fingerprinted too; otherwise two forecasts
+    # with different underlying rates can share a digest when probabilities match.
+    model_inputs = record.get("model_inputs")
+    if model_inputs is not None:
+        if not isinstance(model_inputs, dict) or not model_inputs:
+            raise ValueError("model_inputs must be a nonempty object")
+        for key, value in model_inputs.items():
+            if not isinstance(key, str) or not key.strip():
+                raise ValueError("invalid model input key")
+            if type(value) not in (int, float, str) or (
+                    type(value) in (int, float) and not isfinite(value)):
+                raise ValueError("invalid model input value")
+    canonical = {"fixture_id": record["fixture_id"], "model_version": record["model_version"],
                  "captured_utc": times[0].isoformat(), "kickoff_utc": times[1].isoformat(),
                  "probs": probs, "model_inputs": model_inputs}
     digest = sha256(json.dumps(canonical, sort_keys=True, separators=(",", ":"),
