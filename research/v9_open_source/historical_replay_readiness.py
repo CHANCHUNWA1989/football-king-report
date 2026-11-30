@@ -48,8 +48,9 @@ def audit_replay_readiness(fixtures):
         if not isinstance(probs, (list, tuple)) or len(probs) != 3 or any(type(x) not in (int, float) or not isfinite(x) or x < 0 or x > 1 for x in probs) or abs(sum(probs) - 1) > 1e-8:
             missing.append("valid_pre_kickoff_probs_1x2")
         # User-provided timestamps and hashes alone are NOT proof of independent capture.
-        if row.get("independent_archive_verified") is not True:
-            missing.append("independently_verified_pre_kickoff_archive")
+        # Caller-controlled flags are not independent verification evidence.
+        # Until an external verifier is integrated, fail closed unconditionally.
+        missing.append("independently_verified_pre_kickoff_archive")
         results.append({"fixture_id": fid, "structurally_ready": not missing,
                         "missing": missing, "research_only": True,
                         "certified_oos_sample_increment": 0,
