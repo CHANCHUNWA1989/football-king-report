@@ -26,6 +26,7 @@ class BatchDiagnosticTests(unittest.TestCase):
         self.assertEqual(x["distinct_archive_digest_count"], 1)
         self.assertEqual(x["repeated_archive_digest_count"], 1)
         self.assertEqual(x["review_queue_count"], 2)
+        self.assertEqual(sum(x["review_priority_counts"].values()), 2)
         self.assertTrue(all("REPEATED_FIXTURE_OBSERVATION" in q["reasons"] for q in x["review_queue"]))
         self.assertEqual(x["authenticated_samples"], 0)
 
@@ -66,6 +67,11 @@ class BatchDiagnosticTests(unittest.TestCase):
         self.assertEqual(x["review_queue"], [])
         self.assertEqual(x["authenticated_samples"], 0)
         self.assertTrue(x["requires_independent_source_attestation"])
+
+    def test_priority_counts_match_queue(self):
+        x = inspect_manifest({"schema": "football-king-v8-8-batch-manifest-v1", "batches": []})
+        self.assertEqual(x["review_priority_counts"], {})
+        self.assertEqual(x["review_queue_count"], 0)
 
     def test_invalid_digest_rejected(self):
         with self.assertRaises(ValueError):

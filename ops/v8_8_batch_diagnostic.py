@@ -53,13 +53,17 @@ def inspect_manifest(manifest):
             for reason in set(row.get("reasons", [])) | set(row.get("cross_archive_reasons", [])):
                 reasons[reason] += 1
     # A review queue points to batch/claim indices, not untrusted source payloads.
+    severe = ("MISMATCH", "CONFLICT", "INVALID", "UNREADABLE", "DUPLICATE", "REUSED", "NO_EXACT", "AMBIGUOUS")
     review_queue = []
     for batch_index, report in enumerate(result["reports"]):
         for row in report["rows"]:
             flags = sorted(set(row.get("reasons", [])) | set(row.get("cross_archive_reasons", [])))
             if flags:
                 review_queue.append({"batch_index": batch_index, "claim_index": row["index"],
+                                     "priority": "HIGH" if any(any(token in flag for token in severe) for flag in flags) else "REVIEW",
                                      "reasons": flags})
+    review_queue.sort(key=lambda row: (row["priority"] != "HIGH", row["batch_index"], row["claim_index"]))
+    priority_counts = dict(sorted(Counter(row["priority"] for row in review_queue).items()))
     # These diagnostics cannot authenticate publisher independence or real outcomes.
     return {"schema": "football-king-v8-8-batch-diagnostic-v1",
             "status": "HOLD", "production_recommendations": "DISABLED",
@@ -74,6 +78,7 @@ def inspect_manifest(manifest):
             "reason_observation_counts": dict(sorted(reasons.items())),
             "review_queue": review_queue,
             "review_queue_count": len(review_queue),
+            "review_priority_counts": priority_counts,
             "requires_independent_source_attestation": True,
             "candidate_counts_are_not_authenticated": True,
             "reports": result["reports"]}
