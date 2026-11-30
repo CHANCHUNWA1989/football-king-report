@@ -7,6 +7,8 @@ on:
       - 'audits/inspect_market_freshness.py'
       - 'audits/test_inspect_market_freshness.py'
       - 'audits/test_checked_in_market_hold.py'
+      - 'audits/market_blocker_report.py'
+      - 'audits/test_market_blocker_report.py'
       - 'market/latest.json'
       - 'market/collection_status.json'
       - '.github/workflows/unified-offline-gate.yml'
@@ -25,4 +27,4 @@ jobs:
         with:
           python-version: '3.12'
       - name: Offline gate regression tests
-        run: cd audits && python -m unittest -v test_audit_gate.py test_classify_ci_failure.py test_inspect_market_freshness.py test_checked_in_market_hold.py
+        run: cd audits && python -m unittest -v test_audit_gate.py test_classify_ci_failure.py test_inspect_market_freshness.py test_checked_in_market_hold.py test_market_blocker_report.py
