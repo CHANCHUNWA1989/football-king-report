@@ -5,7 +5,6 @@ does not use the upstream dixon_coles package, and cannot authorize promotion.
 """
 from datetime import datetime, timezone
 from math import log, isfinite
-from dixon_coles_correction import corrected_1x2
 from rate_provenance_gate import validate_rate_provenance
 
 
@@ -41,13 +40,12 @@ def fit_rho(rows, *, captured_utc, candidates=None, rate_provenance=None):
     candidates = list(candidates)
     if not candidates:
         raise ValueError("rho candidate grid required")
-    from math import exp, factorial
     for row in rows:
         if not isinstance(row, dict) or any(k not in row for k in
             ("kickoff_utc", "final_available_utc", "home_goals", "away_goals", "home_rate", "away_rate")):
             raise ValueError("missing historical rate or result")
-        if _utc(row["kickoff_utc"]) >= cutoff or _utc(row["final_available_utc"]) >= cutoff:
-            raise ValueError("future result in rho fit")
+        if not _utc(row["kickoff_utc"]) < _utc(row["final_available_utc"]) < cutoff:
+            raise ValueError("result unavailable in valid training window")
         if any(type(row[k]) is not int or row[k] < 0 for k in ("home_goals", "away_goals")):
             raise ValueError("invalid final score")
         if any(type(row[k]) not in (int, float) or not isfinite(row[k]) or row[k] <= 0
