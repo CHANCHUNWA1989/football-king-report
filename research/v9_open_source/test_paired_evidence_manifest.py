@@ -10,7 +10,7 @@ def sample():
             "result_available_utc": "2025-01-02T21:00:00Z",
             "result_source_a": "source-a", "result_source_b": "source-b",
             "result_url_a": "https://example.org/a",
-            "result_url_b": "https://example.org/b",
+            "result_url_b": "https://example.net/b",
             "home_goals": 2, "away_goals": 1}
 
 
@@ -33,11 +33,11 @@ class PairedEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_paired_evidence([r])
 
-    def test_same_host_is_reported_not_mistaken_for_independence(self):
-        result = validate_paired_evidence([sample()])
-        self.assertEqual(result["same_host_fixture_count"], 1)
-        self.assertFalse(result["all_result_pairs_distinct_hosts"])
-        self.assertFalse(result["independent_sources_authenticated"])
+    def test_same_host_is_rejected(self):
+        record = sample()
+        record["result_url_b"] = "https://example.org/other"
+        with self.assertRaises(ValueError):
+            validate_paired_evidence([record])
 
     def test_distinct_hosts_still_not_authenticated(self):
         record = sample()
