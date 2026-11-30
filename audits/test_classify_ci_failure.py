@@ -13,6 +13,13 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(classify({"conclusion":"success"}), "SUCCESS_CHECK_ARTIFACTS")
     def test_unknown(self):
         self.assertEqual(classify({}), "UNKNOWN_NOT_FAILED")
+    def test_invalid_steps_fail_closed(self):
+        for steps in ({}, "bad", [None]):
+            self.assertEqual(classify({"conclusion":"failure","runner_name":"","steps":steps}),
+                             "UNKNOWN_INVALID_STEPS")
+    def test_missing_steps_is_pre_step(self):
+        self.assertEqual(classify({"conclusion":"failure","runner_name":None}),
+                         "PRE_STEP_FAILURE_INVESTIGATE_RUNNER_OR_POLICY")
     def test_no_invented_step(self):
         self.assertEqual(classify({"conclusion":"failure","runner_name":"runner-1","steps":[]}),
                          "FAILURE_WITHOUT_IDENTIFIED_STEP")
