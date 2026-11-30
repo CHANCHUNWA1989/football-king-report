@@ -44,6 +44,13 @@ class PairedManifestEvaluatorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate_paired_manifest([r])
 
+    def test_reject_same_parent_domain(self):
+        r = sample()
+        r["result_url_a"] = "https://scores.example.org/a"
+        r["result_url_b"] = "https://news.example.org/b"
+        with self.assertRaises(ValueError):
+            evaluate_paired_manifest([r])
+
     def test_reject_duplicate_fixture(self):
         with self.assertRaises(ValueError):
             evaluate_paired_manifest([sample(), sample()])
