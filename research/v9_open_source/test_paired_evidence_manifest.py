@@ -62,6 +62,14 @@ class PairedEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_paired_evidence([record])
 
+    def test_reject_forged_certification_flags(self):
+        for key in ("independent_sources_authenticated",
+                    "immutable_capture_verified", "promotion_eligible"):
+            record = sample()
+            record[key] = True
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate_paired_evidence([record])
+
     def test_reject_duplicate_fixture(self):
         with self.assertRaises(ValueError):
             validate_paired_evidence([sample(), sample()])
