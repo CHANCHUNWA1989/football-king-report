@@ -38,15 +38,14 @@ def fingerprint_forecast(record):
     # Any declared model inputs must be fingerprinted too; otherwise two forecasts
     # with different underlying rates can share a digest when probabilities match.
     model_inputs = record.get("model_inputs")
-    if model_inputs is not None:
-        if not isinstance(model_inputs, dict) or not model_inputs:
-            raise ValueError("model_inputs must be a nonempty object")
-        for key, value in model_inputs.items():
-            if not isinstance(key, str) or not key.strip():
-                raise ValueError("invalid model input key")
-            if type(value) not in (int, float, str) or (
+    if not isinstance(model_inputs, dict) or not model_inputs:
+        raise ValueError("model_inputs must be a nonempty object")
+    for key, value in model_inputs.items():
+        if not isinstance(key, str) or not key.strip():
+            raise ValueError("invalid model input key")
+        if type(value) not in (int, float, str) or (
                     type(value) in (int, float) and not isfinite(value)):
-                raise ValueError("invalid model input value")
+            raise ValueError("invalid model input value")
     canonical = {"fixture_id": record["fixture_id"], "model_version": record["model_version"],
                  "captured_utc": times[0].isoformat(), "kickoff_utc": times[1].isoformat(),
                  "probs": probs, "model_inputs": model_inputs}
