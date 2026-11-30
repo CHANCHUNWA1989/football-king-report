@@ -18,6 +18,8 @@ def inspect_manifest(manifest):
         raise ValueError("INVALID_BATCH_COUNT")
     batches = []
     size = rows = 0
+    seen_archives = set()
+    repeated_archives = 0
     for item in items:
         if not isinstance(item, dict) or set(item) != {"archive_base64", "expected_sha256", "claims"}:
             raise ValueError("INVALID_BATCH")
@@ -40,6 +42,9 @@ def inspect_manifest(manifest):
         rows += len(item["claims"])
         if size > MAX_BATCH_BYTES or rows > MAX_ROWS:
             raise ValueError("AGGREGATE_BUDGET_EXCEEDED")
+        if item["expected_sha256"] in seen_archives:
+            repeated_archives += 1
+        seen_archives.add(item["expected_sha256"])
         batches.append({"raw": raw, "expected_sha256": item["expected_sha256"], "claims": item["claims"]})
     result = audit_batches(batches)
     reasons = Counter()
@@ -52,6 +57,8 @@ def inspect_manifest(manifest):
             "status": "HOLD", "production_recommendations": "DISABLED",
             "authenticated_samples": 0, "formal_metrics": None,
             "batch_count": result["batch_count"],
+            "distinct_archive_digest_count": len(seen_archives),
+            "repeated_archive_digest_count": repeated_archives,
             "candidate_count": result["candidate_count"],
             "distinct_exact_fixture_count": result["distinct_exact_fixture_count"],
             "repeated_observation_count": result["repeated_observation_count"],
