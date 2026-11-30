@@ -5,7 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from ops.v8_8_batch_diagnostic import inspect_manifest
+from ops.v8_8_batch_diagnostic import inspect_manifest, _unique, _reject_constant
 
 class BatchDiagnosticTests(unittest.TestCase):
     def test_empty_manifest_is_hold(self):
@@ -25,10 +25,29 @@ class BatchDiagnosticTests(unittest.TestCase):
         self.assertEqual(x["repeated_observation_count"], 1)
         self.assertEqual(x["authenticated_samples"], 0)
 
+    def test_duplicate_reason_histogram_is_diagnostic_only(self):
+        row = {"league": "test", "event_id": "1", "home": "A", "away": "B",
+               "kickoff_utc": "2026-11-30T18:00:00Z", "prediction_utc": "2026-11-30T12:00:00Z"}
+        raw = json.dumps({"predictions": [row], "predictions_count": 1}).encode()
+        item = {"archive_base64": base64.b64encode(raw).decode(),
+                "expected_sha256": hashlib.sha256(raw).hexdigest(),
+                "claims": [{"identity": row, "evidence": {}}]}
+        x = inspect_manifest({"schema": "football-king-v8-8-batch-manifest-v1", "batches": [item, item]})
+        self.assertEqual(x["reason_observation_counts"]["REPEATED_FIXTURE_OBSERVATION"], 2)
+        self.assertTrue(x["candidate_counts_are_not_authenticated"])
+
     def test_invalid_base64_rejected(self):
         with self.assertRaises(ValueError):
             inspect_manifest({"schema": "football-king-v8-8-batch-manifest-v1",
                               "batches": [{"archive_base64": "!!", "expected_sha256": "x", "claims": []}]})
+
+    def test_duplicate_json_manifest_keys_rejected(self):
+        with self.assertRaises(ValueError):
+            json.loads('{"batches":[],"batches":[]}', object_pairs_hook=_unique)
+
+    def test_nonfinite_manifest_number_rejected(self):
+        with self.assertRaises(ValueError):
+            json.loads('{"x":NaN}', parse_constant=_reject_constant)
 
     def test_rejects_oversized_batch_count(self):
         with self.assertRaises(ValueError):

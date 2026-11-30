@@ -3,6 +3,7 @@ import argparse
 import base64
 import binascii
 import json
+from collections import Counter
 from pathlib import Path
 from ops.forward_evidence_pipeline import audit_batches, MAX_BATCHES, MAX_BATCH_BYTES
 from ops.forward_forecast_binding import MAX_ROWS
@@ -30,6 +31,11 @@ def inspect_manifest(manifest):
             raise ValueError("AGGREGATE_BUDGET_EXCEEDED")
         batches.append({"raw": raw, "expected_sha256": item["expected_sha256"], "claims": item["claims"]})
     result = audit_batches(batches)
+    reasons = Counter()
+    for report in result["reports"]:
+        for row in report["rows"]:
+            for reason in set(row.get("reasons", [])) | set(row.get("cross_archive_reasons", [])):
+                reasons[reason] += 1
     # These diagnostics cannot authenticate publisher independence or real outcomes.
     return {"schema": "football-king-v8-8-batch-diagnostic-v1",
             "status": "HOLD", "production_recommendations": "DISABLED",
@@ -39,7 +45,21 @@ def inspect_manifest(manifest):
             "distinct_exact_fixture_count": result["distinct_exact_fixture_count"],
             "repeated_observation_count": result["repeated_observation_count"],
             "conflicting_fixture_count": result["conflicting_fixture_count"],
+            "reason_observation_counts": dict(sorted(reasons.items())),
+            "requires_independent_source_attestation": True,
+            "candidate_counts_are_not_authenticated": True,
             "reports": result["reports"]}
+
+def _unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("DUPLICATE_MANIFEST_KEY")
+        result[key] = value
+    return result
+
+def _reject_constant(value):
+    raise ValueError("NONFINITE_MANIFEST_NUMBER")
 
 def main():
     parser = argparse.ArgumentParser()
@@ -49,7 +69,7 @@ def main():
     path = Path(args.manifest)
     if path.stat().st_size > 90 * 1024 * 1024:
         raise ValueError("MANIFEST_TOO_LARGE")
-    result = inspect_manifest(json.loads(path.read_text(encoding="utf-8")))
+    result = inspect_manifest(json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique, parse_constant=_reject_constant))
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
