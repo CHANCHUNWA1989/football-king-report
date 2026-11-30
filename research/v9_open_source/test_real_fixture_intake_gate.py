@@ -17,7 +17,9 @@ class RealFixtureIntakeTests(unittest.TestCase):
 
     def test_self_asserted_capture_is_still_unverified(self):
         row = fixture()
-        row["forecast"] = {"captured_utc": "2026-11-30T18:00:00Z",
+        # Use a fixed historical fixture so this test remains valid on any CI date.
+        row["kickoff_utc"] = "2025-01-02T19:45:00Z"
+        row["forecast"] = {"captured_utc": "2025-01-02T18:00:00Z",
                            "model_version": "research-poisson"}
         result = classify_real_fixture_intake(row)
         self.assertTrue(result["forecast_metadata_present"])
