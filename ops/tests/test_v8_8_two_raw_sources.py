@@ -30,7 +30,9 @@ class TwoRawTests(unittest.TestCase):
         self.assertIn("FIRST_RAW_DIGEST_MISMATCH",r["reasons"])
     def test_second_tampered_digest(self):
         raw=sample()
-        r=compare_raw_sources(raw,normalize(raw,"2026-11-30T12:00:00Z"),b"second",other())
+        bad=other()
+        bad["source_sha256"]="a"*64
+        r=compare_raw_sources(raw,normalize(raw,"2026-11-30T12:00:00Z"),b"second",bad)
         self.assertIn("SECOND_RAW_DIGEST_MISMATCH",r["reasons"])
     def test_empty_raw_rejected(self):
         raw=sample()
