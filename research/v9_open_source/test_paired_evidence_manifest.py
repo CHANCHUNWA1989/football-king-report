@@ -89,6 +89,23 @@ class PairedEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_paired_evidence([record])
 
+    def test_timezone_offsets_cannot_bypass_chronology(self):
+        record = sample()
+        # 20:00 at +04:00 equals 16:00 UTC and remains pre-kickoff.
+        record["captured_utc"] = "2025-01-02T20:00:00+04:00"
+        self.assertEqual(validate_paired_evidence([record])["fixture_count"], 1)
+        # 23:00 at +04:00 equals 19:00 UTC: after 18:00 UTC kickoff.
+        record["captured_utc"] = "2025-01-02T23:00:00+04:00"
+        with self.assertRaises(ValueError):
+            validate_paired_evidence([record])
+
+    def test_result_availability_offset_cannot_precede_kickoff(self):
+        record = sample()
+        # 20:00 at +04:00 is 16:00 UTC, before kickoff.
+        record["result_available_utc"] = "2025-01-02T20:00:00+04:00"
+        with self.assertRaises(ValueError):
+            validate_paired_evidence([record])
+
     def test_reject_duplicate_fixture(self):
         with self.assertRaises(ValueError):
             validate_paired_evidence([sample(), sample()])
