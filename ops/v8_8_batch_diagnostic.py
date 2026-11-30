@@ -63,6 +63,14 @@ def inspect_manifest(manifest):
                                      "priority": "HIGH" if any(any(token in flag for token in severe) for flag in flags) else "REVIEW",
                                      "reasons": flags})
     review_queue.sort(key=lambda row: (row["priority"] != "HIGH", row["batch_index"], row["claim_index"]))
+    # This is a non-certifying triage checklist, not a substitute for source inspection.
+    review_requirements = [
+        {"id": "FORECAST_ARCHIVE", "required": "Externally timestamped immutable pre-kickoff archive with independently pinned digest"},
+        {"id": "FIXTURE_IDENTITY", "required": "League, teams, event identity and UTC kickoff matched across sources"},
+        {"id": "INDEPENDENT_RESULTS", "required": "Two genuinely independent publishers with original full-time result evidence"},
+        {"id": "MARKET_SNAPSHOT", "required": "Licensed executable bookmaker market, odds and collection timestamp"},
+        {"id": "OUT_OF_SAMPLE", "required": "Leakage-free paired forward evaluation and manual research approval"},
+    ]
     priority_counts = dict(sorted(Counter(row["priority"] for row in review_queue).items()))
     # These diagnostics cannot authenticate publisher independence or real outcomes.
     return {"schema": "football-king-v8-8-batch-diagnostic-v1",
@@ -79,6 +87,8 @@ def inspect_manifest(manifest):
             "review_queue": review_queue,
             "review_queue_count": len(review_queue),
             "review_priority_counts": priority_counts,
+            "review_requirements": review_requirements,
+            "independent_requirements_verified": False,
             "requires_independent_source_attestation": True,
             "candidate_counts_are_not_authenticated": True,
             "reports": result["reports"]}

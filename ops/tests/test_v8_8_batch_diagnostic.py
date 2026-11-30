@@ -67,6 +67,8 @@ class BatchDiagnosticTests(unittest.TestCase):
         self.assertEqual(x["review_queue"], [])
         self.assertEqual(x["authenticated_samples"], 0)
         self.assertTrue(x["requires_independent_source_attestation"])
+        self.assertFalse(x["independent_requirements_verified"])
+        self.assertEqual(len(x["review_requirements"]), 5)
 
     def test_priority_counts_match_queue(self):
         x = inspect_manifest({"schema": "football-king-v8-8-batch-manifest-v1", "batches": []})
