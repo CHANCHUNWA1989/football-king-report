@@ -21,6 +21,10 @@ def _utc(value):
     except (ValueError, TypeError, OverflowError):
         return None
 
+def _host(url):
+    """Normalize DNS presentation, not publisher identity."""
+    return urlsplit(url).hostname.rstrip(".").lower()
+
 def _valid(receipt):
     if not isinstance(receipt, dict):
         return False
@@ -35,7 +39,7 @@ def _valid(receipt):
         return False
     try:
         parsed = urlsplit(url)
-        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or parsed.port not in (None, 443):
             return False
     except ValueError:
         return False
@@ -63,7 +67,7 @@ def compare(a, b):
             reasons.append("REUSED_RAW_SOURCE_DIGEST")
         if a["source_url"] == b["source_url"]:
             reasons.append("SAME_SOURCE_URL")
-        if urlsplit(a["source_url"]).hostname.lower() == urlsplit(b["source_url"]).hostname.lower():
+        if _host(a["source_url"]) == _host(b["source_url"]):
             reasons.append("SAME_SOURCE_HOST")
         if a.get("source") == b.get("source"):
             reasons.append("SAME_DECLARED_SOURCE")
