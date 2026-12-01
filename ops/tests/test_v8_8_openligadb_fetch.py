@@ -53,3 +53,23 @@ class FetchTests(unittest.TestCase):
     def test_invalid_id_rejected_before_network(self):
         with self.assertRaises(ValueError):
             fetch_match(-1, opener=lambda *args, **kwargs: self.fail("network called"))
+
+    def test_boolean_id_rejected_before_network(self):
+        with self.assertRaisesRegex(ValueError, "INVALID_MATCH_ID"):
+            fetch_match(True, opener=lambda *args, **kwargs: self.fail("network called"))
+
+    def test_id_above_int32_rejected_before_network(self):
+        with self.assertRaisesRegex(ValueError, "INVALID_MATCH_ID"):
+            fetch_match(2147483648, opener=lambda *args, **kwargs: self.fail("network called"))
+
+    def test_non_200_response_rejected(self):
+        response = FakeResponse(sample())
+        response.status = 503
+        with self.assertRaisesRegex(ValueError, "NON_200_RESPONSE"):
+            fetch_match(83246, opener=lambda request, timeout: response)
+
+    def test_redirect_handler_rejects_all_common_redirect_codes(self):
+        handler = _NoRedirect()
+        for status in (301, 302, 303, 307, 308):
+            with self.subTest(status=status):
+                self.assertIsNone(handler.redirect_request(None, None, status, "Redirect", {}, "https://evil.example/"))
