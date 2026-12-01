@@ -47,3 +47,21 @@ class SourceComparisonTests(unittest.TestCase):
         a=receipt("one","a.example.org","a")
         a["collected_utc"]="2026-11-30T20:00:00+08:00"
         self.assertIn("INVALID_RECEIPT",compare(a,receipt("two","b.example.org","b"))["reasons"])
+
+    def test_trailing_dot_host_alias_is_not_independent(self):
+        a = receipt("one", "a.example.org", "a")
+        b = receipt("two", "a.example.org.", "b")
+        self.assertIn("SAME_SOURCE_HOST", compare(a, b)["reasons"])
+
+    def test_explicit_https_default_port_is_same_host(self):
+        a = receipt("one", "a.example.org", "a")
+        b = receipt("two", "a.example.org:443", "b")
+        self.assertIn("SAME_SOURCE_HOST", compare(a, b)["reasons"])
+
+    def test_nonstandard_port_rejected(self):
+        a = receipt("one", "a.example.org:8443", "a")
+        self.assertIn("INVALID_RECEIPT", compare(a, receipt("two", "b.example.org", "b"))["reasons"])
+
+    def test_malformed_port_rejected(self):
+        a = receipt("one", "a.example.org:invalid", "a")
+        self.assertIn("INVALID_RECEIPT", compare(a, receipt("two", "b.example.org", "b"))["reasons"])
