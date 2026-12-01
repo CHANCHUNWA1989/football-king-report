@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-01T02:34:25.210952+00:00",
-  "collected_utc": "2026-12-01T02:34:27.233518+00:00",
+  "started_utc": "2026-12-01T21:31:46.146183+00:00",
+  "collected_utc": "2026-12-01T21:31:48.264244+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -17,262 +17,25 @@
       "league": "bundesliga",
       "source": "openligadb",
       "status": "AVAILABLE",
-      "matches_in_display_window": 8,
+      "matches_in_display_window": 3,
       "production_recommendations": "DISABLED"
     },
     {
       "league": "bundesliga2",
       "source": "openligadb",
       "status": "AVAILABLE",
-      "matches_in_display_window": 7,
+      "matches_in_display_window": 3,
       "production_recommendations": "DISABLED"
     },
     {
       "league": "germany_liga3",
       "source": "openligadb",
       "status": "AVAILABLE",
-      "matches_in_display_window": 9,
+      "matches_in_display_window": 3,
       "production_recommendations": "DISABLED"
     }
   ],
   "matches": [
-    {
-      "league": "bundesliga2",
-      "home": "Hertha BSC",
-      "away": "Karlsruher SC",
-      "provider_match_id": 83708,
-      "kickoff_utc": "2026-11-28T12:00:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        4,
-        0
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    },
-    {
-      "league": "bundesliga2",
-      "home": "Dynamo Dresden",
-      "away": "FC St. Pauli",
-      "provider_match_id": 83710,
-      "kickoff_utc": "2026-11-28T12:00:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        2,
-        1
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    },
-    {
-      "league": "bundesliga2",
-      "home": "Holstein Kiel",
-      "away": "1. FC Kaiserslautern",
-      "provider_match_id": 83712,
-      "kickoff_utc": "2026-11-28T12:00:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        3,
-        0
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    },
-    {
-      "league": "germany_liga3",
-      "home": "Würzburger Kickers",
-      "away": "Fortuna Düsseldorf",
-      "provider_match_id": 84885,
-      "kickoff_utc": "2026-11-28T13:00:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        3,
-        2
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    },
-    {
-      "league": "germany_liga3",
-      "home": "Preußen Münster",
-      "away": "SC Verl",
-      "provider_match_id": 84886,
-      "kickoff_utc": "2026-11-28T13:00:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        0,
-        0
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    },
-    {
-      "league": "germany_liga3",
-      "home": "Rot-Weiss Essen",
-      "away": "TSG 1899 Hoffenheim II",
-      "provider_match_id": 84887,
-      "kickoff_utc": "2026-11-28T13:00:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        2,
-        0
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    },
-    {
-      "league": "germany_liga3",
-      "home": "SV Waldhof Mannheim",
-      "away": "VfB Stuttgart II",
-      "provider_match_id": 84890,
-      "kickoff_utc": "2026-11-28T13:00:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        1,
-        1
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    },
-    {
-      "league": "germany_liga3",
-      "home": "1. FC Saarbrücken",
-      "away": "Alemannia Aachen",
-      "provider_match_id": 84893,
-      "kickoff_utc": "2026-11-28T13:00:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        0,
-        1
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    },
-    {
-      "league": "bundesliga",
-      "home": "1. FSV Mainz 05",
-      "away": "1. FC Union Berlin",
-      "provider_match_id": 83250,
-      "kickoff_utc": "2026-11-28T14:30:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        2,
-        1
-      ],
-      "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
-      "crosscheck_provider": "TheSportsDB",
-      "source_id_pair": {
-        "openligadb_match_id": 83250,
-        "thesportsdb_event_id": "2508823",
-        "pair_basis": "LEAGUE_SCOPED_TEAMS_AND_KICKOFF"
-      }
-    },
-    {
-      "league": "bundesliga",
-      "home": "Hamburger SV",
-      "away": "FC Bayern München",
-      "provider_match_id": 83251,
-      "kickoff_utc": "2026-11-28T14:30:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        0,
-        0
-      ],
-      "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
-      "crosscheck_provider": "TheSportsDB",
-      "source_id_pair": {
-        "openligadb_match_id": 83251,
-        "thesportsdb_event_id": "2508825",
-        "pair_basis": "LEAGUE_SCOPED_TEAMS_AND_KICKOFF"
-      }
-    },
-    {
-      "league": "bundesliga",
-      "home": "1. FC Köln",
-      "away": "SV 07 Elversberg",
-      "provider_match_id": 83252,
-      "kickoff_utc": "2026-11-28T14:30:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        5,
-        0
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    },
-    {
-      "league": "bundesliga",
-      "home": "SC Paderborn 07",
-      "away": "FC Schalke 04",
-      "provider_match_id": 83254,
-      "kickoff_utc": "2026-11-28T14:30:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        8,
-        1
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    },
-    {
-      "league": "germany_liga3",
-      "home": "SG Sonnenhof Großaspach",
-      "away": "MSV Duisburg",
-      "provider_match_id": 84894,
-      "kickoff_utc": "2026-11-28T15:30:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        1,
-        2
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    },
-    {
-      "league": "bundesliga",
-      "home": "VfB Stuttgart",
-      "away": "Eintracht Frankfurt",
-      "provider_match_id": 83247,
-      "kickoff_utc": "2026-11-28T17:30:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        2,
-        2
-      ],
-      "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
-      "crosscheck_provider": "TheSportsDB",
-      "source_id_pair": {
-        "openligadb_match_id": 83247,
-        "thesportsdb_event_id": "2508424",
-        "pair_basis": "LEAGUE_SCOPED_TEAMS_AND_KICKOFF"
-      }
-    },
-    {
-      "league": "bundesliga2",
-      "home": "VfL Osnabrück",
-      "away": "Hannover 96",
-      "provider_match_id": 83722,
-      "kickoff_utc": "2026-11-28T19:30:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        0,
-        1
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    },
     {
       "league": "bundesliga2",
       "home": "1. FC Magdeburg",
@@ -427,12 +190,12 @@
   "production_recommendations": "DISABLED",
   "independent_secondary_provider": "TheSportsDB",
   "schedule_crosscheck_completed": true,
-  "schedule_crosscheck_time_utc": "2026-11-30T14:31:44.535981+00:00",
-  "two_source_kickoff_agreements": 6,
-  "unverified_single_source_fixtures": 18,
+  "schedule_crosscheck_time_utc": "2026-12-01T10:16:20.224428+00:00",
+  "two_source_kickoff_agreements": 3,
+  "unverified_single_source_fixtures": 6,
   "kickoff_disagreements_needing_review": 0,
   "independent_result_evidence_not_official": true,
   "formal_prediction_validation_unaffected": true,
   "source_identity_independently_authenticated": false,
-  "unverified_provider_id_pairs": 6
+  "unverified_provider_id_pairs": 3
 }
