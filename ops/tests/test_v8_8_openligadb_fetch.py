@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from ops.v8_8_openligadb_fetch import fetch_match
+from ops.v8_8_openligadb_fetch import fetch_match, _NoRedirect
 
 def sample(match_id=83246):
     return json.dumps({"matchID": match_id, "matchIsFinished": True,
@@ -45,6 +45,10 @@ class FetchTests(unittest.TestCase):
     def test_redirect_to_same_host_different_path_rejected(self):
         with self.assertRaisesRegex(ValueError, "SOURCE_REDIRECT_NOT_ALLOWED"):
             fetch_match(83246, opener=lambda request, timeout: FakeResponse(sample(), "https://api.openligadb.de/getmatchdata/83248"))
+
+    def test_redirect_handler_never_follows(self):
+        handler = _NoRedirect()
+        self.assertIsNone(handler.redirect_request(None, None, 302, "Found", {}, "https://evil.example/"))
 
     def test_invalid_id_rejected_before_network(self):
         with self.assertRaises(ValueError):

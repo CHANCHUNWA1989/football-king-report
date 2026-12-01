@@ -3,18 +3,25 @@ import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 from ops.v8_8_openligadb_snapshot import normalize
 
 MAX_BYTES = 2 * 1024 * 1024
 
-def fetch_match(match_id, opener=urlopen, collected=None):
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, request, fp, code, msg, headers, newurl):
+        return None
+
+def _safe_open(request, timeout):
+    return build_opener(_NoRedirect()).open(request, timeout=timeout)
+
+def fetch_match(match_id, opener=None, collected=None):
     if type(match_id) is not int or match_id <= 0 or match_id > 2_147_483_647:
         raise ValueError("INVALID_MATCH_ID")
     url = "https://api.openligadb.de/getmatchdata/" + str(match_id)
     request = Request(url, headers={"User-Agent": "football-king-research-evidence/1.0",
                                     "Accept": "application/json"})
-    with opener(request, timeout=15) as response:
+    with (opener or _safe_open)(request, timeout=15) as response:
         if getattr(response, "status", 200) != 200:
             raise ValueError("NON_200_RESPONSE")
         final_url = response.geturl()
