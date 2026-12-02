@@ -57,9 +57,12 @@ def _fit_penaltyblog(training_rows, captured_utc, model_name):
 def predict_poisson_1x2(model, home_team, away_team):
     # Actual upstream model instances have already loaded this module. Keep
     # duck-typed callers usable without importing the optional dependency.
-    bivariate_class = getattr(modules.get("penaltyblog.models"), "BivariatePoissonGoalModel", ())
-    if isinstance(model, bivariate_class):
-        raise ValueError("bivariate Poisson model requires the bivariate Poisson route")
+    base_class = getattr(modules.get("penaltyblog.models.base_model"), "BaseGoalsModel", ())
+    if isinstance(model, base_class):
+        from penaltyblog.models import PoissonGoalsModel
+
+        if not isinstance(model, PoissonGoalsModel):
+            raise ValueError("fitted Penaltyblog Poisson model required for the Poisson route")
     return predict_1x2(model, home_team, away_team)
 
 

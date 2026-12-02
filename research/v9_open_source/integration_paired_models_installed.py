@@ -67,6 +67,21 @@ class SyntheticPairedModelIntegration(unittest.TestCase):
             with self.subTest(method=method), self.assertRaises(ValueError):
                 predict_research_1x2(method=method, model=model, home_team="Alpha", away_team="Bravo")
 
+    def test_poisson_route_rejects_penaltyblog_dixon_coles_model(self):
+        from penaltyblog.models import DixonColesGoalModel
+
+        model = DixonColesGoalModel(
+            [row["home_goals"] for row in self.history],
+            [row["away_goals"] for row in self.history],
+            [row["home_team"] for row in self.history],
+            [row["away_team"] for row in self.history],
+        )
+        model.fit()
+        penaltyblog_adapter.predict_1x2(model, "Alpha", "Bravo")
+        with self.assertRaises(ValueError):
+            predict_research_1x2(method="penaltyblog_poisson", model=model,
+                                 home_team="Alpha", away_team="Bravo")
+
 
 if __name__ == "__main__":
     unittest.main()
