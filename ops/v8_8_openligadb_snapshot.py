@@ -14,6 +14,18 @@ def normalize(raw, collected_utc):
     data = json.loads(raw.decode("utf-8"))
     if not isinstance(data, dict) or type(data.get("matchID")) is not int:
         raise ValueError("INVALID_MATCH")
+    kickoff_claim = data.get("matchDateTimeUTC")
+    if kickoff_claim is not None:
+        if not isinstance(kickoff_claim, str):
+            raise ValueError("INVALID_KICKOFF_TIME")
+        try:
+            kickoff = datetime.fromisoformat(kickoff_claim.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise ValueError("INVALID_KICKOFF_TIME") from exc
+        if kickoff.utcoffset() is None or kickoff.utcoffset().total_seconds() != 0:
+            raise ValueError("INVALID_KICKOFF_TIME")
+        if clock < kickoff:
+            raise ValueError("COLLECTION_BEFORE_KICKOFF")
     match_id = data["matchID"]
     if match_id <= 0 or data.get("matchIsFinished") is not True:
         raise ValueError("NOT_FINISHED")
