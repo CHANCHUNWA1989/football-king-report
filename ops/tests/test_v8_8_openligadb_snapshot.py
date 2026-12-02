@@ -46,3 +46,27 @@ class SnapshotTests(unittest.TestCase):
         d["matchResults"] = []
         with self.assertRaises(ValueError):
             check(d)
+
+    def test_finished_snapshot_collected_before_kickoff_rejected(self):
+        with self.assertRaisesRegex(ValueError, "COLLECTION_BEFORE_KICKOFF"):
+            normalize(json.dumps(payload()).encode(), "2026-11-29T13:00:00Z")
+
+    def test_malformed_kickoff_rejected(self):
+        d = payload()
+        d["matchDateTimeUTC"] = "invalid"
+        with self.assertRaisesRegex(ValueError, "INVALID_KICKOFF_TIME"):
+            check(d)
+
+    def test_non_utc_kickoff_rejected(self):
+        d = payload()
+        d["matchDateTimeUTC"] = "2026-11-29T22:30:00+08:00"
+        with self.assertRaisesRegex(ValueError, "INVALID_KICKOFF_TIME"):
+            check(d)
+
+    def test_missing_kickoff_stays_non_certifying(self):
+        d = payload()
+        del d["matchDateTimeUTC"]
+        result = check(d)
+        self.assertIsNone(result["kickoff_utc_claim"])
+        self.assertFalse(result["independently_verified"])
+        self.assertEqual(result["authenticated_samples"], 0)
