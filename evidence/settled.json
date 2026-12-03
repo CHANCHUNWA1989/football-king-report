@@ -1,6 +1,6 @@
 {
   "schema": "football-king-forward-research-1",
-  "checked_utc": "2026-12-03T04:57:36.877836+00:00",
+  "checked_utc": "2026-12-03T21:16:49.721158+00:00",
   "samples": [
     {
       "key": "[\"bundesliga\", \"borussiadortmund\", \"svwerderbremen\", \"2026-10-09T18:30:00+00:00\"]",
@@ -4456,10 +4456,220 @@
         0.3599975
       ],
       "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"laliga\", \"realsociedaddefutbol\", \"realmadridcf\", \"2026-12-02T18:00:00+00:00\"]",
+      "league": "laliga",
+      "kickoff_utc": "2026-12-02T18:00:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 2,
+      "p": [
+        0.3608156,
+        0.2375125,
+        0.4016719
+      ],
+      "m": [
+        0.1614178,
+        0.1831296,
+        0.6554526
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "two-source-utc-laliga-thesportsdb-1796234400-realsociedad-realmadrid",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.3566933,
+        0.2518856,
+        0.3914211
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.2112673,
+        0.1967253,
+        0.5920074
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"epl\", \"chelseafc\", \"crystalpalacefc\", \"2026-12-02T19:30:00+00:00\"]",
+      "league": "epl",
+      "kickoff_utc": "2026-12-02T19:30:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 0,
+      "p": [
+        0.471127,
+        0.2083697,
+        0.3205034
+      ],
+      "m": [
+        0.6040432,
+        0.2095809,
+        0.1863759
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "two-source-utc-epl-football_data_org-1796239800-chelsea-crystalpalace",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.4504579,
+        0.2271142,
+        0.3224279
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.5708141,
+        0.2092781,
+        0.2199078
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"epl\", \"manchestercityfc\", \"leedsunitedfc\", \"2026-12-02T19:30:00+00:00\"]",
+      "league": "epl",
+      "kickoff_utc": "2026-12-02T19:30:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 0,
+      "p": [
+        0.4591994,
+        0.240572,
+        0.3002286
+      ],
+      "m": [
+        0.5864102,
+        0.2225919,
+        0.1909979
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "two-source-utc-epl-football_data_org-1796239800-manchestercity-leedsunited",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.4403195,
+        0.2544862,
+        0.3051943
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.5546075,
+        0.2270869,
+        0.2183056
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"epl\", \"astonvillafc\", \"evertonfc\", \"2026-12-02T20:15:00+00:00\"]",
+      "league": "epl",
+      "kickoff_utc": "2026-12-02T20:15:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 0,
+      "p": [
+        0.3519167,
+        0.257652,
+        0.3904313
+      ],
+      "m": [
+        0.4822077,
+        0.2586949,
+        0.2590974
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "two-source-utc-epl-football_data_org-1796242500-astonvilla-everton",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.3491292,
+        0.2690042,
+        0.3818666
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.449635,
+        0.2584342,
+        0.2919309
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"epl\", \"brentfordfc\", \"arsenalfc\", \"2026-12-02T20:15:00+00:00\"]",
+      "league": "epl",
+      "kickoff_utc": "2026-12-02T20:15:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 1,
+      "p": [
+        0.5333832,
+        0.2456388,
+        0.220978
+      ],
+      "m": [
+        0.2427896,
+        0.2607656,
+        0.4964448
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "two-source-utc-epl-football_data_org-1796242500-brentford-arsenal",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.5033757,
+        0.258793,
+        0.2378313
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.315438,
+        0.2569839,
+        0.4275781
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"epl\", \"newcastleunitedfc\", \"manchesterunitedfc\", \"2026-12-02T20:15:00+00:00\"]",
+      "league": "epl",
+      "kickoff_utc": "2026-12-02T20:15:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 0,
+      "p": [
+        0.4746937,
+        0.2310263,
+        0.29428
+      ],
+      "m": [
+        0.4116596,
+        0.2499373,
+        0.3384031
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "two-source-utc-epl-thesportsdb-1796242500-newcastleunited-manchesterunited",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.4534896,
+        0.2463724,
+        0.300138
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.4274181,
+        0.2452095,
+        0.3273723
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
     }
   ],
-  "n": 138,
-  "newly_settled": 4,
+  "n": 144,
+  "newly_settled": 6,
   "results_independently_verified": false,
   "profitability_verified": false,
   "production_recommendations": "DISABLED",
