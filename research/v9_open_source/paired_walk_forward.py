@@ -3,6 +3,8 @@
 Consumes frozen predictions and independently reconciled outcomes provided by caller.
 Does not fetch, authenticate, or certify real evidence.
 """
+from datetime import timezone
+
 from availability_walk_forward import available_result_folds
 from paired_evaluation import compare_paired, scores, validate
 
@@ -18,8 +20,10 @@ def evaluate_walk_forward_pair(baseline, challenger, result_available_utc, *,
         old, new = b[fixture_id], c[fixture_id]
         validate(old)
         validate(new)
-        if (old.kickoff_utc != new.kickoff_utc or old.outcome != new.outcome or
-                old.captured_utc != new.captured_utc):
+        if (old.kickoff_utc.astimezone(timezone.utc) != new.kickoff_utc.astimezone(timezone.utc)
+                or old.outcome != new.outcome):
+            raise ValueError("fixture outcome or kickoff mismatch")
+        if old.captured_utc.astimezone(timezone.utc) != new.captured_utc.astimezone(timezone.utc):
             raise ValueError("paired prediction timestamps or outcomes mismatch")
     folds = available_result_folds(
         baseline, result_available_utc, min_train=min_train,

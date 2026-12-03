@@ -1,3 +1,3 @@
 penaltyblog==1.13.2
-# Dixon-Coles 0.1.0 is not published on PyPI; use the upstream source.
-dixon-coles @ git+https://github.com/callumfm/dixon-coles.git@main
+# Dixon-Coles 0.1.0 is not published on PyPI; pin the upstream commit.
+dixon-coles @ git+https://github.com/callumfm/dixon-coles.git@dea06c6e4b38085d6a4b84186cb9ead321a73ce4

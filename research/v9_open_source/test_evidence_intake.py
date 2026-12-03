@@ -24,10 +24,16 @@ class IntakeTests(unittest.TestCase):
 
     def test_valid_pair_is_research_only(self):
         a = self.write("a.jsonl", sample("old"))
-        b = self.write("b.jsonl", sample("new"))
+        b = self.write("b.jsonl", sample("new", "2026-11-30T12:00:00-05:00"))
         result = evaluate_files(a, b, baseline_model="old", challenger_model="new")
         self.assertEqual(result["sample_size"], 1)
         self.assertFalse(result["promotion_eligible"])
+
+    def test_pair_rejects_different_pre_kickoff_capture_times(self):
+        a = self.write("a.jsonl", sample("old"))
+        b = self.write("b.jsonl", sample("new", "2026-11-30T17:00:01+00:00"))
+        with self.assertRaisesRegex(ValueError, "capture cutoff mismatch"):
+            evaluate_files(a, b, baseline_model="old", challenger_model="new")
 
     def test_reject_post_kickoff(self):
         p = self.write("a.jsonl", sample("old", "2026-11-30T19:00:00+00:00"))
