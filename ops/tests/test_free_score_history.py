@@ -66,6 +66,23 @@ class ArchivedFreeResultsTests(unittest.TestCase):
             json.dump(doc, out)
         return p
 
+    def test_scope_keeps_matching_conflicts_and_excludes_other_fixtures(self):
+        from team_identity import team_id
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.archive(root, self.snapshot((0, 2)), filename="a.json.gz")
+            self.archive(root, self.snapshot((2, 0)), filename="b.json.gz")
+            pair = ("epl", team_id("epl", "Everton"), team_id("epl", "Arsenal"))
+            rows, info = recover(root, self.now, fixture_scope={pair}, max_candidates=1)
+            self.assertEqual(rows, [])
+            self.assertFalse(info["candidate_budget_complete"])
+            rows, info = recover(root, self.now, fixture_scope=set(), max_candidates=1)
+            self.assertEqual(rows, [])
+            self.assertTrue(info["candidate_budget_complete"])
+            rows, info = recover(root, self.now, fixture_scope={pair}, max_candidates=2)
+            self.assertEqual(len(rows), 2)
+            self.assertTrue(info["candidate_budget_complete"])
+
     def test_two_day_old_snapshot_recovers_without_new_api_request(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

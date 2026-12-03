@@ -244,10 +244,15 @@ def publish(site, evidence, archives="research_pairs", source_file=None,
         source = json.loads(Path(source_file).read_text(encoding="utf-8"))
     free_rows, recovery = read_cached_free_finals(
         free_source, iso(report["checked_utc"]))
+    archived = load_archived(archives)
+    fixture_scope = {(key[0], team_id(key[0], record.get("home")),
+                      team_id(key[0], record.get("away")))
+                     for key, record in archived}
     historical, historical_audit = recover_historical_free_finals(
         free_history, iso(report["checked_utc"]),
-        max_candidates=min(100, max(0, 150 - len(free_rows))))
-    result = audit(load_archived(archives), ledger, report, source,
+        max_candidates=min(100, max(0, 150 - len(free_rows))),
+        fixture_scope=fixture_scope)
+    result = audit(archived, ledger, report, source,
                    free_rows + historical,
                    history_candidate_budget_complete=historical_audit[
                        "candidate_budget_complete"])
