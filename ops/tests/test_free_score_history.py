@@ -83,6 +83,20 @@ class ArchivedFreeResultsTests(unittest.TestCase):
             self.assertEqual(len(rows), 2)
             self.assertTrue(info["candidate_budget_complete"])
 
+    def test_scope_retains_matching_final_when_unrelated_final_exceeds_cap(self):
+        from team_identity import team_id
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.archive(root, self.snapshot(), filename="a.json.gz")
+            other = self.snapshot(event_id="unrelated")
+            other["sampled_fixtures"][0]["home"] = "Chelsea"
+            self.archive(root, other, filename="b.json.gz")
+            pair = ("epl", team_id("epl", "Everton"), team_id("epl", "Arsenal"))
+            rows, info = recover(root, self.now, fixture_scope={pair}, max_candidates=1)
+            self.assertTrue(info["candidate_budget_complete"])
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["home"], "Everton")
+
     def test_two_day_old_snapshot_recovers_without_new_api_request(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
