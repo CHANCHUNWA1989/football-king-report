@@ -1,6 +1,6 @@
 {
   "schema": "football-king-forward-research-1",
-  "checked_utc": "2026-11-28T20:52:54.937247+00:00",
+  "checked_utc": "2026-12-03T04:57:36.877836+00:00",
   "samples": [
     {
       "key": "[\"bundesliga\", \"borussiadortmund\", \"svwerderbremen\", \"2026-10-09T18:30:00+00:00\"]",
@@ -4301,10 +4301,165 @@
         0.2200059
       ],
       "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"bundesliga\", \"scfreiburg\", \"rbleipzig\", \"2026-11-29T14:30:00+00:00\"]",
+      "league": "bundesliga",
+      "kickoff_utc": "2026-11-29T14:30:00+00:00",
+      "forecast_utc": "2026-11-09T07:53:04.197548+00:00",
+      "market_utc": "2026-11-09T07:52:07.147202+00:00",
+      "y": 1,
+      "p": [
+        0.7054091,
+        0.1570022,
+        0.1375887
+      ],
+      "m": [
+        0.3841411,
+        0.2333419,
+        0.382517
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "openligadb:83249",
+      "source_fixture_identity": {
+        "provider": "OpenLigaDB",
+        "match_id": "83249"
+      },
+      "source_fixture_identity_status": "UNAUTHENTICATED",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.6495977,
+        0.1834519,
+        0.1669504
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.4644581,
+        0.214257,
+        0.3212849
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"bundesliga\", \"tsghoffenheim\", \"fcaugsburg\", \"2026-11-29T16:30:00+00:00\"]",
+      "league": "bundesliga",
+      "kickoff_utc": "2026-11-29T16:30:00+00:00",
+      "forecast_utc": "2026-11-09T07:53:04.197548+00:00",
+      "market_utc": "2026-11-09T07:52:07.147202+00:00",
+      "y": 2,
+      "p": [
+        0.4964359,
+        0.1838556,
+        0.3197085
+      ],
+      "m": [
+        0.5913903,
+        0.2015995,
+        0.2070102
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "openligadb:83248",
+      "source_fixture_identity": {
+        "provider": "OpenLigaDB",
+        "match_id": "83248"
+      },
+      "source_fixture_identity_status": "UNAUTHENTICATED",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.4719705,
+        0.2062773,
+        0.3217522
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.5676517,
+        0.1971635,
+        0.2351848
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"bundesliga\", \"borussiadortmund\", \"bayer04leverkusen\", \"2026-11-29T18:30:00+00:00\"]",
+      "league": "bundesliga",
+      "kickoff_utc": "2026-11-29T18:30:00+00:00",
+      "forecast_utc": "2026-11-09T07:53:04.197548+00:00",
+      "market_utc": "2026-11-09T07:52:07.147202+00:00",
+      "y": 2,
+      "p": [
+        0.5908576,
+        0.2013745,
+        0.2077678
+      ],
+      "m": [
+        0.4500483,
+        0.2359675,
+        0.3139843
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "openligadb:83246",
+      "source_fixture_identity": {
+        "provider": "OpenLigaDB",
+        "match_id": "83246"
+      },
+      "source_fixture_identity_status": "UNAUTHENTICATED",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.552229,
+        0.2211683,
+        0.2266026
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.4852506,
+        0.2273192,
+        0.2874302
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"epl\", \"coventrycityfc\", \"ipswichtownfc\", \"2026-12-01T20:00:00+00:00\"]",
+      "league": "epl",
+      "kickoff_utc": "2026-12-01T20:00:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 0,
+      "p": [
+        0.3043134,
+        0.2203014,
+        0.4753852
+      ],
+      "m": [
+        0.4055468,
+        0.2729182,
+        0.321535
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "two-source-utc-epl-thesportsdb-1796155200-coventrycity-ipswichtown",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.3086664,
+        0.2372562,
+        0.4540774
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.3802385,
+        0.259764,
+        0.3599975
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
     }
   ],
-  "n": 134,
-  "newly_settled": 1,
+  "n": 138,
+  "newly_settled": 4,
   "results_independently_verified": false,
   "profitability_verified": false,
   "production_recommendations": "DISABLED",
