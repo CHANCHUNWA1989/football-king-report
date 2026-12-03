@@ -1,5 +1,7 @@
 import unittest
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from paired_evaluation import Prediction
 from paired_walk_forward import evaluate_walk_forward_pair
 
@@ -33,6 +35,26 @@ class PairedWalkForwardTests(unittest.TestCase):
         self.b[0] = Prediction(p.fixture_id, p.kickoff_utc,
                                p.captured_utc - timedelta(hours=1), p.probs, p.outcome)
         with self.assertRaises(ValueError):
+            evaluate_walk_forward_pair(self.a, self.b, self.available)
+
+    def set_first_training_fixture_during_dst_transition(self):
+        kickoff = datetime(2024, 11, 3, 1, 30, tzinfo=ZoneInfo("America/New_York"), fold=1)
+        utc = datetime(2024, 11, 3, 6, 30, tzinfo=timezone.utc)
+        captured = datetime(2024, 11, 3, 4, tzinfo=timezone.utc)
+        self.a[0] = replace(self.a[0], kickoff_utc=kickoff, captured_utc=captured)
+        self.b[0] = replace(self.b[0], kickoff_utc=utc, captured_utc=captured)
+        self.available[self.a[0].fixture_id] = utc + timedelta(hours=3)
+
+    def test_accepts_equivalent_kickoff_during_dst_transition(self):
+        self.set_first_training_fixture_during_dst_transition()
+        result = evaluate_walk_forward_pair(self.a, self.b, self.available)
+        self.assertGreater(result["test_fixture_count"], 0)
+
+    def test_rejects_mismatched_dst_kickoff_in_training_cohort(self):
+        self.set_first_training_fixture_during_dst_transition()
+        first = self.a[0].kickoff_utc.replace(fold=0)
+        self.b[0] = replace(self.b[0], kickoff_utc=first)
+        with self.assertRaisesRegex(ValueError, "kickoff mismatch"):
             evaluate_walk_forward_pair(self.a, self.b, self.available)
 
 

@@ -64,8 +64,11 @@ def compare_paired(baseline: list[Prediction], challenger: list[Prediction]):
     differences = {metric: [] for metric in ("log_loss", "brier", "rps")}
     for fixture_id in sorted(a):
         old, new = a[fixture_id], b[fixture_id]
-        if old.kickoff_utc != new.kickoff_utc or old.outcome != new.outcome:
+        if (old.kickoff_utc.astimezone(timezone.utc) != new.kickoff_utc.astimezone(timezone.utc)
+                or old.outcome != new.outcome):
             raise ValueError("fixture outcome or kickoff mismatch")
+        if old.captured_utc.astimezone(timezone.utc) != new.captured_utc.astimezone(timezone.utc):
+            raise ValueError("paired prediction capture cutoff mismatch")
         old_scores, new_scores = scores(old), scores(new)
         for metric in differences:
             differences[metric].append(new_scores[metric] - old_scores[metric])
