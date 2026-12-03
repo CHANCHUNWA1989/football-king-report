@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from source_publish_guard import verify
+from team_identity import team_id
 
 MAX_HISTORY_FILES = 70
 MAX_GZIP_INPUT_BYTES = 150_000
@@ -27,7 +28,7 @@ def _utc(value):
     return stamp.astimezone(timezone.utc)
 
 
-def recover(root, now, *, max_candidates=MAX_CANDIDATES):
+def recover(root, now, *, max_candidates=MAX_CANDIDATES, fixture_scope=None):
     """Return a complete candidate batch within the 70-file window, or HOLD.
 
     Callers must propagate candidate_budget_complete to settlement and audit;
@@ -87,6 +88,11 @@ def recover(root, now, *, max_candidates=MAX_CANDIDATES):
                 continue
             diag["finished_observations_considered"] += 1
             try:
+                if fixture_scope is not None:
+                    pair = (row["league"], team_id(row["league"], row["home"]),
+                            team_id(row["league"], row["away"]))
+                    if pair not in fixture_scope:
+                        continue
                 kickoff = _utc(row["kickoff_utc"])
                 if (captured < kickoff + timedelta(minutes=100)
                         or now < kickoff + timedelta(minutes=120)):
