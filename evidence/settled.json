@@ -1,6 +1,6 @@
 {
   "schema": "football-king-forward-research-1",
-  "checked_utc": "2026-12-03T21:16:49.721158+00:00",
+  "checked_utc": "2026-12-04T10:55:22.421476+00:00",
   "samples": [
     {
       "key": "[\"bundesliga\", \"borussiadortmund\", \"svwerderbremen\", \"2026-10-09T18:30:00+00:00\"]",
@@ -4666,10 +4666,45 @@
         0.3273723
       ],
       "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"epl\", \"tottenhamhotspurfc\", \"fulhamfc\", \"2026-12-03T20:00:00+00:00\"]",
+      "league": "epl",
+      "kickoff_utc": "2026-12-03T20:00:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 1,
+      "p": [
+        0.3679167,
+        0.2480757,
+        0.3840077
+      ],
+      "m": [
+        0.5521364,
+        0.2444276,
+        0.203436
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "two-source-utc-epl-thesportsdb-1796328000-tottenhamhotspur-fulham",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.3627292,
+        0.2608643,
+        0.3764065
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.5060815,
+        0.2453396,
+        0.2485789
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
     }
   ],
-  "n": 144,
-  "newly_settled": 6,
+  "n": 145,
+  "newly_settled": 1,
   "results_independently_verified": false,
   "profitability_verified": false,
   "production_recommendations": "DISABLED",
