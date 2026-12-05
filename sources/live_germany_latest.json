@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-05T01:54:22.017161+00:00",
-  "collected_utc": "2026-12-05T01:54:24.038514+00:00",
+  "started_utc": "2026-12-05T10:54:02.196153+00:00",
+  "collected_utc": "2026-12-05T10:54:03.652408+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -42,8 +42,11 @@
       "away": "Dynamo Dresden",
       "provider_match_id": 83741,
       "kickoff_utc": "2026-12-04T17:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        0,
+        0
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -54,8 +57,11 @@
       "away": "VfL Osnabrück",
       "provider_match_id": 83742,
       "kickoff_utc": "2026-12-04T17:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        2,
+        1
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -66,8 +72,11 @@
       "away": "SV Waldhof Mannheim",
       "provider_match_id": 84895,
       "kickoff_utc": "2026-12-04T18:00:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        3,
+        1
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -78,8 +87,11 @@
       "away": "SC Paderborn 07",
       "provider_match_id": 83255,
       "kickoff_utc": "2026-12-04T19:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        1,
+        0
+      ],
       "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
       "crosscheck_provider": "TheSportsDB",
       "source_id_pair": {
@@ -403,7 +415,7 @@
   "production_recommendations": "DISABLED",
   "independent_secondary_provider": "TheSportsDB",
   "schedule_crosscheck_completed": true,
-  "schedule_crosscheck_time_utc": "2026-12-04T10:54:15.292767+00:00",
+  "schedule_crosscheck_time_utc": "2026-12-05T03:09:23.237356+00:00",
   "two_source_kickoff_agreements": 6,
   "unverified_single_source_fixtures": 22,
   "kickoff_disagreements_needing_review": 0,
