@@ -58,6 +58,30 @@ class IndependentFinalScoreTests(unittest.TestCase):
         self.assertFalse(check["results_cryptographically_attested"])
         self.assertFalse(outcome["can_unlock_betting"])
 
+    def test_duplicate_candidate_keys_quarantined_in_any_order(self):
+        duplicate = {**self.sample, "y": 0}
+        independent = {**self.sample, "key": json.dumps(["bundesliga", "borussiadortmund", "bayer04leverkusen", self.kick.isoformat()])}
+        cross = self.crosscheck()
+        cross["two_publisher_matching_ft_candidates"].append({
+            "league": "bundesliga", "home": "Borussia Dortmund", "away": "Bayer Leverkusen",
+            "date_first": self.kick.date().isoformat(), "date_second": self.kick.date().isoformat(),
+            "score_ft": [0, 2],
+        })
+        cross["two_publisher_matching_ft_candidate_count"] = cross["score_comparisons"] = 2
+        for other in (dict(self.sample), duplicate, {**self.sample, "league": "invalid", "y": None}):
+            for rows in ([self.sample, other, independent], [other, self.sample, independent]):
+                evidence = {**self.evidence, "n": len(rows), "samples": rows}
+                before = json.dumps(evidence, sort_keys=True)
+                with patch("independent_results.verify", return_value=self.t):
+                    out = compare(evidence, self.sources, now=self.t, crosscheck=cross)
+                check = out["bundesliga_two_publisher_candidate_audit"]
+                self.assertEqual(check["settled_outcomes_correlated"], 1)
+                self.assertEqual(check["settled_outcome_conflicts"], 0)
+                self.assertEqual(out["duplicate_evidence_samples"], 2)
+                self.assertFalse(check["results_cryptographically_attested"])
+                self.assertEqual(out["production_recommendations"], "DISABLED")
+                self.assertEqual(json.dumps(evidence, sort_keys=True), before)
+
     def test_two_publisher_result_conflict_never_claims_correlation(self):
         cross = self.crosscheck()
         cross["two_publisher_matching_ft_candidates"][0]["score_ft"] = [3, 0]
