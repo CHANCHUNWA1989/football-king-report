@@ -59,8 +59,25 @@ class ForwardSettlementTests(unittest.TestCase):
 
     def test_duplicate_event_model_market_rejected(self):
         r=audit([record(),record()],now=NOW)
-        self.assertEqual(r["candidate_forward_samples"],1)
-        self.assertEqual(r["reject_reasons"]["DUPLICATE_EVENT_MODEL_MARKET"],1)
+        self.assertEqual(r["candidate_forward_samples"],0)
+        self.assertEqual(r["reject_reasons"]["DUPLICATE_EVENT_MODEL_MARKET"],2)
+
+    def test_conflicting_duplicate_quarantined_in_either_order(self):
+        first, conflict, independent = record(), record(y=0), record(event="e2")
+        for rows in ([first, conflict, independent], [conflict, first, independent]):
+            r = audit(rows, now=NOW)
+            self.assertEqual(r["candidate_forward_samples"], 1)
+            self.assertEqual(r["reject_reasons"]["DUPLICATE_EVENT_MODEL_MARKET"], 2)
+            self.assertEqual(r["brier_score"], 0.04)
+            self.assertEqual(r["production_recommendations"], "DISABLED")
+
+    def test_invalid_duplicate_also_quarantines_valid_row(self):
+        invalid = record()
+        invalid["settled_at_utc"] = "bad"
+        for rows in ([record(), invalid], [invalid, record()]):
+            r = audit(rows, now=NOW)
+            self.assertEqual(r["candidate_forward_samples"], 0)
+            self.assertEqual(r["reject_reasons"]["DUPLICATE_EVENT_MODEL_MARKET"], 2)
 
     def test_invalid_bool_probability_rejected(self):
         r=audit([record(p=True)],now=NOW)
