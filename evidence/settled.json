@@ -1,6 +1,6 @@
 {
   "schema": "football-king-forward-research-1",
-  "checked_utc": "2026-12-05T03:10:24.120971+00:00",
+  "checked_utc": "2026-12-05T18:23:32.312080+00:00",
   "samples": [
     {
       "key": "[\"bundesliga\", \"borussiadortmund\", \"svwerderbremen\", \"2026-10-09T18:30:00+00:00\"]",
@@ -4811,10 +4811,210 @@
         0.4311329
       ],
       "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"bundesliga\", \"rbleipzig\", \"1fsvmainz05\", \"2026-12-05T14:30:00+00:00\"]",
+      "league": "bundesliga",
+      "kickoff_utc": "2026-12-05T14:30:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 2,
+      "p": [
+        0.7512454,
+        0.1338249,
+        0.1149297
+      ],
+      "m": [
+        0.6170698,
+        0.1955582,
+        0.187372
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "openligadb:83256",
+      "source_fixture_identity": {
+        "provider": "OpenLigaDB",
+        "match_id": "83256"
+      },
+      "source_fixture_identity_status": "UNAUTHENTICATED",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.6885586,
+        0.1637512,
+        0.1476902
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.6506137,
+        0.1801249,
+        0.1692614
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"bundesliga\", \"bayer04leverkusen\", \"borussiamonchengladbach\", \"2026-12-05T14:30:00+00:00\"]",
+      "league": "bundesliga",
+      "kickoff_utc": "2026-12-05T14:30:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 0,
+      "p": [
+        0.7304081,
+        0.1455929,
+        0.123999
+      ],
+      "m": [
+        0.7397025,
+        0.150097,
+        0.1102005
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "openligadb:83257",
+      "source_fixture_identity": {
+        "provider": "OpenLigaDB",
+        "match_id": "83257"
+      },
+      "source_fixture_identity_status": "UNAUTHENTICATED",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.6708469,
+        0.173754,
+        0.1553991
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.7373789,
+        0.148971,
+        0.1136501
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"bundesliga\", \"scfreiburg\", \"tsghoffenheim\", \"2026-12-05T14:30:00+00:00\"]",
+      "league": "bundesliga",
+      "kickoff_utc": "2026-12-05T14:30:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 1,
+      "p": [
+        0.6461299,
+        0.1866692,
+        0.1672009
+      ],
+      "m": [
+        0.5072806,
+        0.2374785,
+        0.255241
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "openligadb:83258",
+      "source_fixture_identity": {
+        "provider": "OpenLigaDB",
+        "match_id": "83258"
+      },
+      "source_fixture_identity_status": "UNAUTHENTICATED",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.5992104,
+        0.2086688,
+        0.1921208
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.5419929,
+        0.2247762,
+        0.233231
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"bundesliga\", \"fcaugsburg\", \"1fckoln\", \"2026-12-05T14:30:00+00:00\"]",
+      "league": "bundesliga",
+      "kickoff_utc": "2026-12-05T14:30:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 0,
+      "p": [
+        0.5657366,
+        0.2209974,
+        0.213266
+      ],
+      "m": [
+        0.4608035,
+        0.2407821,
+        0.2984144
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "openligadb:83260",
+      "source_fixture_identity": {
+        "provider": "OpenLigaDB",
+        "match_id": "83260"
+      },
+      "source_fixture_identity_status": "UNAUTHENTICATED",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.5308761,
+        0.2378478,
+        0.2312761
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.4870368,
+        0.2358359,
+        0.2771273
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"bundesliga\", \"1fcunionberlin\", \"hamburgersv\", \"2026-12-05T14:30:00+00:00\"]",
+      "league": "bundesliga",
+      "kickoff_utc": "2026-12-05T14:30:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 2,
+      "p": [
+        0.5298216,
+        0.2221571,
+        0.2480212
+      ],
+      "m": [
+        0.3911913,
+        0.2774491,
+        0.3313595
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "openligadb:83261",
+      "source_fixture_identity": {
+        "provider": "OpenLigaDB",
+        "match_id": "83261"
+      },
+      "source_fixture_identity_status": "UNAUTHENTICATED",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.5003484,
+        0.2388336,
+        0.260818
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.4258489,
+        0.2636261,
+        0.310525
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
     }
   ],
-  "n": 148,
-  "newly_settled": 3,
+  "n": 153,
+  "newly_settled": 5,
   "results_independently_verified": false,
   "profitability_verified": false,
   "production_recommendations": "DISABLED",
