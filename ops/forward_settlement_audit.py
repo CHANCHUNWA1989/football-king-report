@@ -6,6 +6,7 @@ No model promotion, betting execution, or implied EV.
 import argparse
 import json
 import math
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -29,7 +30,14 @@ def audit(records, *, now=None):
     reasons={}
     def reject(reason):
         reasons[reason]=reasons.get(reason,0)+1
-    seen=set()
+    # Count every row with a valid identity before validating its contents.
+    # A malformed duplicate must not allow its sibling to win by ordering.
+    identities = Counter(
+        (row["event_id"], row["model_version"], row["market"])
+        for row in records if isinstance(row, dict)
+        and all(isinstance(row.get(k), str) and row[k].strip()
+                for k in ("event_id", "model_version", "market"))
+    )
     accepted=[]
     for row in records:
         if not isinstance(row,dict):
@@ -42,7 +50,7 @@ def audit(records, *, now=None):
             reject("MISSING_IDENTITY")
             continue
         identity=(event,model,market)
-        if identity in seen:
+        if identities[identity] > 1:
             reject("DUPLICATE_EVENT_MODEL_MARKET")
             continue
         try:
@@ -77,7 +85,6 @@ def audit(records, *, now=None):
         if type(baseline) not in (float,int) or not math.isfinite(baseline) or not 0<=baseline<=1:
             reject("INVALID_MARKET_BASELINE")
             continue
-        seen.add(identity)
         accepted.append((float(p),outcome,float(baseline)))
     n=len(accepted)
     brier=sum((p-y)**2 for p,y,_ in accepted)/n if n else None
