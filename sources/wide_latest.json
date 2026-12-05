@@ -1,6 +1,6 @@
 {
   "schema": "football-king-wide-free-leagues-v1",
-  "collected_utc": "2026-12-04T11:38:57.177798+00:00",
+  "collected_utc": "2026-12-05T04:39:46.987537+00:00",
   "status": "RESEARCH_ONLY",
   "providers": [
     {
@@ -1304,23 +1304,12 @@
       "season_scope": "2026_SEASON_REQUEST_NOT_FRESHNESS_PROOF",
       "records": 306,
       "dated_fixtures": 306,
-      "reported_ft_scores_unverified": 99,
+      "reported_ft_scores_unverified": 100,
       "precise_utc_kickoffs_confirmed": 306,
       "upcoming_14_days": 18,
       "source_collection_is_asof_verified": false,
       "usable_for_live_betting": false,
       "sample": [
-        {
-          "league": "bundesliga",
-          "source": "openligadb",
-          "home": "FC Bayern München",
-          "away": "SC Paderborn 07",
-          "kickoff_utc": "2026-12-04T19:30:00+00:00",
-          "provider_event_id": "83255",
-          "status": "SCHEDULED",
-          "score_full_time": null,
-          "production_recommendations": "DISABLED"
-        },
         {
           "league": "bundesliga",
           "source": "openligadb",
@@ -1342,6 +1331,17 @@
           "status": "SCHEDULED",
           "score_full_time": null,
           "production_recommendations": "DISABLED"
+        },
+        {
+          "league": "bundesliga",
+          "source": "openligadb",
+          "home": "SC Freiburg",
+          "away": "TSG Hoffenheim",
+          "kickoff_utc": "2026-12-05T14:30:00+00:00",
+          "provider_event_id": "83258",
+          "status": "SCHEDULED",
+          "score_full_time": null,
+          "production_recommendations": "DISABLED"
         }
       ]
     },
@@ -1353,7 +1353,7 @@
       "season_scope": "2026_SEASON_REQUEST_NOT_FRESHNESS_PROOF",
       "records": 306,
       "dated_fixtures": 306,
-      "reported_ft_scores_unverified": 117,
+      "reported_ft_scores_unverified": 119,
       "precise_utc_kickoffs_confirmed": 306,
       "upcoming_14_days": 18,
       "source_collection_is_asof_verified": false,
@@ -1362,32 +1362,32 @@
         {
           "league": "bundesliga2",
           "source": "openligadb",
-          "home": "DSC Arminia Bielefeld",
-          "away": "Dynamo Dresden",
-          "kickoff_utc": "2026-12-04T17:30:00+00:00",
-          "provider_event_id": "83741",
-          "status": "SCHEDULED",
-          "score_full_time": null,
-          "production_recommendations": "DISABLED"
-        },
-        {
-          "league": "bundesliga2",
-          "source": "openligadb",
-          "home": "Energie Cottbus",
-          "away": "VfL Osnabrück",
-          "kickoff_utc": "2026-12-04T17:30:00+00:00",
-          "provider_event_id": "83742",
-          "status": "SCHEDULED",
-          "score_full_time": null,
-          "production_recommendations": "DISABLED"
-        },
-        {
-          "league": "bundesliga2",
-          "source": "openligadb",
           "home": "1. FC Kaiserslautern",
           "away": "SpVgg Greuther Fürth",
           "kickoff_utc": "2026-12-05T12:00:00+00:00",
           "provider_event_id": "83733",
+          "status": "SCHEDULED",
+          "score_full_time": null,
+          "production_recommendations": "DISABLED"
+        },
+        {
+          "league": "bundesliga2",
+          "source": "openligadb",
+          "home": "1. FC Nürnberg",
+          "away": "VfL Bochum",
+          "kickoff_utc": "2026-12-05T12:00:00+00:00",
+          "provider_event_id": "83735",
+          "status": "SCHEDULED",
+          "score_full_time": null,
+          "production_recommendations": "DISABLED"
+        },
+        {
+          "league": "bundesliga2",
+          "source": "openligadb",
+          "home": "Karlsruher SC",
+          "away": "Holstein Kiel",
+          "kickoff_utc": "2026-12-05T12:00:00+00:00",
+          "provider_event_id": "83738",
           "status": "SCHEDULED",
           "score_full_time": null,
           "production_recommendations": "DISABLED"
@@ -1402,23 +1402,12 @@
       "season_scope": "2026_SEASON_REQUEST_NOT_FRESHNESS_PROOF",
       "records": 380,
       "dated_fixtures": 380,
-      "reported_ft_scores_unverified": 150,
+      "reported_ft_scores_unverified": 151,
       "precise_utc_kickoffs_confirmed": 380,
       "upcoming_14_days": 20,
       "source_collection_is_asof_verified": false,
       "usable_for_live_betting": false,
       "sample": [
-        {
-          "league": "germany_liga3",
-          "source": "openligadb",
-          "home": "MSV Duisburg",
-          "away": "SV Waldhof Mannheim",
-          "kickoff_utc": "2026-12-04T18:00:00+00:00",
-          "provider_event_id": "84895",
-          "status": "SCHEDULED",
-          "score_full_time": null,
-          "production_recommendations": "DISABLED"
-        },
         {
           "league": "germany_liga3",
           "source": "openligadb",
@@ -1437,6 +1426,17 @@
           "away": "SG Sonnenhof Großaspach",
           "kickoff_utc": "2026-12-05T13:00:00+00:00",
           "provider_event_id": "84899",
+          "status": "SCHEDULED",
+          "score_full_time": null,
+          "production_recommendations": "DISABLED"
+        },
+        {
+          "league": "germany_liga3",
+          "source": "openligadb",
+          "home": "Fortuna Köln",
+          "away": "Hansa Rostock",
+          "kickoff_utc": "2026-12-05T13:00:00+00:00",
+          "provider_event_id": "84901",
           "status": "SCHEDULED",
           "score_full_time": null,
           "production_recommendations": "DISABLED"
