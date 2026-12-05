@@ -76,14 +76,18 @@ def bundesliga_candidate_audit(evidence, crosscheck, now):
                 return result
             index[key] = tuple(score)
         result["two_publisher_ft_candidate_fixtures"] = len(index)
-        unique = set()
+        # Mirror compare(): quarantine every repeated key across all rows,
+        # including malformed or differently labelled siblings.
+        key_counts = defaultdict(int)
+        for sample in evidence.get("samples", []):
+            if isinstance(sample, dict) and isinstance(sample.get("key"), str):
+                key_counts[sample["key"]] += 1
         for sample in evidence.get("samples", []):
             if (not isinstance(sample, dict)
                     or sample.get("league") != "bundesliga"
                     or not isinstance(sample.get("key"), str)
-                    or sample["key"] in unique):
+                    or key_counts[sample["key"]] != 1):
                 continue
-            unique.add(sample["key"])
             key = json.loads(sample["key"])
             if (not isinstance(key, list) or len(key) != 4
                     or key[0] != "bundesliga"
