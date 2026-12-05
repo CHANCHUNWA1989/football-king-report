@@ -1,6 +1,6 @@
 {
   "schema": "football-king-forward-research-1",
-  "checked_utc": "2026-12-05T18:23:32.312080+00:00",
+  "checked_utc": "2026-12-05T21:16:49.821363+00:00",
   "samples": [
     {
       "key": "[\"bundesliga\", \"borussiadortmund\", \"svwerderbremen\", \"2026-10-09T18:30:00+00:00\"]",
@@ -5011,10 +5011,50 @@
         0.310525
       ],
       "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"bundesliga\", \"eintrachtfrankfurt\", \"svwerderbremen\", \"2026-12-05T17:30:00+00:00\"]",
+      "league": "bundesliga",
+      "kickoff_utc": "2026-12-05T17:30:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 0,
+      "p": [
+        0.4787654,
+        0.227385,
+        0.2938496
+      ],
+      "m": [
+        0.45429,
+        0.2401289,
+        0.3055811
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "openligadb:83259",
+      "source_fixture_identity": {
+        "provider": "OpenLigaDB",
+        "match_id": "83259"
+      },
+      "source_fixture_identity_status": "UNAUTHENTICATED",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.4569506,
+        0.2432773,
+        0.2997722
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.4604088,
+        0.2369429,
+        0.3026482
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
     }
   ],
-  "n": 153,
-  "newly_settled": 5,
+  "n": 154,
+  "newly_settled": 1,
   "results_independently_verified": false,
   "profitability_verified": false,
   "production_recommendations": "DISABLED",
