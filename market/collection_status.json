@@ -2,10 +2,10 @@
   "schema": "football-king-free-market-collection-status-v1",
   "collection_status": "RESEARCH_ONLY",
   "collection_reason": null,
-  "as_of_utc": "2026-12-04T13:31:52.485281+00:00",
+  "as_of_utc": "2026-12-05T08:57:14.598212+00:00",
   "quota": {
-    "used": 39,
-    "remaining": 461,
+    "used": 51,
+    "remaining": 449,
     "last": 1
   },
   "production_recommendations": "DISABLED"
