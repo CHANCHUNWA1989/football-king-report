@@ -1,6 +1,6 @@
 {
   "schema": "football-king-forward-research-1",
-  "checked_utc": "2026-12-04T10:55:22.421476+00:00",
+  "checked_utc": "2026-12-05T03:10:24.120971+00:00",
   "samples": [
     {
       "key": "[\"bundesliga\", \"borussiadortmund\", \"svwerderbremen\", \"2026-10-09T18:30:00+00:00\"]",
@@ -4701,10 +4701,120 @@
         0.2485789
       ],
       "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"bundesliga\", \"fcbayernmunchen\", \"scpaderborn07\", \"2026-12-04T19:30:00+00:00\"]",
+      "league": "bundesliga",
+      "kickoff_utc": "2026-12-04T19:30:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 0,
+      "p": [
+        0.7928589,
+        0.1292618,
+        0.0778793
+      ],
+      "m": [
+        0.7949863,
+        0.1166116,
+        0.0884021
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "openligadb:83255",
+      "source_fixture_identity": {
+        "provider": "OpenLigaDB",
+        "match_id": "83255"
+      },
+      "source_fixture_identity_status": "UNAUTHENTICATED",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.7239301,
+        0.1598725,
+        0.1161974
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.7944545,
+        0.1197741,
+        0.0857714
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"ligue1\", \"toulousefc\", \"parissaintgermainfc\", \"2026-12-04T19:45:00+00:00\"]",
+      "league": "ligue1",
+      "kickoff_utc": "2026-12-04T19:45:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 2,
+      "p": [
+        0.3071443,
+        0.2415661,
+        0.4512896
+      ],
+      "m": [
+        0.1630847,
+        0.1942131,
+        0.6427022
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "two-source-utc-ligue1-thesportsdb-1796413500-toulouse-parissaintgermain",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.3110727,
+        0.2553312,
+        0.4335962
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.1990996,
+        0.2060513,
+        0.594849
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
+    },
+    {
+      "key": "[\"championship\", \"sheffieldunitedfc\", \"westhamunitedfc\", \"2026-12-04T20:00:00+00:00\"]",
+      "league": "championship",
+      "kickoff_utc": "2026-12-04T20:00:00+00:00",
+      "forecast_utc": "2026-12-01T03:47:50.175690+00:00",
+      "market_utc": "2026-12-01T03:46:29.525666+00:00",
+      "y": 1,
+      "p": [
+        0.3373597,
+        0.2214685,
+        0.4411718
+      ],
+      "m": [
+        0.3010198,
+        0.2711936,
+        0.4277866
+      ],
+      "fixture_result_source_independently_verified": false,
+      "production_recommendations": "DISABLED",
+      "forecast_event_id": "two-source-utc-championship-thesportsdb-1796414400-sheffieldunited-westhamunited",
+      "independently_verified": false,
+      "eligible_for_model_scoring": false,
+      "ab": [
+        0.3367557,
+        0.2382482,
+        0.424996
+      ],
+      "ab_model": "probability-shrink-to-uniform-fixed-0.15-v1",
+      "c": [
+        0.3101048,
+        0.2587623,
+        0.4311329
+      ],
+      "c_model": "market-anchored-fixed-25pct-model-75pct-consensus-v1"
     }
   ],
-  "n": 145,
-  "newly_settled": 1,
+  "n": 148,
+  "newly_settled": 3,
   "results_independently_verified": false,
   "profitability_verified": false,
   "production_recommendations": "DISABLED",
