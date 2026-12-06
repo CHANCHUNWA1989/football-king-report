@@ -1,9 +1,9 @@
 {
   "schema": "football-king-public-artifact-summary-v1",
-  "captured_utc": "2026-12-05T18:22:23.770687+00:00",
+  "captured_utc": "2026-12-06T18:09:48.419528+00:00",
   "input_status": "CONNECTED",
   "counts": {
-    "RESEARCH_ONLY": 3798,
+    "RESEARCH_ONLY": 4005,
     "STALE": 0,
     "INCOMPLETE": 0,
     "INVALID": 0,
@@ -13,32 +13,32 @@
   "coverage": [
     {
       "league": "epl",
-      "quotes": 504,
+      "quotes": 501,
       "status": "COUNTS_ONLY"
     },
     {
       "league": "championship",
-      "quotes": 1053,
+      "quotes": 1257,
       "status": "COUNTS_ONLY"
     },
     {
       "league": "bundesliga",
-      "quotes": 459,
+      "quotes": 510,
       "status": "COUNTS_ONLY"
     },
     {
       "league": "laliga",
-      "quotes": 558,
+      "quotes": 552,
       "status": "COUNTS_ONLY"
     },
     {
       "league": "seriea",
-      "quotes": 678,
+      "quotes": 648,
       "status": "COUNTS_ONLY"
     },
     {
       "league": "ligue1",
-      "quotes": 546,
+      "quotes": 537,
       "status": "COUNTS_ONLY"
     }
   ],
@@ -46,9 +46,9 @@
     "h2h"
   ],
   "evidence_progress": {
-    "settled_cases_in_archive": 148,
+    "settled_cases_in_archive": 154,
     "settled_cases_required": 300,
-    "additional_settled_cases_needed": 152,
+    "additional_settled_cases_needed": 146,
     "independently_verified_result_cases": 0,
     "independent_week_blocks": 8,
     "minimum_week_blocks": 12,
