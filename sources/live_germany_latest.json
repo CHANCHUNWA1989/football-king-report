@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-06T08:58:15.224260+00:00",
-  "collected_utc": "2026-12-06T08:58:17.245498+00:00",
+  "started_utc": "2026-12-06T17:59:37.675601+00:00",
+  "collected_utc": "2026-12-06T17:59:39.081696+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -358,8 +358,11 @@
       "away": "1. FC Magdeburg",
       "provider_match_id": 83726,
       "kickoff_utc": "2026-12-06T12:30:00+00:00",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        0,
+        3
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -370,8 +373,11 @@
       "away": "1. FC Heidenheim 1846",
       "provider_match_id": 83729,
       "kickoff_utc": "2026-12-06T12:30:00+00:00",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        2,
+        1
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -382,8 +388,11 @@
       "away": "Eintracht Braunschweig",
       "provider_match_id": 83732,
       "kickoff_utc": "2026-12-06T12:30:00+00:00",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        1,
+        0
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -394,8 +403,11 @@
       "away": "Preußen Münster",
       "provider_match_id": 84898,
       "kickoff_utc": "2026-12-06T12:30:00+00:00",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        1,
+        1
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -406,7 +418,7 @@
       "away": "Borussia Dortmund",
       "provider_match_id": 83262,
       "kickoff_utc": "2026-12-06T14:30:00+00:00",
-      "status": "SCHEDULED",
+      "status": "STARTED_STATUS_UNCONFIRMED",
       "score_ft": null,
       "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
       "crosscheck_provider": "TheSportsDB",
@@ -422,7 +434,7 @@
       "away": "1. FC Saarbrücken",
       "provider_match_id": 84900,
       "kickoff_utc": "2026-12-06T15:30:00+00:00",
-      "status": "SCHEDULED",
+      "status": "STARTED_STATUS_UNCONFIRMED",
       "score_ft": null,
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
@@ -434,7 +446,7 @@
       "away": "VfB Stuttgart",
       "provider_match_id": 83263,
       "kickoff_utc": "2026-12-06T16:30:00+00:00",
-      "status": "SCHEDULED",
+      "status": "STARTED_STATUS_UNCONFIRMED",
       "score_ft": null,
       "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
       "crosscheck_provider": "TheSportsDB",
@@ -463,7 +475,7 @@
   "production_recommendations": "DISABLED",
   "independent_secondary_provider": "TheSportsDB",
   "schedule_crosscheck_completed": true,
-  "schedule_crosscheck_time_utc": "2026-12-06T02:50:03.514388+00:00",
+  "schedule_crosscheck_time_utc": "2026-12-06T12:41:50.496964+00:00",
   "two_source_kickoff_agreements": 6,
   "unverified_single_source_fixtures": 22,
   "kickoff_disagreements_needing_review": 0,
