@@ -1,12 +1,12 @@
 {
   "schema": "football-king-seven-evidence-gates-v1",
-  "captured_utc": "2026-12-08T14:41:23.564252+00:00",
+  "captured_utc": "2026-12-09T17:02:27.559480+00:00",
   "status": "HOLD",
   "checks": [
     {
       "key": "utc_fixture_identity",
       "state": "PARTIAL",
-      "evidence": "6/6 market leagues have original time-valid samples; 54 per-fixture other-publisher kickoff agreements, 0 schedule disagreements; not independent settled results"
+      "evidence": "6/6 market leagues have original time-valid samples; 51 per-fixture other-publisher kickoff agreements, 0 schedule disagreements; not independent settled results"
     },
     {
       "key": "source_time_quota_licence",
@@ -26,7 +26,7 @@
     {
       "key": "sealed_point_in_time",
       "state": "PARTIAL",
-      "evidence": "111/111 market observations pass prior-to-kickoff order; current-market-snapshot-age-valid=True; source metadata cannot certify historical point-in-time feature sealing"
+      "evidence": "103/103 market observations pass prior-to-kickoff order; current-market-snapshot-age-valid=True; source metadata cannot certify historical point-in-time feature sealing"
     },
     {
       "key": "out_of_sample_calibration",
