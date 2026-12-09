@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-08T20:35:18.109564+00:00",
-  "collected_utc": "2026-12-08T20:35:19.685378+00:00",
+  "started_utc": "2026-12-09T05:55:59.290665+00:00",
+  "collected_utc": "2026-12-09T05:56:00.795092+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -171,7 +171,7 @@
   "production_recommendations": "DISABLED",
   "independent_secondary_provider": "TheSportsDB",
   "schedule_crosscheck_completed": true,
-  "schedule_crosscheck_time_utc": "2026-12-08T07:22:03.235075+00:00",
+  "schedule_crosscheck_time_utc": "2026-12-08T21:39:34.128699+00:00",
   "two_source_kickoff_agreements": 2,
   "unverified_single_source_fixtures": 6,
   "kickoff_disagreements_needing_review": 0,
