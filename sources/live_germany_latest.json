@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-09T21:21:22.053578+00:00",
-  "collected_utc": "2026-12-09T21:21:23.553201+00:00",
+  "started_utc": "2026-12-10T09:48:15.269302+00:00",
+  "collected_utc": "2026-12-10T09:48:16.695530+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -336,9 +336,13 @@
       "kickoff_utc": "2026-12-13T14:30:00+00:00",
       "status": "SCHEDULED",
       "score_ft": null,
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
+      "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
+      "crosscheck_provider": "TheSportsDB",
+      "source_id_pair": {
+        "openligadb_match_id": 83267,
+        "thesportsdb_event_id": "2508839",
+        "pair_basis": "LEAGUE_SCOPED_TEAMS_AND_KICKOFF"
+      }
     },
     {
       "league": "germany_liga3",
@@ -360,9 +364,13 @@
       "kickoff_utc": "2026-12-13T16:30:00+00:00",
       "status": "SCHEDULED",
       "score_ft": null,
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
+      "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
+      "crosscheck_provider": "TheSportsDB",
+      "source_id_pair": {
+        "openligadb_match_id": 83266,
+        "thesportsdb_event_id": "2508841",
+        "pair_basis": "LEAGUE_SCOPED_TEAMS_AND_KICKOFF"
+      }
     },
     {
       "league": "bundesliga",
@@ -372,9 +380,13 @@
       "kickoff_utc": "2026-12-13T18:30:00+00:00",
       "status": "SCHEDULED",
       "score_ft": null,
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
+      "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
+      "crosscheck_provider": "TheSportsDB",
+      "source_id_pair": {
+        "openligadb_match_id": 83271,
+        "thesportsdb_event_id": "2508837",
+        "pair_basis": "LEAGUE_SCOPED_TEAMS_AND_KICKOFF"
+      }
     },
     {
       "league": "germany_liga3",
@@ -395,12 +407,12 @@
   "production_recommendations": "DISABLED",
   "independent_secondary_provider": "TheSportsDB",
   "schedule_crosscheck_completed": true,
-  "schedule_crosscheck_time_utc": "2026-12-09T06:13:44.048334+00:00",
-  "two_source_kickoff_agreements": 4,
-  "unverified_single_source_fixtures": 24,
+  "schedule_crosscheck_time_utc": "2026-12-10T00:27:11.473466+00:00",
+  "two_source_kickoff_agreements": 7,
+  "unverified_single_source_fixtures": 21,
   "kickoff_disagreements_needing_review": 0,
   "independent_result_evidence_not_official": true,
   "formal_prediction_validation_unaffected": true,
   "source_identity_independently_authenticated": false,
-  "unverified_provider_id_pairs": 4
+  "unverified_provider_id_pairs": 7
 }
