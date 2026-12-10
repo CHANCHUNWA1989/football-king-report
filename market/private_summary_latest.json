@@ -1,9 +1,9 @@
 {
   "schema": "football-king-public-artifact-summary-v1",
-  "captured_utc": "2026-12-08T21:32:14.934797+00:00",
+  "captured_utc": "2026-12-10T00:19:17.532129+00:00",
   "input_status": "CONNECTED",
   "counts": {
-    "RESEARCH_ONLY": 4203,
+    "RESEARCH_ONLY": 4083,
     "STALE": 0,
     "INCOMPLETE": 0,
     "INVALID": 0,
@@ -13,12 +13,12 @@
   "coverage": [
     {
       "league": "epl",
-      "quotes": 744,
+      "quotes": 747,
       "status": "COUNTS_ONLY"
     },
     {
       "league": "championship",
-      "quotes": 888,
+      "quotes": 765,
       "status": "COUNTS_ONLY"
     },
     {
