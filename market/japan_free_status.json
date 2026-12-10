@@ -1,6 +1,6 @@
 {
   "schema": "football-king-japan-free-market-research-v1",
-  "collected_utc": "2026-12-09T13:33:06.352633+00:00",
+  "collected_utc": "2026-12-10T15:56:55.991929+00:00",
   "status": "RESEARCH_ONLY",
   "j1_free_prematch_sources": [
     {
@@ -48,12 +48,12 @@
       "market_quotes_are_not_executable": true,
       "independently_calibrated_j1_model": false,
       "production_recommendations": "DISABLED",
-      "quota_remaining": 378
+      "quota_remaining": 365
     }
   ],
   "cross_feed_consistency_observation": {
     "same_fixture_two_api_observations": 7,
-    "median_abs_home_probability_delta": 0.00272,
+    "median_abs_home_probability_delta": 0.0027,
     "api_provider_count_is_not_independent_bookmaker_count": true,
     "independent_venue_quote_verified": false
   },
