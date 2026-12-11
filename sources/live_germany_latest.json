@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-11T03:37:39.418168+00:00",
-  "collected_utc": "2026-12-11T03:37:41.118880+00:00",
+  "started_utc": "2026-12-11T21:02:33.790405+00:00",
+  "collected_utc": "2026-12-11T21:02:35.396488+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -42,8 +42,11 @@
       "away": "1. FC Kaiserslautern",
       "provider_match_id": 83747,
       "kickoff_utc": "2026-12-11T17:30:00+00:00",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        2,
+        2
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -54,8 +57,11 @@
       "away": "1. FC Nürnberg",
       "provider_match_id": 83748,
       "kickoff_utc": "2026-12-11T17:30:00+00:00",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        1,
+        1
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -66,7 +72,7 @@
       "away": "Fortuna Düsseldorf",
       "provider_match_id": 84910,
       "kickoff_utc": "2026-12-11T18:00:00+00:00",
-      "status": "SCHEDULED",
+      "status": "STARTED_STATUS_UNCONFIRMED",
       "score_ft": null,
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
@@ -78,7 +84,7 @@
       "away": "FC Schalke 04",
       "provider_match_id": 83269,
       "kickoff_utc": "2026-12-11T19:30:00+00:00",
-      "status": "SCHEDULED",
+      "status": "STARTED_STATUS_UNCONFIRMED",
       "score_ft": null,
       "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
       "crosscheck_provider": "TheSportsDB",
@@ -407,7 +413,7 @@
   "production_recommendations": "DISABLED",
   "independent_secondary_provider": "TheSportsDB",
   "schedule_crosscheck_completed": true,
-  "schedule_crosscheck_time_utc": "2026-12-10T19:00:59.562567+00:00",
+  "schedule_crosscheck_time_utc": "2026-12-11T11:14:06.559020+00:00",
   "two_source_kickoff_agreements": 7,
   "unverified_single_source_fixtures": 21,
   "kickoff_disagreements_needing_review": 0,
