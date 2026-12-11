@@ -1,9 +1,9 @@
 {
   "schema": "football-king-six-league-two-publisher-fixtures-v1",
-  "captured_utc": "2026-12-10T18:35:58.216907+00:00",
+  "captured_utc": "2026-12-11T19:52:48.694710+00:00",
   "status": "RESEARCH_ONLY",
-  "market_as_of_utc": "2026-12-10T04:02:43.155259+00:00",
-  "secondary_as_of_utc": "2026-12-10T00:27:11.473466+00:00",
+  "market_as_of_utc": "2026-12-11T06:31:58.081927+00:00",
+  "secondary_as_of_utc": "2026-12-11T11:14:06.559020+00:00",
   "market_fresh": true,
   "secondary_fresh": true,
   "secondary_licensed_source_validation": true,
@@ -12,11 +12,11 @@
       "league": "epl",
       "market_events": 20,
       "time_valid_market_events": 20,
-      "one_other_publisher_agreements": 8,
+      "one_other_publisher_agreements": 13,
       "two_other_publisher_agreements": 5,
       "other_publisher_conflicts": 0,
       "ambiguous_or_duplicate_source_events": 0,
-      "unmatched_or_unverified_market_events": 12
+      "unmatched_or_unverified_market_events": 7
     },
     {
       "league": "championship",
@@ -32,31 +32,31 @@
       "league": "bundesliga",
       "market_events": 18,
       "time_valid_market_events": 18,
-      "one_other_publisher_agreements": 10,
+      "one_other_publisher_agreements": 15,
       "two_other_publisher_agreements": 7,
       "other_publisher_conflicts": 0,
       "ambiguous_or_duplicate_source_events": 0,
-      "unmatched_or_unverified_market_events": 8
+      "unmatched_or_unverified_market_events": 3
     },
     {
       "league": "laliga",
       "market_events": 20,
       "time_valid_market_events": 20,
-      "one_other_publisher_agreements": 8,
+      "one_other_publisher_agreements": 12,
       "two_other_publisher_agreements": 3,
       "other_publisher_conflicts": 0,
       "ambiguous_or_duplicate_source_events": 0,
-      "unmatched_or_unverified_market_events": 12
+      "unmatched_or_unverified_market_events": 8
     },
     {
       "league": "seriea",
       "market_events": 20,
       "time_valid_market_events": 20,
-      "one_other_publisher_agreements": 11,
-      "two_other_publisher_agreements": 5,
+      "one_other_publisher_agreements": 14,
+      "two_other_publisher_agreements": 6,
       "other_publisher_conflicts": 0,
       "ambiguous_or_duplicate_source_events": 0,
-      "unmatched_or_unverified_market_events": 9
+      "unmatched_or_unverified_market_events": 6
     },
     {
       "league": "ligue1",
@@ -71,8 +71,8 @@
   ],
   "market_sample_count": 99,
   "time_valid_market_count": 99,
-  "at_least_one_other_publisher_agreement": 55,
-  "at_least_two_other_publisher_agreements": 28,
+  "at_least_one_other_publisher_agreement": 72,
+  "at_least_two_other_publisher_agreements": 29,
   "source_schedule_conflict_observations": 0,
   "ambiguous_or_duplicate_source_event_observations": 0,
   "independently_verified_final_results": 0,
