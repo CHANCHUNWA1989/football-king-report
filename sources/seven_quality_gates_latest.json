@@ -1,12 +1,12 @@
 {
   "schema": "football-king-seven-evidence-gates-v1",
-  "captured_utc": "2026-12-10T18:35:58.216907+00:00",
+  "captured_utc": "2026-12-11T19:52:48.694710+00:00",
   "status": "HOLD",
   "checks": [
     {
       "key": "utc_fixture_identity",
       "state": "PARTIAL",
-      "evidence": "6/6 market leagues have original time-valid samples; 55 per-fixture other-publisher kickoff agreements, 0 schedule disagreements; not independent settled results"
+      "evidence": "6/6 market leagues have original time-valid samples; 72 per-fixture other-publisher kickoff agreements, 0 schedule disagreements; not independent settled results"
     },
     {
       "key": "source_time_quota_licence",
@@ -16,7 +16,7 @@
     {
       "key": "paired_asian_totals",
       "state": "PARTIAL",
-      "evidence": "1/6 leagues have full two-sided handicap AND total; complete spread 2, total 87 fixture observations"
+      "evidence": "1/6 leagues have full two-sided handicap AND total; complete spread 3, total 83 fixture observations"
     },
     {
       "key": "bookmaker_cross_feed_dedupe",
