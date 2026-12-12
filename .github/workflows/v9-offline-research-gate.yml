@@ -1,0 +1,30 @@
+name: V9 Offline Research Evidence Gate
+
+on:
+  pull_request:
+    paths:
+      - 'research/v9_open_source/**'
+      - '.github/workflows/v9-offline-research-gate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Run offline research tests without paid APIs or external model dependencies
+        run: |
+          python -m unittest discover -s research/v9_open_source -p 'test_*.py' -v
+          python -m compileall -q research/v9_open_source
+      - name: Assert production remains outside this research gate
+        run: |
+          test ! -f research/v9_open_source/production_enable.flag
