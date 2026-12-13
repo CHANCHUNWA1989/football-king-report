@@ -1,7 +1,7 @@
 {
   "schema": "football-king-extra-source-audit-v1",
-  "started_utc": "2026-12-12T11:30:11.783363+00:00",
-  "collected_utc": "2026-12-12T11:35:21.789691+00:00",
+  "started_utc": "2026-12-13T09:17:07.702151+00:00",
+  "collected_utc": "2026-12-13T09:22:17.789134+00:00",
   "source_tier": "FREE_ONLY",
   "status": "RESEARCH_ONLY",
   "providers": [
@@ -12,14 +12,14 @@
       "source_scope": "FREE_V1_NEXT_PREVIOUS_ONE_EACH_PLUS_FOUR_FUTURE_TWO_PAST_DAY_SAMPLES_LIMIT_THREE",
       "calls_attempted": 48,
       "counts_by_league": {
-        "epl": 8,
+        "epl": 7,
         "championship": 6,
         "bundesliga": 7,
-        "laliga": 8,
+        "laliga": 9,
         "seriea": 9,
-        "ligue1": 7
+        "ligue1": 8
       },
-      "sampled_fixture_count": 45,
+      "sampled_fixture_count": 46,
       "warnings": [
         "FREE_NEXT_PREVIOUS_ONE_EACH_AND_DATE_QUERY_MAX_THREE_EVENTS"
       ],
@@ -27,7 +27,7 @@
       "can_replace_1x2_market": false,
       "original_bookmaker_odds_redistributed": false,
       "production_recommendations": "DISABLED",
-      "recent_final_score_observations": 6
+      "recent_final_score_observations": 26
     },
     {
       "provider": "api_football",
@@ -63,14 +63,14 @@
       "source_scope": "FREE_DELAYED_SCORES_10_PER_MIN",
       "calls_attempted": 6,
       "counts_by_league": {
-        "epl": 19,
-        "championship": 20,
+        "epl": 20,
+        "championship": 19,
         "bundesliga": 18,
         "laliga": 19,
-        "seriea": 20,
+        "seriea": 19,
         "ligue1": 9
       },
-      "sampled_fixture_count": 105,
+      "sampled_fixture_count": 104,
       "warnings": [
         "PUBLIC_SAMPLE_CAP_TRUNCATED"
       ],
@@ -106,10 +106,23 @@
   "sampled_fixtures": [
     {
       "league": "epl",
-      "home": "Tottenham Hotspur",
-      "away": "Arsenal",
-      "kickoff_utc": "2026-12-06T16:30:00+00:00",
-      "provider_event_id": "2494134",
+      "home": "Manchester City",
+      "away": "Chelsea",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "provider_event_id": "2494143",
+      "status": "FINISHED",
+      "score_ft": [
+        3,
+        3
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "championship",
+      "home": "Wolverhampton Wanderers",
+      "away": "Millwall",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "provider_event_id": "2501489",
       "status": "FINISHED",
       "score_ft": [
         1,
@@ -118,15 +131,458 @@
       "provider": "thesportsdb"
     },
     {
-      "league": "championship",
-      "home": "Bolton Wanderers",
-      "away": "Wrexham",
-      "kickoff_utc": "2026-12-11T20:00:00+00:00",
-      "provider_event_id": "2501495",
+      "league": "bundesliga",
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "provider_event_id": "2508838",
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        2
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "laliga",
+      "home": "Real Betis",
+      "away": "Racing de Santander",
+      "kickoff_utc": "2026-12-12T20:00:00+00:00",
+      "provider_event_id": "2506325",
+      "status": "FINISHED",
+      "score_ft": [
+        1,
+        1
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "seriea",
+      "home": "Como",
+      "away": "Bologna",
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "provider_event_id": "2482287",
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        1
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "ligue1",
+      "home": "Angers",
+      "away": "Strasbourg",
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "provider_event_id": "2489579",
       "status": "FINISHED",
       "score_ft": [
         1,
         0
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "epl",
+      "home": "Manchester City FC",
+      "away": "Chelsea FC",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "provider_event_id": "560689",
+      "status": "FINISHED",
+      "score_ft": [
+        3,
+        3
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "championship",
+      "home": "Lincoln City FC",
+      "away": "Norwich City FC",
+      "kickoff_utc": "2026-12-13T14:00:00+00:00",
+      "provider_event_id": "562007",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "provider": "football_data_org"
+    },
+    {
+      "league": "bundesliga",
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "provider_event_id": "565892",
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        2
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "laliga",
+      "home": "Real Betis Balompié",
+      "away": "Real Racing Club de Santander",
+      "kickoff_utc": "2026-12-12T20:00:00+00:00",
+      "provider_event_id": "564785",
+      "status": "FINISHED",
+      "score_ft": [
+        1,
+        1
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "seriea",
+      "home": "Como 1907",
+      "away": "Bologna FC 1909",
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "provider_event_id": "558490",
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        1
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "ligue1",
+      "home": "OGC Nice",
+      "away": "Racing Club de Lens",
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "provider_event_id": "559595",
+      "status": "FINISHED",
+      "score_ft": [
+        1,
+        2
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "epl",
+      "home": "Fulham",
+      "away": "Brentford",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "provider_event_id": "2494140",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        2
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "championship",
+      "home": "Cardiff City",
+      "away": "Southampton",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "provider_event_id": "2501490",
+      "status": "FINISHED",
+      "score_ft": [
+        4,
+        1
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "bundesliga",
+      "home": "Borussia Dortmund",
+      "away": "Augsburg",
+      "kickoff_utc": "2026-12-12T14:30:00+00:00",
+      "provider_event_id": "2508840",
+      "status": "FINISHED",
+      "score_ft": [
+        4,
+        2
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "laliga",
+      "home": "Málaga",
+      "away": "Barcelona",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "provider_event_id": "2506321",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        6
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "seriea",
+      "home": "Lecce",
+      "away": "Sassuolo",
+      "kickoff_utc": "2026-12-12T17:00:00+00:00",
+      "provider_event_id": "2482286",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        1
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "ligue1",
+      "home": "Nice",
+      "away": "Lens",
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "provider_event_id": "2489580",
+      "status": "FINISHED",
+      "score_ft": [
+        1,
+        2
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "epl",
+      "home": "Ipswich Town FC",
+      "away": "Newcastle United FC",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "provider_event_id": "560686",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        3
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "championship",
+      "home": "Charlton Athletic FC",
+      "away": "Swansea City AFC",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "provider_event_id": "562001",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "provider": "football_data_org"
+    },
+    {
+      "league": "bundesliga",
+      "home": "SC Paderborn 07",
+      "away": "SV 07 Elversberg",
+      "kickoff_utc": "2026-12-12T14:30:00+00:00",
+      "provider_event_id": "565884",
+      "status": "FINISHED",
+      "score_ft": [
+        1,
+        4
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "laliga",
+      "home": "Málaga CF",
+      "away": "FC Barcelona",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "provider_event_id": "564779",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        6
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "seriea",
+      "home": "US Lecce",
+      "away": "US Sassuolo Calcio",
+      "kickoff_utc": "2026-12-12T17:00:00+00:00",
+      "provider_event_id": "558492",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        1
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "ligue1",
+      "home": "Angers SCO",
+      "away": "RC Strasbourg Alsace",
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "provider_event_id": "559597",
+      "status": "FINISHED",
+      "score_ft": [
+        1,
+        0
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "epl",
+      "home": "Liverpool",
+      "away": "Leeds United",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "provider_event_id": "2494141",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        0
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "championship",
+      "home": "West Ham United",
+      "away": "Bristol City",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "provider_event_id": "2501491",
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        0
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "bundesliga",
+      "home": "Stuttgart",
+      "away": "Union Berlin",
+      "kickoff_utc": "2026-12-12T14:30:00+00:00",
+      "provider_event_id": "2508842",
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        1
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "laliga",
+      "home": "Villarreal",
+      "away": "Rayo Vallecano",
+      "kickoff_utc": "2026-12-12T15:15:00+00:00",
+      "provider_event_id": "2506320",
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        0
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "seriea",
+      "home": "Cagliari",
+      "away": "Venezia",
+      "kickoff_utc": "2026-12-12T14:00:00+00:00",
+      "provider_event_id": "2482279",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        0
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "ligue1",
+      "home": "Le Havre",
+      "away": "Le Mans",
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "provider_event_id": "2489586",
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        0
+      ],
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "epl",
+      "home": "Liverpool FC",
+      "away": "Leeds United FC",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "provider_event_id": "560690",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        0
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "championship",
+      "home": "West Ham United FC",
+      "away": "Bristol City FC",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "provider_event_id": "562002",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "provider": "football_data_org"
+    },
+    {
+      "league": "bundesliga",
+      "home": "VfB Stuttgart",
+      "away": "1. FC Union Berlin",
+      "kickoff_utc": "2026-12-12T14:30:00+00:00",
+      "provider_event_id": "565886",
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        1
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "laliga",
+      "home": "Villarreal CF",
+      "away": "Rayo Vallecano de Madrid",
+      "kickoff_utc": "2026-12-12T15:15:00+00:00",
+      "provider_event_id": "564784",
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        0
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "seriea",
+      "home": "Cagliari Calcio",
+      "away": "Venezia FC",
+      "kickoff_utc": "2026-12-12T14:00:00+00:00",
+      "provider_event_id": "558494",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        0
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "ligue1",
+      "home": "Stade Brestois 29",
+      "away": "ES Troyes AC",
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "provider_event_id": "559598",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        1
+      ],
+      "provider": "football_data_org"
+    },
+    {
+      "league": "epl",
+      "home": "Arsenal",
+      "away": "Bournemouth",
+      "kickoff_utc": "2026-12-13T14:00:00+00:00",
+      "provider_event_id": "2494142",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "championship",
+      "home": "Portsmouth",
+      "away": "Birmingham City",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "provider_event_id": "2501499",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        1
       ],
       "provider": "thesportsdb"
     },
@@ -145,14 +601,14 @@
     },
     {
       "league": "laliga",
-      "home": "Elche",
-      "away": "Sevilla",
-      "kickoff_utc": "2026-12-11T20:00:00+00:00",
-      "provider_event_id": "2506328",
+      "home": "Levante",
+      "away": "Deportivo Alavés",
+      "kickoff_utc": "2026-12-12T13:00:00+00:00",
+      "provider_event_id": "2506322",
       "status": "FINISHED",
       "score_ft": [
-        0,
-        0
+        3,
+        3
       ],
       "provider": "thesportsdb"
     },
@@ -171,258 +627,15 @@
     },
     {
       "league": "ligue1",
-      "home": "Auxerre",
-      "away": "Toulouse",
-      "kickoff_utc": "2026-12-11T19:45:00+00:00",
-      "provider_event_id": "2489585",
-      "status": "FINISHED",
-      "score_ft": [
-        1,
-        1
-      ],
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "epl",
-      "home": "Ipswich Town FC",
-      "away": "Newcastle United FC",
-      "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "560686",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "championship",
-      "home": "Bolton Wanderers FC",
-      "away": "Wrexham AFC",
-      "kickoff_utc": "2026-12-11T20:00:00+00:00",
-      "provider_event_id": "562006",
-      "status": "FINISHED",
-      "score_ft": [
-        1,
-        0
-      ],
-      "provider": "football_data_org"
-    },
-    {
-      "league": "bundesliga",
-      "home": "SC Paderborn 07",
-      "away": "SV 07 Elversberg",
-      "kickoff_utc": "2026-12-12T14:30:00+00:00",
-      "provider_event_id": "565884",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "laliga",
-      "home": "Levante UD",
-      "away": "Deportivo Alavés",
-      "kickoff_utc": "2026-12-12T13:00:00+00:00",
-      "provider_event_id": "564782",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "seriea",
-      "home": "Cagliari Calcio",
-      "away": "Venezia FC",
-      "kickoff_utc": "2026-12-12T14:00:00+00:00",
-      "provider_event_id": "558494",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "ligue1",
-      "home": "Paris Saint-Germain FC",
-      "away": "Paris FC",
-      "kickoff_utc": "2026-12-12T16:15:00+00:00",
-      "provider_event_id": "559596",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "epl",
-      "home": "Fulham",
-      "away": "Brentford",
-      "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "2494140",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "championship",
-      "home": "Preston North End",
-      "away": "Middlesbrough",
-      "kickoff_utc": "2026-12-12T12:30:00+00:00",
-      "provider_event_id": "2501492",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "bundesliga",
-      "home": "Borussia Dortmund",
-      "away": "Augsburg",
-      "kickoff_utc": "2026-12-12T14:30:00+00:00",
-      "provider_event_id": "2508840",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "laliga",
-      "home": "Levante",
-      "away": "Deportivo Alavés",
-      "kickoff_utc": "2026-12-12T13:00:00+00:00",
-      "provider_event_id": "2506322",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "seriea",
-      "home": "Cagliari",
-      "away": "Venezia",
-      "kickoff_utc": "2026-12-12T14:00:00+00:00",
-      "provider_event_id": "2482279",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "ligue1",
       "home": "Paris Saint-Germain",
       "away": "Paris FC",
       "kickoff_utc": "2026-12-12T16:15:00+00:00",
       "provider_event_id": "2489581",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "epl",
-      "home": "Liverpool FC",
-      "away": "Leeds United FC",
-      "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "560690",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "championship",
-      "home": "Preston North End FC",
-      "away": "Middlesbrough FC",
-      "kickoff_utc": "2026-12-12T12:30:00+00:00",
-      "provider_event_id": "562003",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "bundesliga",
-      "home": "VfB Stuttgart",
-      "away": "1. FC Union Berlin",
-      "kickoff_utc": "2026-12-12T14:30:00+00:00",
-      "provider_event_id": "565886",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "laliga",
-      "home": "Villarreal CF",
-      "away": "Rayo Vallecano de Madrid",
-      "kickoff_utc": "2026-12-12T15:15:00+00:00",
-      "provider_event_id": "564784",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "seriea",
-      "home": "US Lecce",
-      "away": "US Sassuolo Calcio",
-      "kickoff_utc": "2026-12-12T17:00:00+00:00",
-      "provider_event_id": "558492",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "ligue1",
-      "home": "OGC Nice",
-      "away": "Racing Club de Lens",
-      "kickoff_utc": "2026-12-12T19:45:00+00:00",
-      "provider_event_id": "559595",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "epl",
-      "home": "Liverpool",
-      "away": "Leeds United",
-      "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "2494141",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "championship",
-      "home": "Wolverhampton Wanderers",
-      "away": "Millwall",
-      "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "2501489",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "bundesliga",
-      "home": "Stuttgart",
-      "away": "Union Berlin",
-      "kickoff_utc": "2026-12-12T14:30:00+00:00",
-      "provider_event_id": "2508842",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "laliga",
-      "home": "Villarreal",
-      "away": "Rayo Vallecano",
-      "kickoff_utc": "2026-12-12T15:15:00+00:00",
-      "provider_event_id": "2506320",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "seriea",
-      "home": "Lecce",
-      "away": "Sassuolo",
-      "kickoff_utc": "2026-12-12T17:00:00+00:00",
-      "provider_event_id": "2482286",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "ligue1",
-      "home": "Angers",
-      "away": "Strasbourg",
-      "kickoff_utc": "2026-12-12T19:45:00+00:00",
-      "provider_event_id": "2489579",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        0
+      ],
       "provider": "thesportsdb"
     },
     {
@@ -431,16 +644,19 @@
       "away": "Brentford FC",
       "kickoff_utc": "2026-12-12T15:00:00+00:00",
       "provider_event_id": "560691",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        2
+      ],
       "provider": "football_data_org"
     },
     {
       "league": "championship",
-      "home": "Queens Park Rangers FC",
-      "away": "Watford FC",
-      "kickoff_utc": "2026-12-12T12:30:00+00:00",
-      "provider_event_id": "562004",
+      "home": "Blackburn Rovers FC",
+      "away": "Derby County FC",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "provider_event_id": "562008",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "football_data_org"
@@ -451,138 +667,24 @@
       "away": "FC Augsburg",
       "kickoff_utc": "2026-12-12T14:30:00+00:00",
       "provider_event_id": "565887",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        4,
+        2
+      ],
       "provider": "football_data_org"
     },
     {
       "league": "laliga",
-      "home": "Málaga CF",
-      "away": "FC Barcelona",
-      "kickoff_utc": "2026-12-12T17:30:00+00:00",
-      "provider_event_id": "564779",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "seriea",
-      "home": "Como 1907",
-      "away": "Bologna FC 1909",
-      "kickoff_utc": "2026-12-12T19:45:00+00:00",
-      "provider_event_id": "558490",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "ligue1",
-      "home": "Angers SCO",
-      "away": "RC Strasbourg Alsace",
-      "kickoff_utc": "2026-12-12T19:45:00+00:00",
-      "provider_event_id": "559597",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "epl",
-      "home": "Manchester City",
-      "away": "Chelsea",
-      "kickoff_utc": "2026-12-12T17:30:00+00:00",
-      "provider_event_id": "2494143",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "championship",
-      "home": "Cardiff City",
-      "away": "Southampton",
-      "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "2501490",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "bundesliga",
-      "home": "Borussia Mönchengladbach",
-      "away": "Eintracht Frankfurt",
-      "kickoff_utc": "2026-12-12T17:30:00+00:00",
-      "provider_event_id": "2508838",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "laliga",
-      "home": "Málaga",
-      "away": "Barcelona",
-      "kickoff_utc": "2026-12-12T17:30:00+00:00",
-      "provider_event_id": "2506321",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "seriea",
-      "home": "Como",
-      "away": "Bologna",
-      "kickoff_utc": "2026-12-12T19:45:00+00:00",
-      "provider_event_id": "2482287",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "ligue1",
-      "home": "Nice",
-      "away": "Lens",
-      "kickoff_utc": "2026-12-12T19:45:00+00:00",
-      "provider_event_id": "2489580",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
-      "league": "epl",
-      "home": "Manchester City FC",
-      "away": "Chelsea FC",
-      "kickoff_utc": "2026-12-12T17:30:00+00:00",
-      "provider_event_id": "560689",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "championship",
-      "home": "Stoke City FC",
-      "away": "West Bromwich Albion FC",
-      "kickoff_utc": "2026-12-12T12:30:00+00:00",
-      "provider_event_id": "562005",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "bundesliga",
-      "home": "1. FC Köln",
-      "away": "RB Leipzig",
-      "kickoff_utc": "2026-12-12T14:30:00+00:00",
-      "provider_event_id": "565890",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "laliga",
-      "home": "Real Betis Balompié",
-      "away": "Real Racing Club de Santander",
-      "kickoff_utc": "2026-12-12T20:00:00+00:00",
-      "provider_event_id": "564785",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "home": "Levante UD",
+      "away": "Deportivo Alavés",
+      "kickoff_utc": "2026-12-12T13:00:00+00:00",
+      "provider_event_id": "564782",
+      "status": "FINISHED",
+      "score_ft": [
+        3,
+        3
+      ],
       "provider": "football_data_org"
     },
     {
@@ -591,38 +693,47 @@
       "away": "Frosinone Calcio",
       "kickoff_utc": "2026-12-11T19:45:00+00:00",
       "provider_event_id": "558491",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        3
+      ],
       "provider": "football_data_org"
     },
     {
       "league": "ligue1",
-      "home": "Stade Brestois 29",
-      "away": "ES Troyes AC",
+      "home": "Le Havre AC",
+      "away": "Le Mans FC",
       "kickoff_utc": "2026-12-12T19:45:00+00:00",
-      "provider_event_id": "559598",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "provider_event_id": "559599",
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        0
+      ],
       "provider": "football_data_org"
     },
     {
       "league": "epl",
-      "home": "Arsenal",
-      "away": "Bournemouth",
+      "home": "Brighton and Hove Albion",
+      "away": "Everton",
       "kickoff_utc": "2026-12-13T14:00:00+00:00",
-      "provider_event_id": "2494142",
+      "provider_event_id": "2494144",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "thesportsdb"
     },
     {
       "league": "championship",
-      "home": "West Ham United",
-      "away": "Bristol City",
-      "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "2501491",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "home": "Bolton Wanderers",
+      "away": "Wrexham",
+      "kickoff_utc": "2026-12-11T20:00:00+00:00",
+      "provider_event_id": "2501495",
+      "status": "FINISHED",
+      "score_ft": [
+        1,
+        0
+      ],
       "provider": "thesportsdb"
     },
     {
@@ -637,12 +748,15 @@
     },
     {
       "league": "laliga",
-      "home": "Atlético Madrid",
-      "away": "Valencia",
-      "kickoff_utc": "2026-12-13T13:00:00+00:00",
-      "provider_event_id": "2506319",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "home": "Elche",
+      "away": "Sevilla",
+      "kickoff_utc": "2026-12-11T20:00:00+00:00",
+      "provider_event_id": "2506328",
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        0
+      ],
       "provider": "thesportsdb"
     },
     {
@@ -657,12 +771,15 @@
     },
     {
       "league": "ligue1",
-      "home": "Lorient",
-      "away": "Lille",
-      "kickoff_utc": "2026-12-13T14:00:00+00:00",
-      "provider_event_id": "2489583",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "home": "Auxerre",
+      "away": "Toulouse",
+      "kickoff_utc": "2026-12-11T19:45:00+00:00",
+      "provider_event_id": "2489585",
+      "status": "FINISHED",
+      "score_ft": [
+        1,
+        1
+      ],
       "provider": "thesportsdb"
     },
     {
@@ -677,22 +794,25 @@
     },
     {
       "league": "championship",
-      "home": "Charlton Athletic FC",
-      "away": "Swansea City AFC",
+      "home": "Portsmouth FC",
+      "away": "Birmingham City FC",
       "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "562001",
+      "provider_event_id": "562009",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "football_data_org"
     },
     {
       "league": "bundesliga",
-      "home": "Borussia Mönchengladbach",
-      "away": "Eintracht Frankfurt",
-      "kickoff_utc": "2026-12-12T17:30:00+00:00",
-      "provider_event_id": "565892",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "home": "1. FC Köln",
+      "away": "RB Leipzig",
+      "kickoff_utc": "2026-12-12T14:30:00+00:00",
+      "provider_event_id": "565890",
+      "status": "FINISHED",
+      "score_ft": [
+        4,
+        1
+      ],
       "provider": "football_data_org"
     },
     {
@@ -701,8 +821,11 @@
       "away": "Sevilla FC",
       "kickoff_utc": "2026-12-11T20:00:00+00:00",
       "provider_event_id": "564783",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        0,
+        0
+      ],
       "provider": "football_data_org"
     },
     {
@@ -717,20 +840,23 @@
     },
     {
       "league": "ligue1",
-      "home": "Le Havre AC",
-      "away": "Le Mans FC",
-      "kickoff_utc": "2026-12-12T19:45:00+00:00",
-      "provider_event_id": "559599",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "home": "Paris Saint-Germain FC",
+      "away": "Paris FC",
+      "kickoff_utc": "2026-12-12T16:15:00+00:00",
+      "provider_event_id": "559596",
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        0
+      ],
       "provider": "football_data_org"
     },
     {
       "league": "epl",
-      "home": "Brighton and Hove Albion",
-      "away": "Everton",
-      "kickoff_utc": "2026-12-13T14:00:00+00:00",
-      "provider_event_id": "2494144",
+      "home": "Crystal Palace",
+      "away": "Manchester United",
+      "kickoff_utc": "2026-12-13T19:00:00+00:00",
+      "provider_event_id": "2494145",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "thesportsdb"
@@ -757,10 +883,10 @@
     },
     {
       "league": "laliga",
-      "home": "Deportivo de A Coruña",
-      "away": "Athletic Bilbao",
-      "kickoff_utc": "2026-12-13T15:15:00+00:00",
-      "provider_event_id": "2506326",
+      "home": "Atlético Madrid",
+      "away": "Valencia",
+      "kickoff_utc": "2026-12-13T13:00:00+00:00",
+      "provider_event_id": "2506319",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "thesportsdb"
@@ -777,10 +903,10 @@
     },
     {
       "league": "ligue1",
-      "home": "Rennes",
-      "away": "Monaco",
-      "kickoff_utc": "2026-12-13T16:15:00+00:00",
-      "provider_event_id": "2489582",
+      "home": "Lorient",
+      "away": "Lille",
+      "kickoff_utc": "2026-12-13T14:00:00+00:00",
+      "provider_event_id": "2489583",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "thesportsdb"
@@ -797,10 +923,10 @@
     },
     {
       "league": "championship",
-      "home": "West Ham United FC",
-      "away": "Bristol City FC",
+      "home": "Sheffield United FC",
+      "away": "Burnley FC",
       "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "562002",
+      "provider_event_id": "562010",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "football_data_org"
@@ -811,8 +937,11 @@
       "away": "FC Schalke 04",
       "kickoff_utc": "2026-12-11T19:30:00+00:00",
       "provider_event_id": "565888",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        1,
+        3
+      ],
       "provider": "football_data_org"
     },
     {
@@ -841,16 +970,19 @@
       "away": "Toulouse FC",
       "kickoff_utc": "2026-12-11T19:45:00+00:00",
       "provider_event_id": "559602",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        1,
+        1
+      ],
       "provider": "football_data_org"
     },
     {
       "league": "epl",
-      "home": "Crystal Palace",
-      "away": "Manchester United",
-      "kickoff_utc": "2026-12-13T19:00:00+00:00",
-      "provider_event_id": "2494145",
+      "home": "Hull City",
+      "away": "Tottenham Hotspur",
+      "kickoff_utc": "2026-12-14T20:00:00+00:00",
+      "provider_event_id": "2494147",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "thesportsdb"
@@ -867,10 +999,10 @@
     },
     {
       "league": "laliga",
-      "home": "Real Madrid",
-      "away": "Osasuna",
-      "kickoff_utc": "2026-12-13T20:00:00+00:00",
-      "provider_event_id": "2506324",
+      "home": "Deportivo de A Coruña",
+      "away": "Athletic Bilbao",
+      "kickoff_utc": "2026-12-13T15:15:00+00:00",
+      "provider_event_id": "2506326",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "thesportsdb"
@@ -887,10 +1019,10 @@
     },
     {
       "league": "ligue1",
-      "home": "Lyon",
-      "away": "Marseille",
-      "kickoff_utc": "2026-12-13T19:45:00+00:00",
-      "provider_event_id": "2489587",
+      "home": "Rennes",
+      "away": "Monaco",
+      "kickoff_utc": "2026-12-13T16:15:00+00:00",
+      "provider_event_id": "2489582",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "thesportsdb"
@@ -907,10 +1039,10 @@
     },
     {
       "league": "championship",
-      "home": "Blackburn Rovers FC",
-      "away": "Derby County FC",
+      "home": "Wolverhampton Wanderers FC",
+      "away": "Millwall FC",
       "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "562008",
+      "provider_event_id": "562011",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "football_data_org"
@@ -956,21 +1088,11 @@
       "provider": "football_data_org"
     },
     {
-      "league": "epl",
-      "home": "Hull City",
-      "away": "Tottenham Hotspur",
-      "kickoff_utc": "2026-12-14T20:00:00+00:00",
-      "provider_event_id": "2494147",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "thesportsdb"
-    },
-    {
       "league": "laliga",
-      "home": "Espanyol",
-      "away": "Celta Vigo",
-      "kickoff_utc": "2026-12-14T20:00:00+00:00",
-      "provider_event_id": "2506323",
+      "home": "Real Madrid",
+      "away": "Osasuna",
+      "kickoff_utc": "2026-12-13T20:00:00+00:00",
+      "provider_event_id": "2506324",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "thesportsdb"
@@ -981,6 +1103,16 @@
       "away": "Genoa",
       "kickoff_utc": "2026-12-14T17:30:00+00:00",
       "provider_event_id": "2482283",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "provider": "thesportsdb"
+    },
+    {
+      "league": "ligue1",
+      "home": "Lyon",
+      "away": "Marseille",
+      "kickoff_utc": "2026-12-13T19:45:00+00:00",
+      "provider_event_id": "2489587",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "thesportsdb"
@@ -997,10 +1129,10 @@
     },
     {
       "league": "championship",
-      "home": "Portsmouth FC",
-      "away": "Birmingham City FC",
+      "home": "Cardiff City FC",
+      "away": "Southampton FC",
       "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "562009",
+      "provider_event_id": "562012",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "football_data_org"
@@ -1046,6 +1178,16 @@
       "provider": "football_data_org"
     },
     {
+      "league": "laliga",
+      "home": "Espanyol",
+      "away": "Celta Vigo",
+      "kickoff_utc": "2026-12-14T20:00:00+00:00",
+      "provider_event_id": "2506323",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "provider": "thesportsdb"
+    },
+    {
       "league": "seriea",
       "home": "Juventus",
       "away": "Monza",
@@ -1067,10 +1209,10 @@
     },
     {
       "league": "championship",
-      "home": "Sheffield United FC",
-      "away": "Burnley FC",
-      "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "562010",
+      "home": "Preston North End FC",
+      "away": "Middlesbrough FC",
+      "kickoff_utc": "2026-12-12T12:30:00+00:00",
+      "provider_event_id": "562003",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "football_data_org"
@@ -1127,10 +1269,10 @@
     },
     {
       "league": "championship",
-      "home": "Wolverhampton Wanderers FC",
-      "away": "Millwall FC",
-      "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "562011",
+      "home": "Queens Park Rangers FC",
+      "away": "Watford FC",
+      "kickoff_utc": "2026-12-12T12:30:00+00:00",
+      "provider_event_id": "562004",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "football_data_org"
@@ -1177,10 +1319,10 @@
     },
     {
       "league": "championship",
-      "home": "Cardiff City FC",
-      "away": "Southampton FC",
-      "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "provider_event_id": "562012",
+      "home": "Stoke City FC",
+      "away": "West Bromwich Albion FC",
+      "kickoff_utc": "2026-12-12T12:30:00+00:00",
+      "provider_event_id": "562005",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "football_data_org"
@@ -1227,10 +1369,10 @@
     },
     {
       "league": "championship",
-      "home": "Lincoln City FC",
-      "away": "Norwich City FC",
-      "kickoff_utc": "2026-12-13T14:00:00+00:00",
-      "provider_event_id": "562007",
+      "home": "Bolton Wanderers FC",
+      "away": "Wrexham AFC",
+      "kickoff_utc": "2026-12-11T20:00:00+00:00",
+      "provider_event_id": "562006",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "football_data_org"
@@ -1606,21 +1748,11 @@
       "provider": "football_data_org"
     },
     {
-      "league": "championship",
-      "home": "Norwich City FC",
-      "away": "Wolverhampton Wanderers FC",
-      "kickoff_utc": "2026-12-19T15:00:00+00:00",
-      "provider_event_id": "562015",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "seriea",
-      "home": "Atalanta BC",
-      "away": "SSC Napoli",
-      "kickoff_utc": "2026-12-20T19:45:00+00:00",
-      "provider_event_id": "558483",
+      "league": "epl",
+      "home": "Chelsea FC",
+      "away": "Aston Villa FC",
+      "kickoff_utc": "2026-12-21T20:00:00+00:00",
+      "provider_event_id": "560701",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "football_data_org"
