@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-13T17:59:59.494119+00:00",
-  "collected_utc": "2026-12-13T18:00:01.466721+00:00",
+  "started_utc": "2026-12-14T08:02:04.579778+00:00",
+  "collected_utc": "2026-12-14T08:02:06.368662+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -92,13 +92,9 @@
         1,
         3
       ],
-      "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
-      "crosscheck_provider": "TheSportsDB",
-      "source_id_pair": {
-        "openligadb_match_id": 83269,
-        "thesportsdb_event_id": "2508843",
-        "pair_basis": "LEAGUE_SCOPED_TEAMS_AND_KICKOFF"
-      }
+      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
+      "crosscheck_provider": null,
+      "source_id_pair": null
     },
     {
       "league": "bundesliga2",
@@ -343,8 +339,11 @@
       "away": "1. FC Heidenheim 1846",
       "provider_match_id": 83744,
       "kickoff_utc": "2026-12-13T12:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        4,
+        2
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -355,8 +354,11 @@
       "away": "VfL Wolfsburg",
       "provider_match_id": 83750,
       "kickoff_utc": "2026-12-13T12:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        0,
+        2
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -367,8 +369,11 @@
       "away": "FC St. Pauli",
       "provider_match_id": 83751,
       "kickoff_utc": "2026-12-13T12:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        0,
+        0
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -379,8 +384,11 @@
       "away": "Alemannia Aachen",
       "provider_match_id": 84914,
       "kickoff_utc": "2026-12-13T12:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        0,
+        1
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -391,8 +399,11 @@
       "away": "SC Freiburg",
       "provider_match_id": 83267,
       "kickoff_utc": "2026-12-13T14:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        1,
+        4
+      ],
       "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
       "crosscheck_provider": "TheSportsDB",
       "source_id_pair": {
@@ -407,8 +418,11 @@
       "away": "Fortuna Köln",
       "provider_match_id": 84911,
       "kickoff_utc": "2026-12-13T15:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        2,
+        0
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -419,8 +433,11 @@
       "away": "FC Bayern München",
       "provider_match_id": 83266,
       "kickoff_utc": "2026-12-13T16:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        3,
+        1
+      ],
       "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
       "crosscheck_provider": "TheSportsDB",
       "source_id_pair": {
@@ -435,8 +452,11 @@
       "away": "Bayer 04 Leverkusen",
       "provider_match_id": 83271,
       "kickoff_utc": "2026-12-13T18:30:00+00:00",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        0,
+        3
+      ],
       "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
       "crosscheck_provider": "TheSportsDB",
       "source_id_pair": {
@@ -451,8 +471,11 @@
       "away": "SC Verl",
       "provider_match_id": 84907,
       "kickoff_utc": "2026-12-13T18:30:00+00:00",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        1,
+        1
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -464,12 +487,12 @@
   "production_recommendations": "DISABLED",
   "independent_secondary_provider": "TheSportsDB",
   "schedule_crosscheck_completed": true,
-  "schedule_crosscheck_time_utc": "2026-12-13T09:22:17.789134+00:00",
-  "two_source_kickoff_agreements": 7,
-  "unverified_single_source_fixtures": 21,
+  "schedule_crosscheck_time_utc": "2026-12-14T01:25:48.443224+00:00",
+  "two_source_kickoff_agreements": 6,
+  "unverified_single_source_fixtures": 22,
   "kickoff_disagreements_needing_review": 0,
   "independent_result_evidence_not_official": true,
   "formal_prediction_validation_unaffected": true,
   "source_identity_independently_authenticated": false,
-  "unverified_provider_id_pairs": 7
+  "unverified_provider_id_pairs": 6
 }
