@@ -1,0 +1,20 @@
+name: Football King V9.0 evidence gate (research only)
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'ops/v9_0_evidence_gate.py'
+      - 'ops/tests/test_v9_0_evidence_gate.py'
+      - '.github/workflows/football-king-v9-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  offline-evidence-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s ops/tests -p 'test_v9_0_evidence_gate.py' -v
