@@ -1,19 +1,19 @@
 {
   "schema": "football-king-six-league-two-publisher-fixtures-v1",
-  "captured_utc": "2026-12-14T19:42:38.694861+00:00",
+  "captured_utc": "2026-12-15T23:28:59.800197+00:00",
   "status": "RESEARCH_ONLY",
-  "market_as_of_utc": "2026-12-14T04:20:43.037807+00:00",
-  "secondary_as_of_utc": "2026-12-14T01:25:48.443224+00:00",
+  "market_as_of_utc": "2026-12-15T10:45:04.108784+00:00",
+  "secondary_as_of_utc": "2026-12-15T15:47:14.631232+00:00",
   "market_fresh": true,
   "secondary_fresh": true,
   "secondary_licensed_source_validation": true,
   "by_league": [
     {
       "league": "epl",
-      "market_events": 21,
-      "time_valid_market_events": 21,
-      "one_other_publisher_agreements": 8,
-      "two_other_publisher_agreements": 0,
+      "market_events": 20,
+      "time_valid_market_events": 20,
+      "one_other_publisher_agreements": 7,
+      "two_other_publisher_agreements": 1,
       "other_publisher_conflicts": 0,
       "ambiguous_or_duplicate_source_events": 0,
       "unmatched_or_unverified_market_events": 13
@@ -42,18 +42,18 @@
       "league": "laliga",
       "market_events": 20,
       "time_valid_market_events": 20,
-      "one_other_publisher_agreements": 7,
+      "one_other_publisher_agreements": 6,
       "two_other_publisher_agreements": 0,
       "other_publisher_conflicts": 0,
       "ambiguous_or_duplicate_source_events": 0,
-      "unmatched_or_unverified_market_events": 13
+      "unmatched_or_unverified_market_events": 14
     },
     {
       "league": "seriea",
-      "market_events": 22,
-      "time_valid_market_events": 22,
-      "one_other_publisher_agreements": 9,
-      "two_other_publisher_agreements": 1,
+      "market_events": 20,
+      "time_valid_market_events": 20,
+      "one_other_publisher_agreements": 7,
+      "two_other_publisher_agreements": 2,
       "other_publisher_conflicts": 0,
       "ambiguous_or_duplicate_source_events": 0,
       "unmatched_or_unverified_market_events": 13
@@ -69,10 +69,10 @@
       "unmatched_or_unverified_market_events": 8
     }
   ],
-  "market_sample_count": 93,
-  "time_valid_market_count": 93,
-  "at_least_one_other_publisher_agreement": 43,
-  "at_least_two_other_publisher_agreements": 3,
+  "market_sample_count": 90,
+  "time_valid_market_count": 90,
+  "at_least_one_other_publisher_agreement": 39,
+  "at_least_two_other_publisher_agreements": 5,
   "source_schedule_conflict_observations": 0,
   "ambiguous_or_duplicate_source_event_observations": 0,
   "independently_verified_final_results": 0,
