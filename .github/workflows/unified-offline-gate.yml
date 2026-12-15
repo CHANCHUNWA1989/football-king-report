@@ -1,0 +1,34 @@
+name: Unified offline evidence gate (research only)
+on:
+  pull_request:
+    paths:
+      - 'audits/**'
+      - 'market/latest.json'
+      - 'market/collection_status.json'
+      - '.github/workflows/unified-offline-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline gate regression tests
+        run: cd audits && python -m unittest -v test_audit_gate.py test_classify_ci_failure.py test_inspect_market_freshness.py test_checked_in_market_hold.py test_market_blocker_report.py
+      - name: Print read-only market blocker report (HOLD is expected)
+        run: python audits/market_blocker_report.py --market market/latest.json --collection market/collection_status.json --output audits/market-blocker-receipt.json
+      - name: Upload research blocker receipt (never production certification)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-blocker-receipt
+          path: audits/market-blocker-receipt.json
+          if-no-files-found: warn
+          retention-days: 7
