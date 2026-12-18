@@ -1,18 +1,18 @@
 {
   "schema": "football-king-bsd-free-research-v1",
   "provider": "bzzoiro_sports_data",
-  "captured_utc": "2026-12-17T03:12:29.298072+00:00",
-  "status": "NO_COMPARABLE_MARKET",
+  "captured_utc": "2026-12-18T02:09:58.984901+00:00",
+  "status": "HOLD",
   "key_present": true,
   "requests_attempted": 3,
   "max_calls": 3,
   "free_plan_max_daily_calls_documented": 7500,
-  "league_count": 6,
+  "league_count": 0,
   "fixture_count": 0,
   "market_count": 0,
   "events": [],
   "warnings": [
-    "CONSENSUS_IS_NOT_AN_EXECUTABLE_BETTING_QUOTE"
+    "BSD_NETWORK_ERROR"
   ],
   "license_url": "https://sports.bzzoiro.com/docs/api-license/",
   "free_tier_only": true,
