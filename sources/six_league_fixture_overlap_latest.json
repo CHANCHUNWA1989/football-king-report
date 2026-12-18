@@ -1,9 +1,9 @@
 {
   "schema": "football-king-six-league-two-publisher-fixtures-v1",
-  "captured_utc": "2026-12-17T10:09:19.039270+00:00",
+  "captured_utc": "2026-12-18T09:52:32.144480+00:00",
   "status": "RESEARCH_ONLY",
-  "market_as_of_utc": "2026-12-17T07:06:41.308137+00:00",
-  "secondary_as_of_utc": "2026-12-17T02:00:28.311718+00:00",
+  "market_as_of_utc": "2026-12-18T06:27:58.756066+00:00",
+  "secondary_as_of_utc": "2026-12-18T01:04:42.436666+00:00",
   "market_fresh": true,
   "secondary_fresh": true,
   "secondary_licensed_source_validation": true,
@@ -12,11 +12,11 @@
       "league": "epl",
       "market_events": 20,
       "time_valid_market_events": 20,
-      "one_other_publisher_agreements": 9,
-      "two_other_publisher_agreements": 5,
+      "one_other_publisher_agreements": 13,
+      "two_other_publisher_agreements": 6,
       "other_publisher_conflicts": 0,
       "ambiguous_or_duplicate_source_events": 0,
-      "unmatched_or_unverified_market_events": 11
+      "unmatched_or_unverified_market_events": 7
     },
     {
       "league": "championship",
@@ -43,7 +43,7 @@
       "market_events": 20,
       "time_valid_market_events": 20,
       "one_other_publisher_agreements": 8,
-      "two_other_publisher_agreements": 1,
+      "two_other_publisher_agreements": 2,
       "other_publisher_conflicts": 0,
       "ambiguous_or_duplicate_source_events": 0,
       "unmatched_or_unverified_market_events": 12
@@ -71,8 +71,8 @@
   ],
   "market_sample_count": 90,
   "time_valid_market_count": 90,
-  "at_least_one_other_publisher_agreement": 45,
-  "at_least_two_other_publisher_agreements": 23,
+  "at_least_one_other_publisher_agreement": 49,
+  "at_least_two_other_publisher_agreements": 25,
   "source_schedule_conflict_observations": 0,
   "ambiguous_or_duplicate_source_event_observations": 0,
   "independently_verified_final_results": 0,
