@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-18T19:00:39.576511+00:00",
-  "collected_utc": "2026-12-18T19:00:41.168834+00:00",
+  "started_utc": "2026-12-18T22:53:15.898099+00:00",
+  "collected_utc": "2026-12-18T22:53:17.799691+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -78,7 +78,7 @@
       "away": "SV Werder Bremen",
       "provider_match_id": 83273,
       "kickoff_utc": "2026-12-18T19:30:00+00:00",
-      "status": "SCHEDULED",
+      "status": "STARTED_STATUS_UNCONFIRMED",
       "score_ft": null,
       "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
       "crosscheck_provider": "TheSportsDB",
