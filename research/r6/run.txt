@@ -1,0 +1,8 @@
+test_blocks (test_r6.TestR6.test_blocks) ... ok
+test_ev (test_r6.TestR6.test_ev) ... ok
+test_grades (test_r6.TestR6.test_grades) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.026s
+
+OK
