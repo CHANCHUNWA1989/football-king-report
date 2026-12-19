@@ -1,0 +1,1 @@
+Local offline unittest run (synthetic data): 3 tests passed, 0.002s. No GitHub CI run. No real HKJC prices or calibrated forecast. Production HOLD.
