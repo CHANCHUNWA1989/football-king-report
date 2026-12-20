@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-20T13:32:00.706072+00:00",
-  "collected_utc": "2026-12-20T13:32:02.302991+00:00",
+  "started_utc": "2026-12-20T18:35:39.599507+00:00",
+  "collected_utc": "2026-12-20T18:35:41.300372+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -347,8 +347,11 @@
       "away": "Eintracht Braunschweig",
       "provider_match_id": 83755,
       "kickoff_utc": "2026-12-20T12:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        3,
+        2
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -359,8 +362,11 @@
       "away": "1. FC Kaiserslautern",
       "provider_match_id": 83756,
       "kickoff_utc": "2026-12-20T12:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        3,
+        1
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -371,8 +377,11 @@
       "away": "SpVgg Greuther Fürth",
       "provider_match_id": 83757,
       "kickoff_utc": "2026-12-20T12:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        2,
+        0
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -383,8 +392,11 @@
       "away": "1. FC Saarbrücken",
       "provider_match_id": 84922,
       "kickoff_utc": "2026-12-20T12:30:00+00:00",
-      "status": "STARTED_STATUS_UNCONFIRMED",
-      "score_ft": null,
+      "status": "FINISHED_CONFIRMED_BY_SOURCE",
+      "score_ft": [
+        0,
+        2
+      ],
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
@@ -395,7 +407,7 @@
       "away": "VfB Stuttgart",
       "provider_match_id": 83276,
       "kickoff_utc": "2026-12-20T14:30:00+00:00",
-      "status": "SCHEDULED",
+      "status": "STARTED_STATUS_UNCONFIRMED",
       "score_ft": null,
       "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
       "crosscheck_provider": "TheSportsDB",
@@ -411,7 +423,7 @@
       "away": "TSV Havelse",
       "provider_match_id": 84919,
       "kickoff_utc": "2026-12-20T15:30:00+00:00",
-      "status": "SCHEDULED",
+      "status": "STARTED_STATUS_UNCONFIRMED",
       "score_ft": null,
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
@@ -423,7 +435,7 @@
       "away": "TSG Hoffenheim",
       "provider_match_id": 83279,
       "kickoff_utc": "2026-12-20T16:30:00+00:00",
-      "status": "SCHEDULED",
+      "status": "STARTED_STATUS_UNCONFIRMED",
       "score_ft": null,
       "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
       "crosscheck_provider": "TheSportsDB",
@@ -439,7 +451,7 @@
       "away": "Borussia Mönchengladbach",
       "provider_match_id": 83280,
       "kickoff_utc": "2026-12-20T18:30:00+00:00",
-      "status": "SCHEDULED",
+      "status": "STARTED_STATUS_UNCONFIRMED",
       "score_ft": null,
       "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
       "crosscheck_provider": "TheSportsDB",
@@ -455,7 +467,7 @@
       "away": "Rot-Weiss Essen",
       "provider_match_id": 84916,
       "kickoff_utc": "2026-12-20T18:30:00+00:00",
-      "status": "SCHEDULED",
+      "status": "STARTED_STATUS_UNCONFIRMED",
       "score_ft": null,
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
