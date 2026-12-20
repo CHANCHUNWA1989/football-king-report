@@ -1,6 +1,6 @@
 {
   "schema": "football-king-japan-free-market-research-v1",
-  "collected_utc": "2026-12-19T06:53:58.270804+00:00",
+  "collected_utc": "2026-12-20T07:01:05.000975+00:00",
   "status": "HOLD",
   "j1_free_prematch_sources": [
     {
@@ -38,7 +38,7 @@
       "provider": "the_odds_api_j1",
       "configured": true,
       "status": "HOLD",
-      "reason": "PRESERVE_EXISTING_SIX_LEAGUE_FREE_CREDITS",
+      "reason": "J1_SPORT_NOT_ACTIVE_FOR_ACCOUNT",
       "requests_attempted": 1,
       "upcoming_events": 0,
       "fresh_3way_event_count": 0,
@@ -47,8 +47,7 @@
       "free_stale_quote_rejects": 0,
       "market_quotes_are_not_executable": true,
       "independently_calibrated_j1_model": false,
-      "production_recommendations": "DISABLED",
-      "quota_remaining": 231
+      "production_recommendations": "DISABLED"
     }
   ],
   "cross_feed_consistency_observation": {
