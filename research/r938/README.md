@@ -1,0 +1,2 @@
+# R938 settlement safety patch
+Research-only; HOLD/DISABLED. Replaces binary win-probability EV on quarter lines with a full score-distribution settlement. For AH the line is a signed handicap on the home team, regardless of which side is selected. OU lines use the full match goal total. A quarter line splits into two adjacent half-lines. Net return is expressed per unit staked. Reject missing/un-normalized distributions. Run: python -m unittest test_settlement938.py. No production wiring, bookmaker feed, automated bet, PR, or CI run is included.
