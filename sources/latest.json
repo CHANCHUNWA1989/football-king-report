@@ -1,7 +1,7 @@
 {
   "schema": "football-king-extra-source-audit-v1",
-  "started_utc": "2026-12-21T00:43:26.499253+00:00",
-  "collected_utc": "2026-12-21T00:48:36.761083+00:00",
+  "started_utc": "2026-12-21T11:11:48.740577+00:00",
+  "collected_utc": "2026-12-21T11:16:58.421806+00:00",
   "source_tier": "FREE_ONLY",
   "status": "RESEARCH_ONLY",
   "providers": [
@@ -610,8 +610,11 @@
       "away": "Ipswich Town FC",
       "kickoff_utc": "2026-12-20T14:00:00+00:00",
       "provider_event_id": "560693",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        4,
+        0
+      ],
       "provider": "football_data_org"
     },
     {
@@ -620,8 +623,11 @@
       "away": "Everton FC",
       "kickoff_utc": "2026-12-20T14:00:00+00:00",
       "provider_event_id": "560694",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        1
+      ],
       "provider": "football_data_org"
     },
     {
@@ -630,8 +636,11 @@
       "away": "Crystal Palace FC",
       "kickoff_utc": "2026-12-20T14:00:00+00:00",
       "provider_event_id": "560697",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        2
+      ],
       "provider": "football_data_org"
     },
     {
@@ -640,8 +649,11 @@
       "away": "Manchester United FC",
       "kickoff_utc": "2026-12-20T16:30:00+00:00",
       "provider_event_id": "560699",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        3,
+        2
+      ],
       "provider": "football_data_org"
     },
     {
