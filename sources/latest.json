@@ -1,7 +1,7 @@
 {
   "schema": "football-king-extra-source-audit-v1",
-  "started_utc": "2026-12-23T01:44:44.470691+00:00",
-  "collected_utc": "2026-12-23T01:49:54.635469+00:00",
+  "started_utc": "2026-12-23T10:54:08.646967+00:00",
+  "collected_utc": "2026-12-23T10:59:18.422689+00:00",
   "source_tier": "FREE_ONLY",
   "status": "RESEARCH_ONLY",
   "providers": [
