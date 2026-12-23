@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-23T17:57:45.197399+00:00",
-  "collected_utc": "2026-12-23T17:57:46.751219+00:00",
+  "started_utc": "2026-12-23T23:13:58.848721+00:00",
+  "collected_utc": "2026-12-23T23:14:00.513174+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -17,7 +17,7 @@
       "league": "bundesliga",
       "source": "openligadb",
       "status": "AVAILABLE",
-      "matches_in_display_window": 1,
+      "matches_in_display_window": 0,
       "production_recommendations": "DISABLED"
     },
     {
@@ -31,46 +31,11 @@
       "league": "germany_liga3",
       "source": "openligadb",
       "status": "AVAILABLE",
-      "matches_in_display_window": 1,
+      "matches_in_display_window": 0,
       "production_recommendations": "DISABLED"
     }
   ],
-  "matches": [
-    {
-      "league": "bundesliga",
-      "home": "FC Schalke 04",
-      "away": "Borussia Mönchengladbach",
-      "provider_match_id": 83280,
-      "kickoff_utc": "2026-12-20T18:30:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        2,
-        1
-      ],
-      "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
-      "crosscheck_provider": "TheSportsDB",
-      "source_id_pair": {
-        "openligadb_match_id": 83280,
-        "thesportsdb_event_id": "2508852",
-        "pair_basis": "LEAGUE_SCOPED_TEAMS_AND_KICKOFF"
-      }
-    },
-    {
-      "league": "germany_liga3",
-      "home": "Fortuna Düsseldorf",
-      "away": "Rot-Weiss Essen",
-      "provider_match_id": 84916,
-      "kickoff_utc": "2026-12-20T18:30:00+00:00",
-      "status": "FINISHED_CONFIRMED_BY_SOURCE",
-      "score_ft": [
-        2,
-        1
-      ],
-      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
-      "crosscheck_provider": null,
-      "source_id_pair": null
-    }
-  ],
+  "matches": [],
   "six_league_results_independently_verified": false,
   "replaces_bookmaker_market": false,
   "used_to_refit_model": false,
@@ -78,11 +43,11 @@
   "independent_secondary_provider": "TheSportsDB",
   "schedule_crosscheck_completed": true,
   "schedule_crosscheck_time_utc": "2026-12-23T10:59:18.422689+00:00",
-  "two_source_kickoff_agreements": 1,
-  "unverified_single_source_fixtures": 1,
+  "two_source_kickoff_agreements": 0,
+  "unverified_single_source_fixtures": 0,
   "kickoff_disagreements_needing_review": 0,
   "independent_result_evidence_not_official": true,
   "formal_prediction_validation_unaffected": true,
   "source_identity_independently_authenticated": false,
-  "unverified_provider_id_pairs": 1
+  "unverified_provider_id_pairs": 0
 }
