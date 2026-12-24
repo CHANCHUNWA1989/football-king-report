@@ -1,0 +1,20 @@
+name: Research V12.3 live xG contract
+on:
+  pull_request:
+    paths:
+      - 'ops/live_xg_signal_contract.py'
+      - 'ops/tests/test_live_xg_signal_contract.py'
+      - '.github/workflows/research-v12-3-live-xg-contract.yml'
+permissions:
+  contents: read
+jobs:
+  offline-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run synthetic contract tests
+        run: python -m unittest ops.tests.test_live_xg_signal_contract -v
