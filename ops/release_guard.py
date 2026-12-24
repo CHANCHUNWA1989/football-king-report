@@ -6,6 +6,10 @@ V4.1 ZIP byte-for-byte, but refuses an incomplete published HTML.
 import argparse
 import html
 import json
+import math
+import os
+import stat
+import tempfile
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,8 +37,64 @@ STALE_JS = """(() => {
 })();"""
 
 
+MAX_FILE_BYTES = 32 * 1024 * 1024
+
+def _check_parent_paths(path):
+    for parent in Path(path).absolute().parents:
+        if parent.is_symlink():
+            raise ValueError("SYMLINK_PARENT")
+
+
+def _finite_float(value):
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError("NONFINITE_JSON_NUMBER")
+    return result
+
+
+def _read_text(path):
+    path = Path(path)
+    _check_parent_paths(path)
+    if path.is_symlink():
+        raise ValueError("SYMLINK_INPUT")
+    flags = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
+    fd = os.open(path, flags)
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_FILE_BYTES:
+            raise ValueError("INVALID_INPUT_FILE")
+        data = stream.read(MAX_FILE_BYTES + 1)
+        if len(data) > MAX_FILE_BYTES:
+            raise ValueError("INPUT_TOO_LARGE")
+    return data.decode("utf-8")
+
+
+def _atomic_write(path, text):
+    path = Path(path)
+    _check_parent_paths(path)
+    data = text.encode("utf-8")
+    if len(data) > MAX_FILE_BYTES:
+        raise ValueError("OUTPUT_TOO_LARGE")
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise ValueError("INVALID_OUTPUT_FILE")
+    fd, temporary = tempfile.mkstemp(prefix=".release-", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def _reject_constant(value):
+    raise ValueError("NONFINITE_JSON: " + value)
+
+
 def _json(path):
-    item = json.loads(path.read_text(encoding="utf-8"))
+    item = json.loads(_read_text(path), parse_constant=_reject_constant, parse_float=_finite_float)
     if not isinstance(item, dict):
         raise ValueError("INVALID_PUBLIC_JSON")
     return item
@@ -75,7 +135,7 @@ def finalize(site, now=None):
     weather = _json(site / "weather_context.json")
     bsd = _json(site / "bsd_backup.json")
     integrity = _json(site / "fixture_integrity.json")
-    source = (site / "index.html").read_text(encoding="utf-8")
+    source = _read_text(site / "index.html")
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
         raise ValueError("NAIVE_NOW")
@@ -453,18 +513,22 @@ def finalize(site, now=None):
             '未驗證嘅影子概率不可當作投注建議。</p></noscript></body>'), 1)
     if safe_status == "HOLD" and "HOLD：品質或更新時間未通過" not in source:
         raise ValueError("HOLD_NOT_VISIBLE")
-    # These 4 files are generated atomically by the Python runner before Pages upload.
+    # Each file is replaced atomically; this is not a multi-file transaction.
     for name, payload in (("status.json", status), ("report.json", report)):
-        (site / name).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (site / "freshness.js").write_text(STALE_JS + "\n", encoding="utf-8")
-    (site / "index.html").write_text(source, encoding="utf-8")
+        _atomic_write(site / name, json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+    _atomic_write(site / "freshness.js", STALE_JS + "\n")
+    _atomic_write(site / "index.html", source)
     return {"status": safe_status, "max_age_hours": MAX_AGE_HOURS,
             "quality_section_visible": True, "shadow_section_visible": True,
             "stale": is_stale, "recommendations_disabled": True}
 
 
-if __name__ == "__main__":
+def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--site", default="app/site")
-    args = p.parse_args()
-    print(json.dumps(finalize(args.site), ensure_ascii=False))
+    args = p.parse_args(argv)
+    print(json.dumps(finalize(args.site), ensure_ascii=False, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
