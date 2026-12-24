@@ -1,0 +1,42 @@
+name: Wave24 Elo backtest
+on:
+  pull_request:
+    paths:
+      - 'ops/wave24_*.py'
+      - 'research/wave24_history/**'
+      - '.github/workflows/wave24-elo-backtest.yml'
+permissions:
+  contents: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ['3.12', '3.14']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Train and compare three models
+        run: |
+          python - <<'PY' > elo-report.json
+          import json, math
+          from ops.wave24_elo_baseline import run as elo
+          from ops.wave24_dc_baseline import run as dc
+          root="research/wave24_history"
+          e,d=elo(root),dc(root)
+          assert e["production_gate"] == d["production_gate"] == "HOLD"
+          scores={}
+          for k,n in (("validation",1741),("test",1810)):
+              scores[k]={**d["scores"][k],"elo":e["scores"][k]}
+              for r in scores[k].values():
+                  assert r["n"] == n
+                  assert all(math.isfinite(r[x]) for x in ("log_loss","brier","rps","pooled_ece"))
+          print(json.dumps({"scores":scores,"teams":e["teams"],"validation_rank":sorted(scores["validation"],key=lambda m:scores["validation"][m]["log_loss"]),"test_previously_seen":True,"research_only":True,"production_gate":"HOLD"},indent=2,allow_nan=False))
+          PY
+          cat elo-report.json
+          cat elo-report.json >> "$GITHUB_STEP_SUMMARY"
