@@ -1,0 +1,50 @@
+{
+  "evaluation_n": 1826,
+  "source_season": "2021-22",
+  "candidate_code": "4209dc16f1e6880cf08c81603c6ab28134d826d1",
+  "parameter_freeze": "2eba9ea45a6104ff227321640fe7bb685fa6b6bb",
+  "models": {
+    "fusion": [
+      0.4,
+      0,
+      0.3,
+      0.3
+    ],
+    "catboost": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "legacy": [
+      0,
+      0,
+      0.8,
+      0.2
+    ]
+  },
+  "temperature": 1,
+  "primary_metric": "log_loss",
+  "research_acceptance": {
+    "all_predictions_finite_normalized": true,
+    "exact_fixture_alignment": true,
+    "duplicate_count": 0,
+    "log_loss_max": 1.0986122886681098,
+    "fusion_superiority": "paired log loss lower than both comparators; otherwise not established",
+    "secondary_metrics": [
+      "brier",
+      "rps",
+      "pooled_ece"
+    ],
+    "no_retuning": true
+  },
+  "prerequisites": [
+    "structural audit passes",
+    "independent source verification",
+    "freeze executable evaluation code",
+    "exclude reserved outcomes from all fitting and feature updates"
+  ],
+  "reserved_evaluation_run": false,
+  "production_gate": "HOLD",
+  "recommendations": "DISABLED"
+}
