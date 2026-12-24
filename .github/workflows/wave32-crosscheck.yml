@@ -1,26 +1,12 @@
-name: Wave32 crosscheck
+name: Wave32 crosscheck (source hold)
 on: [pull_request]
 permissions:
   contents: read
 jobs:
-  compare:
+  source-hold:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.12'
-      - name: Fetch candidate source
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/wave32"
-          for league in E0 SP1 D1 I1 F1; do
-            url="https://www.football-data.co.uk/mmz4281/2122/$league.csv"
-            echo "$url"
-            curl --fail --silent --show-error --location --proto '=https' --max-time 60 --max-filesize 5000000 "$url" -o "$RUNNER_TEMP/wave32/$league.csv"
-            sha256sum "$RUNNER_TEMP/wave32/$league.csv"
-          done
-          date -u
-      - run: python -m ops.wave32_crosscheck "$RUNNER_TEMP/wave32"
-      - run: python -m ops.wave32_team_inventory "$RUNNER_TEMP/wave32"
+      - run: |
+          echo "External source retrieval suspended pending permission."
+          echo "independent_source_verified=false"
+          echo "production_gate=HOLD"
