@@ -23,3 +23,4 @@ jobs:
           done
           date -u
       - run: python -m ops.wave32_crosscheck "$RUNNER_TEMP/wave32"
+      - run: python -m ops.wave32_team_inventory "$RUNNER_TEMP/wave32"
