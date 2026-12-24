@@ -6,6 +6,7 @@ V4.1 ZIP byte-for-byte, but refuses an incomplete published HTML.
 import argparse
 import html
 import json
+import math
 import os
 import stat
 import tempfile
@@ -38,8 +39,22 @@ STALE_JS = """(() => {
 
 MAX_FILE_BYTES = 32 * 1024 * 1024
 
+def _check_parent_paths(path):
+    for parent in Path(path).absolute().parents:
+        if parent.is_symlink():
+            raise ValueError("SYMLINK_PARENT")
+
+
+def _finite_float(value):
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError("NONFINITE_JSON_NUMBER")
+    return result
+
+
 def _read_text(path):
     path = Path(path)
+    _check_parent_paths(path)
     if path.is_symlink():
         raise ValueError("SYMLINK_INPUT")
     flags = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
@@ -56,6 +71,7 @@ def _read_text(path):
 
 def _atomic_write(path, text):
     path = Path(path)
+    _check_parent_paths(path)
     data = text.encode("utf-8")
     if len(data) > MAX_FILE_BYTES:
         raise ValueError("OUTPUT_TOO_LARGE")
@@ -78,7 +94,7 @@ def _reject_constant(value):
 
 
 def _json(path):
-    item = json.loads(_read_text(path), parse_constant=_reject_constant)
+    item = json.loads(_read_text(path), parse_constant=_reject_constant, parse_float=_finite_float)
     if not isinstance(item, dict):
         raise ValueError("INVALID_PUBLIC_JSON")
     return item
