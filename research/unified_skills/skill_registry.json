@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "mode": "research",
+  "production_gate": "HOLD",
+  "allow_paid": false,
+  "allow_live_actions": false,
+  "skills": [
+    {
+      "id": "firecrawl",
+      "role": "retrieval",
+      "status": "unverified",
+      "url": "https://github.com/firecrawl/skills"
+    },
+    {
+      "id": "tinyfish",
+      "role": "retrieval_fallback",
+      "status": "unverified"
+    },
+    {
+      "id": "context7",
+      "role": "documentation",
+      "status": "unverified"
+    },
+    {
+      "id": "superpowers",
+      "role": "engineering",
+      "status": "unverified",
+      "url": "https://github.com/obra/superpowers"
+    },
+    {
+      "id": "trail-of-bits",
+      "role": "security",
+      "status": "unverified",
+      "url": "https://github.com/trailofbits/skills"
+    }
+  ],
+  "policy": {
+    "require_verified_adapter": true,
+    "require_verified_free_quota": true,
+    "require_source_timestamp": true,
+    "fail_closed": true
+  }
+}
