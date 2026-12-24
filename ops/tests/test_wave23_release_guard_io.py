@@ -64,3 +64,24 @@ class Wave23IOTests(unittest.TestCase):
         with self.assertRaises(SystemExit) as result:
             guard.main(["--help"])
         self.assertEqual(result.exception.code, 0)
+
+    def test_parent_symlink(self):
+        target = self.root / "real"
+        target.mkdir()
+        (target / "data.json").write_text("{}")
+        alias = self.root / "alias"
+        alias.symlink_to(target, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            guard._read_text(alias / "data.json")
+        with self.assertRaises(ValueError):
+            guard._atomic_write(alias / "data.json", "new")
+        self.assertEqual((target / "data.json").read_text(), "{}")
+
+    def test_float_overflow(self):
+        for value in ("1e999", "-1e999"):
+            with self.subTest(value=value):
+                self.path.write_text('{"value": ' + value + '}')
+                with self.assertRaises(ValueError):
+                    guard._json(self.path)
+        self.path.write_text('{"value": 1.25}')
+        self.assertEqual(guard._json(self.path), {"value": 1.25})
