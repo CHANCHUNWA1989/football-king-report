@@ -2,13 +2,23 @@
 import csv
 import hashlib
 import io
-from datetime import date
+from datetime import date, datetime
 
 MAX_BYTES = 16 * 1024 * 1024
 MAX_ROWS = 100000
 
 
-def intake(raw, *, source, league, season):
+def parse_day(value, date_format):
+    if date_format == "iso":
+        return date.fromisoformat(value)
+    if date_format == "dmy4":
+        return datetime.strptime(value, "%d/%m/%Y").date()
+    if date_format == "dmy2":
+        return datetime.strptime(value, "%d/%m/%y").date()
+    raise ValueError("unsupported date format")
+
+
+def intake(raw, *, source, league, season, date_format="iso"):
     if not isinstance(raw, bytes) or not raw or len(raw) > MAX_BYTES:
         raise ValueError("invalid input size")
     if any(not isinstance(x, str) or not x.strip() for x in (source, league, season)):
@@ -24,7 +34,7 @@ def intake(raw, *, source, league, season):
             raise ValueError("row limit")
         if None in row or any(row[k] is None for k in required):
             raise ValueError("malformed row")
-        day = date.fromisoformat(row["Date"])
+        day = parse_day(row["Date"], date_format)
         home, away = row["HomeTeam"].strip(), row["AwayTeam"].strip()
         if not home or not away or home.casefold() == away.casefold():
             raise ValueError("invalid teams")
@@ -40,7 +50,7 @@ def intake(raw, *, source, league, season):
     if not rows:
         raise ValueError("empty dataset")
     return {"source": source, "league": league, "season": season,
-            "sha256": hashlib.sha256(raw).hexdigest(), "count": len(rows),
+            "date_format": date_format, "sha256": hashlib.sha256(raw).hexdigest(), "count": len(rows),
             "rows": rows, "source_authenticated": False,
             "availability_verified": False, "research_only": True,
             "promotion_eligible": False, "status": "HOLD"}
