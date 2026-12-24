@@ -1,0 +1,20 @@
+name: Research V12.4 attack defence features
+on:
+  pull_request:
+    paths:
+      - 'ops/live_attack_defence_features.py'
+      - 'ops/tests/test_live_attack_defence_features.py'
+      - '.github/workflows/research-v12-4-attack-defence-features.yml'
+permissions:
+  contents: read
+jobs:
+  offline-features:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run synthetic feature tests
+        run: python -m unittest ops.tests.test_live_attack_defence_features -v
