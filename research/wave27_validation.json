@@ -1,0 +1,31 @@
+{
+  "run_id": 51594172819,
+  "head": "f2008dd8d687b9ae4882201853d097a59e6706cd",
+  "features": 34,
+  "train_n": 7304,
+  "validation_n": 1741,
+  "catboost": {
+    "depth": 5,
+    "trees": 200,
+    "log_loss": 0.9942289968854229,
+    "brier": 0.5931602638043322,
+    "rps": 0.20537813750185496,
+    "pooled_ece": 0.0036132277108032107
+  },
+  "lightgbm": {
+    "leaves": 7,
+    "trees": 100,
+    "log_loss": 0.9992471811549979,
+    "brier": 0.5961389387852716,
+    "rps": 0.20682863799310972,
+    "pooled_ece": 0.013138847028116634
+  },
+  "selected_versions": {
+    "catboost": 27,
+    "lightgbm": 26
+  },
+  "reserved_holdout_used": false,
+  "availability_verified": false,
+  "research_only": true,
+  "production_gate": "HOLD"
+}
