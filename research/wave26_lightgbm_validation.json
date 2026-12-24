@@ -1,0 +1,21 @@
+{
+  "run_id": 51593744140,
+  "head": "f53b9088bc2ed6bf3194b807f135910ca10a4eea",
+  "model": "lightgbm",
+  "features": 19,
+  "train_n": 7304,
+  "validation_n": 1741,
+  "selected": {
+    "leaves": 7,
+    "trees": 100,
+    "log_loss": 0.997950720536229,
+    "brier": 0.5957889221485182,
+    "rps": 0.20643606187866306,
+    "pooled_ece": 0.016060471193714385
+  },
+  "catboost_status_at_observation": "in_progress",
+  "reserved_holdout_used": false,
+  "availability_verified": false,
+  "research_only": true,
+  "production_gate": "HOLD"
+}
