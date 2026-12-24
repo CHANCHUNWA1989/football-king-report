@@ -1,0 +1,32 @@
+{
+  "run_id": 51593383484,
+  "head": "84a4381ad1c115c226a1477a1e43460050dfa8fa",
+  "train_n": 7304,
+  "validation_n": 1741,
+  "lightgbm": {
+    "job_id": 159463997866,
+    "candidates": 9,
+    "leaves": 7,
+    "trees": 100,
+    "log_loss": 1.018887192178621,
+    "brier": 0.6098267457774239,
+    "rps": 0.2132616038142941,
+    "pooled_ece": 0.008751248755811025
+  },
+  "catboost": {
+    "job_id": 159463997471,
+    "candidates": 9,
+    "depth": 5,
+    "trees": 200,
+    "log_loss": 1.0176162024849362,
+    "brier": 0.609070056908165,
+    "rps": 0.21296141850886657,
+    "pooled_ece": 0.009797822859768707
+  },
+  "champion": "ensemble_80_20",
+  "champion_validation_log_loss": 0.9947673586647923,
+  "reserved_holdout_used": false,
+  "availability_verified": false,
+  "research_only": true,
+  "production_gate": "HOLD"
+}
