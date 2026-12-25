@@ -1,0 +1,35 @@
+{
+  "research_only": true,
+  "production_gate": "HOLD",
+  "independent_source_verified": false,
+  "sources": [
+    {
+      "url": "https://github.com/hudl/open-data",
+      "license_review": "pending_full_terms",
+      "attribution_required": true,
+      "independence_verified": false,
+      "admitted": false
+    },
+    {
+      "url": "https://github.com/schochastics/football-data",
+      "declared_license": "ODC-By",
+      "upstream_review": "pending",
+      "independence_verified": false,
+      "admitted": false
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.24420784",
+      "declared_license": "CC-BY-4.0",
+      "upstream_overlap": "openfootball",
+      "independence_verified": false,
+      "admitted": false
+    }
+  ],
+  "requirements": [
+    "verify full terms and intended use",
+    "pin source revision and hash",
+    "verify upstream independence",
+    "audit fixture identity and score semantics",
+    "exclude reserved holdout from fitting"
+  ]
+}

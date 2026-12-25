@@ -1,0 +1,37 @@
+{
+  "run_id": 51594558891,
+  "head": "32f0836e16b5a067544cc1374e43a63f0226a8f4",
+  "candidates": 858,
+  "order": [
+    "catboost27",
+    "lightgbm26",
+    "elo",
+    "poisson"
+  ],
+  "weights": [
+    0.4,
+    0,
+    0.3,
+    0.3
+  ],
+  "temperature": 1,
+  "selection": {
+    "n": 888,
+    "log_loss": 0.9972784065433316
+  },
+  "later_validation": {
+    "n": 853,
+    "log_loss": 0.9865733084687106,
+    "brier": 0.5883434337412057,
+    "rps": 0.20323384213972348,
+    "pooled_ece": 0.014728049581776596
+  },
+  "comparators": [
+    "catboost27",
+    "original_ensemble"
+  ],
+  "reserved_holdout_used": false,
+  "availability_verified": false,
+  "research_only": true,
+  "production_gate": "HOLD"
+}

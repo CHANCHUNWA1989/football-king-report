@@ -1,0 +1,20 @@
+name: Wave48 prompt regression
+on: [pull_request]
+concurrency:
+  group: wave48-prompt-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.12', '3.14']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s ops/tests -p 'test_wave4*.py' -v
+      - run: python -c "from ops.wave48_joint_gate import assess; print('Joint gate import OK')"

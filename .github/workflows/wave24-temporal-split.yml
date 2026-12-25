@@ -1,0 +1,35 @@
+name: Wave24 temporal split
+on:
+  pull_request:
+    paths:
+      - 'ops/wave24_temporal_split.py'
+      - 'research/wave24_history/**'
+      - '.github/workflows/wave24-temporal-split.yml'
+permissions:
+  contents: read
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.12', '3.14']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify temporal partitions
+        run: |
+          python - <<'PY'
+          from ops.wave24_temporal_split import split
+          g = split("research/wave24_history")
+          assert sum(map(len,g.values())) == 10855
+          assert max(g["train"])[0] < min(g["validation"])[0]
+          assert max(g["validation"])[0] < min(g["test"])[0]
+          assert len(set(r for rows in g.values() for r in rows)) == 10855
+          for k, rows in g.items():
+              print(k, len(rows), rows[0][0] if rows else None, rows[-1][0] if rows else None)
+          PY

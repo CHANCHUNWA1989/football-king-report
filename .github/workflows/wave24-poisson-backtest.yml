@@ -1,0 +1,43 @@
+name: Wave24 Poisson backtest
+on:
+  pull_request:
+    paths:
+      - 'ops/wave24_poisson_baseline.py'
+      - 'ops/wave24_metrics.py'
+      - 'ops/wave24_temporal_split.py'
+      - 'research/wave24_history/**'
+      - '.github/workflows/wave24-poisson-backtest.yml'
+permissions:
+  contents: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ['3.12', '3.14']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test scoring
+        run: python -m unittest discover -s ops/tests -p test_wave24_metrics.py
+      - name: Train and evaluate frozen baseline
+        run: |
+          python -m ops.wave24_poisson_baseline > poisson-report.json
+          python - <<'PY'
+          import json, math
+          d=json.load(open("poisson-report.json"))
+          assert sum(d["counts"].values()) == 10855
+          assert d["production_gate"] == "HOLD"
+          for k in ("validation","test"):
+              for model in ("poisson","uniform"):
+                  r=d["scores"][k][model]
+                  assert r["n"] == d["counts"][k]
+                  assert all(math.isfinite(r[m]) for m in ("log_loss","brier","rps","pooled_ece"))
+          print(json.dumps(d,indent=2))
+          PY
+          cat poisson-report.json >> "$GITHUB_STEP_SUMMARY"

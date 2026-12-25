@@ -1,0 +1,12 @@
+name: Wave32 crosscheck (source hold)
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  source-hold:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "External source retrieval suspended pending permission."
+          echo "independent_source_verified=false"
+          echo "production_gate=HOLD"

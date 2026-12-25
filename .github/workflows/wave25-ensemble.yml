@@ -1,0 +1,39 @@
+name: Wave25 ensemble
+on:
+  pull_request:
+    paths:
+      - 'ops/wave25_ensemble.py'
+      - '.github/workflows/wave25-ensemble.yml'
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.12','3.14']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - run: |
+          python -m ops.wave25_ensemble > ensemble.json
+          python - <<'PY'
+          import json,math
+          d=json.load(open("ensemble.json"))
+          assert len(d["candidates"])==21 and not d["reserved_holdout_used"]
+          assert d["production_gate"]=="HOLD"
+          for c in d["candidates"]:
+              assert c["metrics"]["n"]==1741
+              assert math.isclose(c["elo_weight"]+c["poisson_weight"],1)
+              assert all(math.isfinite(c["metrics"][m]) for m in ("log_loss","brier","rps","pooled_ece"))
+          assert math.isclose(d["candidates"][0]["metrics"]["log_loss"],1.0023846672116303)
+          assert math.isclose(d["candidates"][-1]["metrics"]["log_loss"],0.9952782621089121)
+          assert d["selected"]==min(d["candidates"],key=lambda c:c["metrics"]["log_loss"])
+          PY
+          cat ensemble.json
+          cat ensemble.json >> "$GITHUB_STEP_SUMMARY"
