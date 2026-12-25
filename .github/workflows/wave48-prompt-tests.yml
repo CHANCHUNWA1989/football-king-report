@@ -1,5 +1,8 @@
 name: Wave48 prompt regression
 on: [pull_request]
+concurrency:
+  group: wave48-prompt-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
