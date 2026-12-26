@@ -1,6 +1,6 @@
 {
   "schema": "football-king-seven-evidence-gates-v1",
-  "captured_utc": "2026-12-25T10:51:14.211805+00:00",
+  "captured_utc": "2026-12-26T10:21:34.002778+00:00",
   "status": "HOLD",
   "checks": [
     {
@@ -16,7 +16,7 @@
     {
       "key": "paired_asian_totals",
       "state": "PARTIAL",
-      "evidence": "1/6 leagues have full two-sided handicap AND total; complete spread 1, total 59 fixture observations"
+      "evidence": "1/6 leagues have full two-sided handicap AND total; complete spread 1, total 61 fixture observations"
     },
     {
       "key": "bookmaker_cross_feed_dedupe",
