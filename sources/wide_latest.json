@@ -1,6 +1,6 @@
 {
   "schema": "football-king-wide-free-leagues-v1",
-  "collected_utc": "2026-12-25T03:19:01.804395+00:00",
+  "collected_utc": "2026-12-26T03:16:52.663667+00:00",
   "status": "RESEARCH_ONLY",
   "providers": [
     {
@@ -1306,10 +1306,22 @@
       "dated_fixtures": 306,
       "reported_ft_scores_unverified": 126,
       "precise_utc_kickoffs_confirmed": 306,
-      "upcoming_14_days": 0,
+      "upcoming_14_days": 1,
       "source_collection_is_asof_verified": false,
       "usable_for_live_betting": false,
-      "sample": []
+      "sample": [
+        {
+          "league": "bundesliga",
+          "source": "openligadb",
+          "home": "Borussia Dortmund",
+          "away": "1. FSV Mainz 05",
+          "kickoff_utc": "2027-01-08T19:30:00+00:00",
+          "provider_event_id": "83282",
+          "status": "SCHEDULED",
+          "score_full_time": null,
+          "production_recommendations": "DISABLED"
+        }
+      ]
     },
     {
       "league": "bundesliga2",
