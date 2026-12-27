@@ -1,6 +1,6 @@
 {
   "schema": "football-king-wide-free-leagues-v1",
-  "collected_utc": "2026-12-26T03:16:52.663667+00:00",
+  "collected_utc": "2026-12-27T02:45:22.980365+00:00",
   "status": "RESEARCH_ONLY",
   "providers": [
     {
@@ -1306,7 +1306,7 @@
       "dated_fixtures": 306,
       "reported_ft_scores_unverified": 126,
       "precise_utc_kickoffs_confirmed": 306,
-      "upcoming_14_days": 1,
+      "upcoming_14_days": 7,
       "source_collection_is_asof_verified": false,
       "usable_for_live_betting": false,
       "sample": [
@@ -1317,6 +1317,28 @@
           "away": "1. FSV Mainz 05",
           "kickoff_utc": "2027-01-08T19:30:00+00:00",
           "provider_event_id": "83282",
+          "status": "SCHEDULED",
+          "score_full_time": null,
+          "production_recommendations": "DISABLED"
+        },
+        {
+          "league": "bundesliga",
+          "source": "openligadb",
+          "home": "VfB Stuttgart",
+          "away": "FC Augsburg",
+          "kickoff_utc": "2027-01-09T14:30:00+00:00",
+          "provider_event_id": "83283",
+          "status": "SCHEDULED",
+          "score_full_time": null,
+          "production_recommendations": "DISABLED"
+        },
+        {
+          "league": "bundesliga",
+          "source": "openligadb",
+          "home": "TSG Hoffenheim",
+          "away": "SV 07 Elversberg",
+          "kickoff_utc": "2027-01-09T14:30:00+00:00",
+          "provider_event_id": "83284",
           "status": "SCHEDULED",
           "score_full_time": null,
           "production_recommendations": "DISABLED"
