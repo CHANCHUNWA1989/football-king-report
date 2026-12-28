@@ -1,0 +1,61 @@
+name: V10.4 decay research
+on:
+  push:
+    branches: [research/v10.2-r1-market-calibration]
+    paths: ['.github/workflows/v104-decay.yml']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python - <<'PY'
+          import csv,io,urllib.request,json,math,hashlib
+          from collections import defaultdict
+          from ops.v102_research_calibration import poisson_over25
+          folds=[]
+          for league in ['E0','SP1','D1','I1','F1']:
+              history=[]
+              for idx,season in enumerate(['2122','2223','2324','2425','2526']):
+                  url=f'https://www.football-data.co.uk/mmz4281/{season}/{league}.csv'
+                  with urllib.request.urlopen(url,timeout=30) as r: raw=r.read(4000000)
+                  rows=[(x['HomeTeam'],x['AwayTeam'],int(x['FTHG']),int(x['FTAG'])) for x in csv.DictReader(io.StringIO(raw.decode('utf-8-sig',errors='replace'))) if x.get('FTHG','').isdigit() and x.get('FTAG','').isdigit()]
+                  if len(rows)<250 or len({(h,a) for h,a,_,_ in rows})!=len(rows): raise ValueError('invalid season')
+                  print(league,season,len(rows),hashlib.sha256(raw).hexdigest())
+                  if history:
+                      result=dict(league=league,season=season,test=len(rows))
+                      for name,decay in [('uniform',1.),('decay',.5)]:
+                          n=mh=ma=0.
+                          stats=defaultdict(lambda:[0.]*6)
+                          for j,h,a,g,k in history:
+                              w=decay**(idx-1-j)
+                              n+=w;mh+=w*g;ma+=w*k
+                              s=stats[h];s[0]+=w*g;s[1]+=w*k;s[2]+=w
+                              s=stats[a];s[3]+=w*k;s[4]+=w*g;s[5]+=w
+                          mh/=n;ma/=n
+                          bs=ll=0.
+                          for h,a,g,k in rows:
+                              x,y=stats[h],stats[a]
+                              hg=((x[0]+10*mh)/(x[2]+10))*((y[4]+10*mh)/(y[5]+10))/mh
+                              ag=((y[3]+10*ma)/(y[5]+10))*((x[1]+10*ma)/(x[2]+10))/ma
+                              p=max(1e-9,min(1-1e-9,poisson_over25(hg+ag)))
+                              z=int(g+k>2)
+                              bs+=(p-z)**2;ll-=z*math.log(p)+(1-z)*math.log(1-p)
+                          result[name]=dict(brier=bs/len(rows),logloss=ll/len(rows))
+                      folds.append(result)
+                  history.extend((idx,*r) for r in rows)
+          n=sum(f['test'] for f in folds)
+          out=dict(folds=folds,test=n,summary={m:{k:sum(f['test']*f[m][k] for f in folds)/n for k in ['brier','logloss']} for m in ['uniform','decay']},production_gate='HOLD')
+          print(json.dumps(out))
+          with open('decay_metrics.json','w') as f: json.dump(out,f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decay-metrics
+          path: decay_metrics.json
+          retention-days: 7
