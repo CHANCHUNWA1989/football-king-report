@@ -1,7 +1,7 @@
 {
   "schema": "football-king-extra-source-audit-v1",
-  "started_utc": "2026-12-28T01:42:04.230825+00:00",
-  "collected_utc": "2026-12-28T01:47:14.307174+00:00",
+  "started_utc": "2026-12-28T12:25:42.372376+00:00",
+  "collected_utc": "2026-12-28T12:30:57.523053+00:00",
   "source_tier": "FREE_ONLY",
   "status": "RESEARCH_ONLY",
   "providers": [
@@ -58,7 +58,7 @@
     },
     {
       "provider": "football_data_org",
-      "status": "PARTIAL_COVERAGE",
+      "status": "PARTIAL",
       "configured": true,
       "source_scope": "FREE_DELAYED_SCORES_10_PER_MIN",
       "calls_attempted": 6,
@@ -68,10 +68,12 @@
         "bundesliga": 0,
         "laliga": 10,
         "seriea": 13,
-        "ligue1": 9
+        "ligue1": 0
       },
-      "sampled_fixture_count": 103,
-      "warnings": [],
+      "sampled_fixture_count": 94,
+      "warnings": [
+        "HTTP_ERROR"
+      ],
       "league_result_verification_complete": false,
       "can_replace_1x2_market": false,
       "original_bookmaker_odds_redistributed": false,
@@ -521,8 +523,11 @@
       "away": "Chelsea FC",
       "kickoff_utc": "2026-12-27T14:00:00+00:00",
       "provider_event_id": "560706",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        1,
+        3
+      ],
       "provider": "football_data_org"
     },
     {
@@ -531,8 +536,11 @@
       "away": "Nottingham Forest FC",
       "kickoff_utc": "2026-12-27T16:30:00+00:00",
       "provider_event_id": "560703",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        2,
+        0
+      ],
       "provider": "football_data_org"
     },
     {
@@ -541,8 +549,11 @@
       "away": "Arsenal FC",
       "kickoff_utc": "2026-12-27T19:00:00+00:00",
       "provider_event_id": "560704",
-      "status": "SCHEDULED",
-      "score_ft": null,
+      "status": "FINISHED",
+      "score_ft": [
+        1,
+        1
+      ],
       "provider": "football_data_org"
     },
     {
@@ -1417,96 +1428,6 @@
       "away": "ACF Fiorentina",
       "kickoff_utc": "2027-01-05T19:45:00+00:00",
       "provider_event_id": "558464",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "ligue1",
-      "home": "Stade Brestois 29",
-      "away": "Olympique de Marseille",
-      "kickoff_utc": "2027-01-02T16:00:00+00:00",
-      "provider_event_id": "559587",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "ligue1",
-      "home": "ES Troyes AC",
-      "away": "Stade Rennais FC 1901",
-      "kickoff_utc": "2027-01-02T20:00:00+00:00",
-      "provider_event_id": "559588",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "ligue1",
-      "home": "Toulouse FC",
-      "away": "Angers SCO",
-      "kickoff_utc": "2027-01-02T20:00:00+00:00",
-      "provider_event_id": "559589",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "ligue1",
-      "home": "AS Monaco FC",
-      "away": "OGC Nice",
-      "kickoff_utc": "2027-01-02T20:00:00+00:00",
-      "provider_event_id": "559590",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "ligue1",
-      "home": "FC Lorient",
-      "away": "AJ Auxerre",
-      "kickoff_utc": "2027-01-02T20:00:00+00:00",
-      "provider_event_id": "559592",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "ligue1",
-      "home": "Le Mans FC",
-      "away": "Olympique Lyonnais",
-      "kickoff_utc": "2027-01-03T14:00:00+00:00",
-      "provider_event_id": "559586",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "ligue1",
-      "home": "Paris FC",
-      "away": "Le Havre AC",
-      "kickoff_utc": "2027-01-03T16:15:00+00:00",
-      "provider_event_id": "559591",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "ligue1",
-      "home": "Lille OSC",
-      "away": "RC Strasbourg Alsace",
-      "kickoff_utc": "2027-01-03T16:15:00+00:00",
-      "provider_event_id": "559593",
-      "status": "SCHEDULED",
-      "score_ft": null,
-      "provider": "football_data_org"
-    },
-    {
-      "league": "ligue1",
-      "home": "Racing Club de Lens",
-      "away": "Paris Saint-Germain FC",
-      "kickoff_utc": "2027-01-03T19:45:00+00:00",
-      "provider_event_id": "559585",
       "status": "SCHEDULED",
       "score_ft": null,
       "provider": "football_data_org"
