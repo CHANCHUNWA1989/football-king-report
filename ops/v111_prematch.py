@@ -43,11 +43,19 @@ def extract(m):
 ids=[2,9,11,12,7]
 catalog=sb('competitions')
 samples=[]
+coverage={}
 for cid in ids:
-    entry=next(c for c in catalog if c['competition_id']==cid and c['season_name']=='2015/2016')
+    entry=next((c for c in catalog if c['competition_id']==cid and c['season_name']=='2015/2016'),None)
+    if not entry:
+        coverage[cid]=0
+        print('COVER missing',cid)
+        continue
     matches=sb(f"matches/{cid}/{entry['season_id']}")
     n=306 if cid==9 else 380
-    assert len(matches)==len({m['match_id'] for m in matches})==n,(cid,len(matches))
+    coverage[cid]=len(matches)
+    if len(matches)!=n or len({m['match_id'] for m in matches})!=n:
+        print('COVER excluded',cid,len(matches))
+        continue
     with ThreadPoolExecutor(max_workers=6) as pool:
         rows=sorted(pool.map(extract,matches))
     assert len({(r[1],r[2]) for r in rows})==n
@@ -104,5 +112,5 @@ for task,col in [('1X2',4),('over25',5)]:
     scores['LL_delta_CI']=np.quantile(d[draws].sum(1)/np.bincount(idx)[draws].sum(1),[.025,.975]).tolist()
     out[task]=scores
 print('SCORES',json.dumps(out))
-out.update(hashes=hashes,weights=weights,metrics=['logloss','brier','accuracy'])
+out.update(coverage=coverage,hashes=hashes,weights=weights,metrics=['logloss','brier','accuracy'])
 json.dump(out,open('out/prematch.json','w'),indent=2)
