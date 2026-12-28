@@ -1,0 +1,36 @@
+name: V10.3 research baseline
+on:
+  push:
+    branches: [research/v10.2-r1-market-calibration]
+    paths: ['.github/workflows/v103-research-training.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regression tests
+        run: python -m unittest discover -s tests -p test_v102_research_calibration.py
+      - name: Historical baseline
+        run: |
+          python - <<'PY'
+          import csv, urllib.request, io, json
+          from ops.v102_research_calibration import poisson_over25
+          seasons=[]
+          for season in ('2223','2324','2425'):
+              url=f'https://www.football-data.co.uk/mmz4281/{season}/E0.csv'
+              with urllib.request.urlopen(url,timeout=20) as r:
+                  data=r.read(2000000).decode('utf-8-sig',errors='strict')
+              rows=[(int(x['FTHG']),int(x['FTAG'])) for x in csv.DictReader(io.StringIO(data)) if x.get('FTHG','').isdigit() and x.get('FTAG','').isdigit()]
+              if len(rows)!=380: raise ValueError('incomplete season')
+              seasons.append(rows)
+          train=seasons[0]+seasons[1]
+          test=seasons[2]
+          mu=sum(a+b for a,b in train)/len(train)
+          p=poisson_over25(mu)
+          brier=sum((p-int(a+b>2))**2 for a,b in test)/len(test)
+          print(json.dumps(dict(train=len(train),test=len(test),mu=mu,brier=brier,production_gate='HOLD')))
+          PY
