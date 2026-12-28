@@ -1,0 +1,58 @@
+name: V10.3 multi-league research
+on:
+  push:
+    branches: [research/v10.2-r1-market-calibration]
+    paths: ['.github/workflows/v103-multileague.yml']
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python - <<'PY'
+          import csv,io,urllib.request,json,math,hashlib
+          from collections import defaultdict
+          from ops.v102_research_calibration import poisson_over25
+          report=[]
+          for league in ['E0','SP1','D1','I1','F1']:
+              history=[]
+              for season in ['2122','2223','2324','2425','2526']:
+                  url=f'https://www.football-data.co.uk/mmz4281/{season}/{league}.csv'
+                  with urllib.request.urlopen(url,timeout=30) as r:
+                      raw=r.read(4000000)
+                  rows=[(x['HomeTeam'],x['AwayTeam'],int(x['FTHG']),int(x['FTAG'])) for x in csv.DictReader(io.StringIO(raw.decode('utf-8-sig',errors='replace'))) if x.get('FTHG','').isdigit() and x.get('FTAG','').isdigit()]
+                  if len(rows)<250 or len({(h,a) for h,a,_,_ in rows})!=len(rows): raise ValueError('invalid season')
+                  print(league,season,len(rows),hashlib.sha256(raw).hexdigest())
+                  if history:
+                      n=len(history)
+                      mh=sum(r[2] for r in history)/n
+                      ma=sum(r[3] for r in history)/n
+                      stats=defaultdict(lambda:[0,0,0,0,0,0])
+                      for h,a,g,k in history:
+                          s=stats[h];s[0]+=g;s[1]+=k;s[2]+=1
+                          s=stats[a];s[3]+=k;s[4]+=g;s[5]+=1
+                      base=poisson_over25(mh+ma)
+                      losses=[0.,0.]
+                      for h,a,g,k in rows:
+                          x,y=stats[h],stats[a]
+                          hg=((x[0]+10*mh)/(x[2]+10))*((y[4]+10*mh)/(y[5]+10))/mh
+                          ag=((y[3]+10*ma)/(y[5]+10))*((x[1]+10*ma)/(x[2]+10))/ma
+                          p=poisson_over25(hg+ag)
+                          z=int(g+k>2)
+                          losses[0]+=(base-z)**2;losses[1]+=(p-z)**2
+                      report.append(dict(league=league,season=season,train=n,test=len(rows),baseline=losses[0]/len(rows),team_model=losses[1]/len(rows)))
+                  history.extend(rows)
+          out=dict(folds=report,test=sum(x['test'] for x in report),production_gate='HOLD')
+          print(json.dumps(out))
+          with open('research_metrics.json','w') as f: json.dump(out,f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-metrics
+          path: research_metrics.json
+          retention-days: 7
