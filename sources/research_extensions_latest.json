@@ -1,7 +1,7 @@
 {
   "schema": "football-king-free-research-extensions-v1",
-  "started_utc": "2026-12-28T02:12:49.901071+00:00",
-  "completed_utc": "2026-12-28T02:12:49.953407+00:00",
+  "started_utc": "2026-12-29T04:14:44.202486+00:00",
+  "completed_utc": "2026-12-29T04:14:44.290369+00:00",
   "status": "RESEARCH_ONLY",
   "providers": [
     {
@@ -24,19 +24,22 @@
     {
       "provider": "statsbomb_open_data",
       "configured": true,
-      "status": "HOLD",
+      "status": "HISTORICAL_CATALOG_READY",
       "scope": "HISTORICAL_OPEN_DATA_CATALOGUE_ONLY",
       "attempted_requests": 1,
       "observed_fixtures": 0,
       "utc_kickoffs": 0,
-      "catalogue_entries": 0,
-      "issues": [
-        "HTTP_ERROR"
-      ],
+      "catalogue_entries": 80,
+      "issues": [],
       "raw_provider_data_published": false,
       "historical_data_only": true,
       "official_attribution_required": true,
-      "supports_verified_bookmaker_1x2": false
+      "supports_verified_bookmaker_1x2": false,
+      "competition_seasons": 80,
+      "different_competitions": 24,
+      "records_with_provider_update_metadata": 80,
+      "up_to_date_2026_league_results_verified": false,
+      "public_raw_event_licence_cleared": false
     }
   ],
   "no_provider_raw_data_redistributed": true,
