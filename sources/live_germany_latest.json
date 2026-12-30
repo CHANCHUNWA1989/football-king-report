@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-30T17:46:38.936601+00:00",
-  "collected_utc": "2026-12-30T17:46:40.736234+00:00",
+  "started_utc": "2026-12-30T23:46:34.687802+00:00",
+  "collected_utc": "2026-12-30T23:46:36.366214+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
