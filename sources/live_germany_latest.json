@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-30T09:32:55.597379+00:00",
-  "collected_utc": "2026-12-30T09:32:57.604180+00:00",
+  "started_utc": "2026-12-30T17:46:38.936601+00:00",
+  "collected_utc": "2026-12-30T17:46:40.736234+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -17,7 +17,7 @@
       "league": "bundesliga",
       "source": "openligadb",
       "status": "AVAILABLE",
-      "matches_in_display_window": 1,
+      "matches_in_display_window": 7,
       "production_recommendations": "DISABLED"
     },
     {
@@ -51,6 +51,78 @@
         "thesportsdb_event_id": "2508857",
         "pair_basis": "LEAGUE_SCOPED_TEAMS_AND_KICKOFF"
       }
+    },
+    {
+      "league": "bundesliga",
+      "home": "VfB Stuttgart",
+      "away": "FC Augsburg",
+      "provider_match_id": 83283,
+      "kickoff_utc": "2027-01-09T14:30:00+00:00",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
+      "crosscheck_provider": null,
+      "source_id_pair": null
+    },
+    {
+      "league": "bundesliga",
+      "home": "TSG Hoffenheim",
+      "away": "SV 07 Elversberg",
+      "provider_match_id": 83284,
+      "kickoff_utc": "2027-01-09T14:30:00+00:00",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
+      "crosscheck_provider": null,
+      "source_id_pair": null
+    },
+    {
+      "league": "bundesliga",
+      "home": "Eintracht Frankfurt",
+      "away": "FC Schalke 04",
+      "provider_match_id": 83285,
+      "kickoff_utc": "2027-01-09T14:30:00+00:00",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
+      "crosscheck_provider": null,
+      "source_id_pair": null
+    },
+    {
+      "league": "bundesliga",
+      "home": "1. FC Köln",
+      "away": "SC Freiburg",
+      "provider_match_id": 83288,
+      "kickoff_utc": "2027-01-09T14:30:00+00:00",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
+      "crosscheck_provider": null,
+      "source_id_pair": null
+    },
+    {
+      "league": "bundesliga",
+      "home": "SC Paderborn 07",
+      "away": "RB Leipzig",
+      "provider_match_id": 83290,
+      "kickoff_utc": "2027-01-09T14:30:00+00:00",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
+      "crosscheck_provider": null,
+      "source_id_pair": null
+    },
+    {
+      "league": "bundesliga",
+      "home": "Borussia Mönchengladbach",
+      "away": "FC Bayern München",
+      "provider_match_id": 83286,
+      "kickoff_utc": "2027-01-09T17:30:00+00:00",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
+      "crosscheck_provider": null,
+      "source_id_pair": null
     }
   ],
   "six_league_results_independently_verified": false,
@@ -59,9 +131,9 @@
   "production_recommendations": "DISABLED",
   "independent_secondary_provider": "TheSportsDB",
   "schedule_crosscheck_completed": true,
-  "schedule_crosscheck_time_utc": "2026-12-30T02:19:32.358328+00:00",
+  "schedule_crosscheck_time_utc": "2026-12-30T11:20:37.696695+00:00",
   "two_source_kickoff_agreements": 1,
-  "unverified_single_source_fixtures": 0,
+  "unverified_single_source_fixtures": 6,
   "kickoff_disagreements_needing_review": 0,
   "independent_result_evidence_not_official": true,
   "formal_prediction_validation_unaffected": true,
