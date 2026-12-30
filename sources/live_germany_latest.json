@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-30T01:56:53.197815+00:00",
-  "collected_utc": "2026-12-30T01:56:54.865649+00:00",
+  "started_utc": "2026-12-30T09:32:55.597379+00:00",
+  "collected_utc": "2026-12-30T09:32:57.604180+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -17,7 +17,7 @@
       "league": "bundesliga",
       "source": "openligadb",
       "status": "AVAILABLE",
-      "matches_in_display_window": 0,
+      "matches_in_display_window": 1,
       "production_recommendations": "DISABLED"
     },
     {
@@ -35,19 +35,36 @@
       "production_recommendations": "DISABLED"
     }
   ],
-  "matches": [],
+  "matches": [
+    {
+      "league": "bundesliga",
+      "home": "Borussia Dortmund",
+      "away": "1. FSV Mainz 05",
+      "provider_match_id": 83282,
+      "kickoff_utc": "2027-01-08T19:30:00+00:00",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "crosscheck_state": "TWO_PUBLISHER_KICKOFF_AGREEMENT",
+      "crosscheck_provider": "TheSportsDB",
+      "source_id_pair": {
+        "openligadb_match_id": 83282,
+        "thesportsdb_event_id": "2508857",
+        "pair_basis": "LEAGUE_SCOPED_TEAMS_AND_KICKOFF"
+      }
+    }
+  ],
   "six_league_results_independently_verified": false,
   "replaces_bookmaker_market": false,
   "used_to_refit_model": false,
   "production_recommendations": "DISABLED",
   "independent_secondary_provider": "TheSportsDB",
   "schedule_crosscheck_completed": true,
-  "schedule_crosscheck_time_utc": "2026-12-29T17:36:51.780119+00:00",
-  "two_source_kickoff_agreements": 0,
+  "schedule_crosscheck_time_utc": "2026-12-30T02:19:32.358328+00:00",
+  "two_source_kickoff_agreements": 1,
   "unverified_single_source_fixtures": 0,
   "kickoff_disagreements_needing_review": 0,
   "independent_result_evidence_not_official": true,
   "formal_prediction_validation_unaffected": true,
   "source_identity_independently_authenticated": false,
-  "unverified_provider_id_pairs": 0
+  "unverified_provider_id_pairs": 1
 }
