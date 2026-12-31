@@ -1,7 +1,7 @@
 {
   "schema": "football-king-openligadb-hourly-v1",
-  "started_utc": "2026-12-31T06:49:19.534948+00:00",
-  "collected_utc": "2026-12-31T06:49:21.894595+00:00",
+  "started_utc": "2026-12-31T15:27:57.321439+00:00",
+  "collected_utc": "2026-12-31T15:27:58.819139+00:00",
   "status": "RESEARCH_ONLY",
   "source": "OpenLigaDB",
   "source_type": "COMMUNITY_CONTRIBUTED_NOT_OFFICIAL_LIVE",
@@ -17,7 +17,7 @@
       "league": "bundesliga",
       "source": "openligadb",
       "status": "AVAILABLE",
-      "matches_in_display_window": 7,
+      "matches_in_display_window": 8,
       "production_recommendations": "DISABLED"
     },
     {
@@ -123,6 +123,18 @@
       "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
       "crosscheck_provider": null,
       "source_id_pair": null
+    },
+    {
+      "league": "bundesliga",
+      "home": "SV Werder Bremen",
+      "away": "1. FC Union Berlin",
+      "provider_match_id": 83289,
+      "kickoff_utc": "2027-01-10T14:30:00+00:00",
+      "status": "SCHEDULED",
+      "score_ft": null,
+      "crosscheck_state": "SINGLE_COMMUNITY_SOURCE",
+      "crosscheck_provider": null,
+      "source_id_pair": null
     }
   ],
   "six_league_results_independently_verified": false,
@@ -131,9 +143,9 @@
   "production_recommendations": "DISABLED",
   "independent_secondary_provider": "TheSportsDB",
   "schedule_crosscheck_completed": true,
-  "schedule_crosscheck_time_utc": "2026-12-31T02:01:23.461882+00:00",
+  "schedule_crosscheck_time_utc": "2026-12-31T11:39:16.322259+00:00",
   "two_source_kickoff_agreements": 1,
-  "unverified_single_source_fixtures": 6,
+  "unverified_single_source_fixtures": 7,
   "kickoff_disagreements_needing_review": 0,
   "independent_result_evidence_not_official": true,
   "formal_prediction_validation_unaffected": true,
