@@ -1,6 +1,6 @@
 {
   "schema": "football-king-wide-free-leagues-v1",
-  "collected_utc": "2026-12-31T03:49:24.552001+00:00",
+  "collected_utc": "2027-01-01T03:57:17.543340+00:00",
   "status": "RESEARCH_ONLY",
   "providers": [
     {
@@ -8,8 +8,8 @@
       "configured": true,
       "requires_key": false,
       "requested_league_files": 27,
-      "accessible_league_files": 27,
-      "failed_league_files": 0,
+      "accessible_league_files": 26,
+      "failed_league_files": 1,
       "status": "PARTIAL_COVERAGE",
       "odds_market_fallback_available": false,
       "production_recommendations": "DISABLED"
@@ -407,48 +407,14 @@
       "league": "brazil_serie_a",
       "name_zh": "巴甲",
       "provider": "openfootball_json",
-      "dataset_path": "2026/br.1.json",
-      "access_status": "FETCHED",
-      "season_scope": "CURRENT_SEASON_FILE",
-      "records": 380,
-      "dated_fixtures": 380,
-      "reported_ft_scores_unverified": 261,
-      "unzoned_time_rows": 299,
+      "access_status": "NO_FILE_OR_ACCESS",
+      "season_scope": "CURRENT_SEASON",
+      "records": 0,
+      "dated_fixtures": 0,
+      "reported_ft_scores_unverified": 0,
       "precise_utc_kickoffs_confirmed": 0,
-      "source_collection_is_asof_verified": false,
       "usable_for_live_betting": false,
-      "sample": [
-        {
-          "league": "brazil_serie_a",
-          "source": "openfootball_json",
-          "home": "CA Mineiro",
-          "away": "SE Palmeiras",
-          "calendar_date_only": "2026-01-28",
-          "time_is_unzoned_not_safely_usable_as_utc": true,
-          "score_full_time": [
-            2,
-            2
-          ],
-          "kickoff_utc": null,
-          "source_path": "2026/br.1.json",
-          "production_recommendations": "DISABLED"
-        },
-        {
-          "league": "brazil_serie_a",
-          "source": "openfootball_json",
-          "home": "Coritiba FBC",
-          "away": "RB Bragantino",
-          "calendar_date_only": "2026-01-28",
-          "time_is_unzoned_not_safely_usable_as_utc": true,
-          "score_full_time": [
-            0,
-            1
-          ],
-          "kickoff_utc": null,
-          "source_path": "2026/br.1.json",
-          "production_recommendations": "DISABLED"
-        }
-      ]
+      "sample": []
     },
     {
       "league": "bundesliga2",
@@ -1306,7 +1272,7 @@
       "dated_fixtures": 306,
       "reported_ft_scores_unverified": 126,
       "precise_utc_kickoffs_confirmed": 306,
-      "upcoming_14_days": 17,
+      "upcoming_14_days": 18,
       "source_collection_is_asof_verified": false,
       "usable_for_live_betting": false,
       "sample": [
@@ -1380,8 +1346,8 @@
   "provider_call_budget": 30,
   "configured_season": 2026,
   "league_file_total": 30,
-  "successful_league_files": 30,
-  "current_season_file_successes": 9,
+  "successful_league_files": 29,
+  "current_season_file_successes": 8,
   "historical_only_file_successes": 18,
   "source_samples": [
     {
@@ -1625,33 +1591,33 @@
       "production_recommendations": "DISABLED"
     },
     {
-      "league": "brazil_serie_a",
+      "league": "bundesliga2",
       "source": "openfootball_json",
-      "home": "CA Mineiro",
-      "away": "SE Palmeiras",
-      "calendar_date_only": "2026-01-28",
+      "home": "FC Schalke 04",
+      "away": "Hertha BSC",
+      "calendar_date_only": "2025-08-01",
       "time_is_unzoned_not_safely_usable_as_utc": true,
       "score_full_time": [
         2,
-        2
-      ],
-      "kickoff_utc": null,
-      "source_path": "2026/br.1.json",
-      "production_recommendations": "DISABLED"
-    },
-    {
-      "league": "brazil_serie_a",
-      "source": "openfootball_json",
-      "home": "Coritiba FBC",
-      "away": "RB Bragantino",
-      "calendar_date_only": "2026-01-28",
-      "time_is_unzoned_not_safely_usable_as_utc": true,
-      "score_full_time": [
-        0,
         1
       ],
       "kickoff_utc": null,
-      "source_path": "2026/br.1.json",
+      "source_path": "2025-26/de.2.json",
+      "production_recommendations": "DISABLED"
+    },
+    {
+      "league": "bundesliga2",
+      "source": "openfootball_json",
+      "home": "SV 07 Elversberg",
+      "away": "1. FC Nürnberg",
+      "calendar_date_only": "2025-08-02",
+      "time_is_unzoned_not_safely_usable_as_utc": true,
+      "score_full_time": [
+        1,
+        0
+      ],
+      "kickoff_utc": null,
+      "source_path": "2025-26/de.2.json",
       "production_recommendations": "DISABLED"
     }
   ],
