@@ -1,6 +1,6 @@
 {
   "schema": "football-king-wide-free-leagues-v1",
-  "collected_utc": "2027-01-01T03:57:17.543340+00:00",
+  "collected_utc": "2027-01-02T03:38:16.384896+00:00",
   "status": "RESEARCH_ONLY",
   "providers": [
     {
@@ -1272,7 +1272,7 @@
       "dated_fixtures": 306,
       "reported_ft_scores_unverified": 126,
       "precise_utc_kickoffs_confirmed": 306,
-      "upcoming_14_days": 18,
+      "upcoming_14_days": 19,
       "source_collection_is_asof_verified": false,
       "usable_for_live_betting": false,
       "sample": [
@@ -1321,10 +1321,33 @@
       "dated_fixtures": 306,
       "reported_ft_scores_unverified": 144,
       "precise_utc_kickoffs_confirmed": 306,
-      "upcoming_14_days": 0,
+      "upcoming_14_days": 2,
       "source_collection_is_asof_verified": false,
       "usable_for_live_betting": false,
-      "sample": []
+      "sample": [
+        {
+          "league": "bundesliga2",
+          "source": "openligadb",
+          "home": "DSC Arminia Bielefeld",
+          "away": "Hannover 96",
+          "kickoff_utc": "2027-01-15T17:30:00+00:00",
+          "provider_event_id": "83774",
+          "status": "SCHEDULED",
+          "score_full_time": null,
+          "production_recommendations": "DISABLED"
+        },
+        {
+          "league": "bundesliga2",
+          "source": "openligadb",
+          "home": "SpVgg Greuther Fürth",
+          "away": "Karlsruher SC",
+          "kickoff_utc": "2027-01-15T17:30:00+00:00",
+          "provider_event_id": "83777",
+          "status": "SCHEDULED",
+          "score_full_time": null,
+          "production_recommendations": "DISABLED"
+        }
+      ]
     },
     {
       "league": "germany_liga3",
@@ -1336,10 +1359,22 @@
       "dated_fixtures": 380,
       "reported_ft_scores_unverified": 180,
       "precise_utc_kickoffs_confirmed": 380,
-      "upcoming_14_days": 0,
+      "upcoming_14_days": 1,
       "source_collection_is_asof_verified": false,
       "usable_for_live_betting": false,
-      "sample": []
+      "sample": [
+        {
+          "league": "germany_liga3",
+          "source": "openligadb",
+          "home": "Alemannia Aachen",
+          "away": "TSG 1899 Hoffenheim II",
+          "kickoff_utc": "2027-01-15T18:00:00+00:00",
+          "provider_event_id": "84926",
+          "status": "SCHEDULED",
+          "score_full_time": null,
+          "production_recommendations": "DISABLED"
+        }
+      ]
     }
   ],
   "provider_calls_attempted": 30,
