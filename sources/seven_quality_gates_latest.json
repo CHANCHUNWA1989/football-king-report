@@ -1,12 +1,12 @@
 {
   "schema": "football-king-seven-evidence-gates-v1",
-  "captured_utc": "2027-01-01T11:29:07.035180+00:00",
+  "captured_utc": "2027-01-02T10:38:02.272164+00:00",
   "status": "HOLD",
   "checks": [
     {
       "key": "utc_fixture_identity",
-      "state": "PARTIAL",
-      "evidence": "6/6 market leagues have original time-valid samples; 66 per-fixture other-publisher kickoff agreements, 0 schedule disagreements; not independent settled results"
+      "state": "HOLD",
+      "evidence": "5/6 market leagues have original time-valid samples; 64 per-fixture other-publisher kickoff agreements, 0 schedule disagreements; not independent settled results"
     },
     {
       "key": "source_time_quota_licence",
@@ -16,7 +16,7 @@
     {
       "key": "paired_asian_totals",
       "state": "PARTIAL",
-      "evidence": "5/6 leagues have full two-sided handicap AND total; complete spread 65, total 87 fixture observations"
+      "evidence": "5/6 leagues have full two-sided handicap AND total; complete spread 67, total 87 fixture observations"
     },
     {
       "key": "bookmaker_cross_feed_dedupe",
@@ -25,8 +25,8 @@
     },
     {
       "key": "sealed_point_in_time",
-      "state": "PARTIAL",
-      "evidence": "108/108 market observations pass prior-to-kickoff order; current-market-snapshot-age-valid=True; source metadata cannot certify historical point-in-time feature sealing"
+      "state": "HOLD",
+      "evidence": "95/95 market observations pass prior-to-kickoff order; current-market-snapshot-age-valid=True; source metadata cannot certify historical point-in-time feature sealing"
     },
     {
       "key": "out_of_sample_calibration",
@@ -44,6 +44,6 @@
   "can_promote_model": false,
   "can_recommend_bets": false,
   "production_recommendations": "DISABLED",
-  "partial": 5,
-  "held": 1
+  "partial": 3,
+  "held": 3
 }
